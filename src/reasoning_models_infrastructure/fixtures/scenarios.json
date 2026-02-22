@@ -1,0 +1,2595 @@
+{
+  "scenarios": [
+    {
+      "scenario_id": "bgp-001",
+      "title": "BGP Peer Stuck in Active State",
+      "category": "bgp",
+      "difficulty": "simple",
+      "description": "A BGP peering session between routers R1 (AS 65001) and R2 (AS 65002) is stuck in the Active state. The peering was working yesterday and no configuration changes were made on either router.",
+      "symptoms": [
+        "BGP neighbor shows Active state",
+        "No routes learned from peer",
+        "Interface is up/up",
+        "TCP port 179 connection attempts timing out"
+      ],
+      "environment": {
+        "router_r1": "Cisco IOS-XE 17.6",
+        "router_r2": "Juniper MX204 Junos 22.4",
+        "link_type": "direct 10GE",
+        "AS_R1": "65001",
+        "AS_R2": "65002"
+      },
+      "ground_truth_diagnosis": "An ACL on the intermediate firewall was updated overnight by an automated security policy push, blocking TCP port 179 between the BGP peers.",
+      "ground_truth_solution": [
+        "Check firewall rules between R1 and R2 for TCP port 179",
+        "Add permit rule for TCP 179 between BGP peer addresses",
+        "Verify BGP session transitions to Established",
+        "Add BGP peer IPs to firewall whitelist automation"
+      ],
+      "relevant_commands": [
+        "show bgp summary",
+        "show bgp neighbors",
+        "telnet peer-ip 179",
+        "show access-lists",
+        "show firewall log"
+      ],
+      "affected_systems": [
+        "router R1",
+        "router R2",
+        "intermediate firewall"
+      ],
+      "red_herrings": [
+        "Interface counters show some CRC errors but within normal range"
+      ],
+      "tags": [
+        "routing",
+        "bgp",
+        "firewall",
+        "access-control"
+      ]
+    },
+    {
+      "scenario_id": "bgp-002",
+      "title": "BGP Route Leaking Between VRFs",
+      "category": "bgp",
+      "difficulty": "complex",
+      "description": "Customer reports that traffic from VRF-A (production) is being routed through VRF-B (development) path. Route tables show unexpected prefixes appearing in VRF-A that belong to VRF-B address space.",
+      "symptoms": [
+        "Unexpected routes in VRF-A route table",
+        "Traceroute shows packets traversing dev network",
+        "Intermittent connectivity issues in production",
+        "BGP best path selection choosing wrong next-hop"
+      ],
+      "environment": {
+        "platform": "Cisco IOS-XR 7.5",
+        "num_vrfs": 4,
+        "rt_import_export": "complex MP-BGP",
+        "num_prefixes": "~50000"
+      },
+      "ground_truth_diagnosis": "Route target import policy on PE router has an overlapping RT value (65001:100) configured in both VRF-A and VRF-B, causing cross-VRF route leaking via MP-BGP.",
+      "ground_truth_solution": [
+        "Review route-target import/export for all VRFs on the PE",
+        "Remove duplicate RT 65001:100 from VRF-B import policy",
+        "Clear BGP VPNv4 address family to purge leaked routes",
+        "Implement RT audit automation to prevent future overlap",
+        "Verify VRF route tables contain only expected prefixes"
+      ],
+      "relevant_commands": [
+        "show vrf detail",
+        "show bgp vpnv4 unicast vrf VRF-A",
+        "show route-policy",
+        "show bgp vpnv4 unicast rd",
+        "clear bgp vpnv4 unicast"
+      ],
+      "affected_systems": [
+        "PE router",
+        "VRF-A",
+        "VRF-B",
+        "MP-BGP"
+      ],
+      "red_herrings": [
+        "CPU utilization slightly elevated but within threshold",
+        "OSPF adjacency flaps on unrelated interface"
+      ],
+      "tags": [
+        "routing",
+        "bgp",
+        "vrf",
+        "mpls",
+        "multi-system"
+      ]
+    },
+    {
+      "scenario_id": "bgp-003",
+      "title": "BGP Community-Based Filtering Failure",
+      "category": "bgp",
+      "difficulty": "moderate",
+      "description": "After a router OS upgrade, BGP community-based route filtering stopped working. Routes that should be filtered by community 65001:999 are being accepted and installed in the RIB.",
+      "symptoms": [
+        "Filtered routes appearing in routing table",
+        "Community values present on routes but filter not applying",
+        "Route-map is configured and applied to neighbor",
+        "No error messages in logs"
+      ],
+      "environment": {
+        "platform": "Arista EOS 4.28",
+        "bgp_peers": 12,
+        "community_lists": 8
+      },
+      "ground_truth_diagnosis": "The OS upgrade changed the default community matching behavior from old-style communities to large communities. The ip community-list needs the exact-match keyword or migration to large community syntax.",
+      "ground_truth_solution": [
+        "Update community-list to use new-format syntax",
+        "Add exact-match keyword to community-list entries",
+        "Apply updated route-map to BGP neighbors",
+        "Perform soft-clear on affected BGP sessions"
+      ],
+      "relevant_commands": [
+        "show bgp community",
+        "show route-map",
+        "show ip community-list",
+        "show bgp neighbors advertised-routes"
+      ],
+      "affected_systems": [
+        "core router",
+        "BGP route policy"
+      ],
+      "tags": [
+        "routing",
+        "bgp",
+        "communities",
+        "upgrade"
+      ]
+    },
+    {
+      "scenario_id": "bgp-004",
+      "title": "eBGP Multihop Session Failure",
+      "category": "bgp",
+      "difficulty": "simple",
+      "description": "An eBGP multihop session to a remote peer at 203.0.113.1 will not come up. The peer is reachable via ping and traceroute shows 4 hops.",
+      "symptoms": [
+        "BGP state shows Idle",
+        "Ping to peer succeeds",
+        "Traceroute shows 4 intermediate hops",
+        "No BGP log messages"
+      ],
+      "environment": {
+        "local_as": "65010",
+        "remote_as": "65020",
+        "hops": 4
+      },
+      "ground_truth_diagnosis": "The ebgp-multihop TTL is set to 2 but the path requires 4 hops. TCP SYN packets to port 179 are being dropped due to TTL expiry before reaching the peer.",
+      "ground_truth_solution": [
+        "Set ebgp-multihop to at least 5 (4 hops + margin)",
+        "Verify BGP session transitions to Established",
+        "Confirm routes are being exchanged"
+      ],
+      "relevant_commands": [
+        "show bgp neighbors",
+        "traceroute 203.0.113.1",
+        "show running-config router bgp"
+      ],
+      "affected_systems": [
+        "local router",
+        "remote peer"
+      ],
+      "tags": [
+        "routing",
+        "bgp",
+        "multihop"
+      ]
+    },
+    {
+      "scenario_id": "bgp-005",
+      "title": "BGP Prefix Limit Exceeded",
+      "category": "bgp",
+      "difficulty": "moderate",
+      "description": "A transit BGP session was torn down automatically. The peer is a major ISP and the session had been stable for months.",
+      "symptoms": [
+        "BGP session in Idle state with PfxLimitExceeded notification",
+        "Peer was sending full Internet table",
+        "Session was stable before ISP maintenance window",
+        "Manual clear does not restore session"
+      ],
+      "environment": {
+        "local_as": "65100",
+        "transit_as": "174",
+        "configured_limit": 900000
+      },
+      "ground_truth_diagnosis": "The ISP added new customer prefixes during maintenance, pushing the advertised prefix count above the configured maximum-prefix limit of 900000. The session auto-teardown is by design.",
+      "ground_truth_solution": [
+        "Increase maximum-prefix limit to accommodate growth (e.g., 1100000)",
+        "Configure warning-only threshold at 85%",
+        "Restart BGP session after limit adjustment",
+        "Set up prefix count monitoring alerts"
+      ],
+      "relevant_commands": [
+        "show bgp summary",
+        "show bgp neighbors",
+        "show bgp neighbors received-prefix-count"
+      ],
+      "affected_systems": [
+        "border router",
+        "transit BGP session"
+      ],
+      "tags": [
+        "routing",
+        "bgp",
+        "capacity"
+      ]
+    },
+    {
+      "scenario_id": "bgp-006",
+      "title": "BGP Next-Hop Self Missing on Route Reflector",
+      "category": "bgp",
+      "difficulty": "complex",
+      "description": "iBGP clients behind a route reflector cannot reach external prefixes learned from eBGP peers. The RR has the routes in its table but clients show the next-hop as unreachable.",
+      "symptoms": [
+        "Routes present in client BGP table but not in RIB",
+        "Next-hop IP is the eBGP peer address (not reachable from clients)",
+        "Route reflector shows routes with external next-hop",
+        "Clients have no IGP route to eBGP next-hop"
+      ],
+      "environment": {
+        "rr_platform": "Cisco NCS 5500",
+        "num_clients": 24,
+        "ebgp_peers": 4
+      },
+      "ground_truth_diagnosis": "The route reflector is not configured with next-hop-self for the iBGP client group, so reflected routes retain the original eBGP next-hop which is not redistributed into the IGP and thus unreachable from iBGP clients.",
+      "ground_truth_solution": [
+        "Configure next-hop-self on the RR for iBGP client address-family",
+        "Alternatively, redistribute eBGP peer connected routes into IGP",
+        "Clear BGP soft to re-advertise routes with corrected next-hop",
+        "Verify clients can now resolve the next-hop and install routes"
+      ],
+      "relevant_commands": [
+        "show bgp ipv4 unicast",
+        "show bgp neighbors",
+        "show ip route next-hop",
+        "show running-config router bgp"
+      ],
+      "affected_systems": [
+        "route reflector",
+        "iBGP clients",
+        "eBGP peers"
+      ],
+      "tags": [
+        "routing",
+        "bgp",
+        "route-reflector",
+        "next-hop"
+      ]
+    },
+    {
+      "scenario_id": "ospf-001",
+      "title": "OSPF Adjacency Stuck in EXSTART",
+      "category": "ospf",
+      "difficulty": "moderate",
+      "description": "Two OSPF routers on a shared Ethernet segment cannot form a full adjacency. The neighbor state is stuck in EXSTART/EXCHANGE and never progresses to Full.",
+      "symptoms": [
+        "Neighbor state oscillates between EXSTART and EXCHANGE",
+        "DBD packets being exchanged but never completing",
+        "Both routers claim to be master in the DBD exchange",
+        "Hello packets working normally"
+      ],
+      "environment": {
+        "router_a": "Cisco ISR 4451",
+        "router_b": "Linux FRRouting 8.4",
+        "link_mtu_a": 1500,
+        "link_mtu_b": 9000
+      },
+      "ground_truth_diagnosis": "MTU mismatch between the two interfaces. Router A has MTU 1500 and Router B has MTU 9000. OSPF includes interface MTU in DBD packets and refuses to complete exchange when MTUs do not match.",
+      "ground_truth_solution": [
+        "Set matching MTU on both interfaces (either both 1500 or both 9000)",
+        "Or configure ip ospf mtu-ignore on both sides as a workaround",
+        "Verify adjacency transitions to Full state",
+        "Check OSPF database synchronization"
+      ],
+      "relevant_commands": [
+        "show ip ospf neighbor",
+        "show ip ospf interface",
+        "show interface",
+        "debug ip ospf adj"
+      ],
+      "affected_systems": [
+        "router A",
+        "router B",
+        "OSPF area 0"
+      ],
+      "tags": [
+        "routing",
+        "ospf",
+        "mtu",
+        "adjacency"
+      ]
+    },
+    {
+      "scenario_id": "ospf-002",
+      "title": "OSPF Area 0 Partitioned by Link Failure",
+      "category": "ospf",
+      "difficulty": "complex",
+      "description": "After a fiber cut, the backbone area 0 is partitioned into two segments. Routers in area 1 connected to one segment cannot reach networks in area 2 connected to the other segment, even though a virtual link was previously configured.",
+      "symptoms": [
+        "Routes to remote areas disappearing from routing table",
+        "OSPF virtual link neighbor showing Down",
+        "ABR losing Type 3 LSAs from remote partition",
+        "Transit area (area 3) still operational"
+      ],
+      "environment": {
+        "areas": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "abr_count": 4,
+        "virtual_link_transit_area": 3
+      },
+      "ground_truth_diagnosis": "The virtual link was configured through area 3 as transit area, but the ABR endpoint in the remote partition has also lost its area 0 interface, making it no longer an ABR. OSPF virtual links require both endpoints to be ABRs with at least one area 0 interface.",
+      "ground_truth_solution": [
+        "Verify ABR status on both virtual link endpoints",
+        "Restore at least one area 0 interface on the remote ABR",
+        "Or establish an alternative physical link for area 0 continuity",
+        "Monitor virtual link state after restoration",
+        "Consider deploying redundant area 0 paths"
+      ],
+      "relevant_commands": [
+        "show ip ospf",
+        "show ip ospf virtual-links",
+        "show ip ospf border-routers",
+        "show ip ospf database"
+      ],
+      "affected_systems": [
+        "ABR routers",
+        "area 0",
+        "area 1",
+        "area 2",
+        "virtual link"
+      ],
+      "tags": [
+        "routing",
+        "ospf",
+        "area-design",
+        "virtual-link",
+        "multi-system"
+      ]
+    },
+    {
+      "scenario_id": "ospf-003",
+      "title": "OSPF DR Election Issue on Broadcast Segment",
+      "category": "ospf",
+      "difficulty": "simple",
+      "description": "A new router added to a broadcast Ethernet segment is not becoming the Designated Router despite having the highest priority and router-id. The existing DR has a lower priority.",
+      "symptoms": [
+        "New router shows as DROther despite highest priority",
+        "Existing DR has lower priority but retains DR role",
+        "All neighbors are in Full state",
+        "No OSPF errors in logs"
+      ],
+      "environment": {
+        "num_routers_on_segment": 5,
+        "new_router_priority": 200,
+        "existing_dr_priority": 100
+      },
+      "ground_truth_diagnosis": "OSPF DR election is non-preemptive. A new router with higher priority will not take over the DR role from an existing DR until the current DR fails or the OSPF process is restarted on all routers on the segment.",
+      "ground_truth_solution": [
+        "This is expected OSPF behavior - DR election is non-preemptive",
+        "If DR change is required, restart OSPF process on the current DR",
+        "Or clear OSPF process on all routers during maintenance window",
+        "Document the expected DR for operational awareness"
+      ],
+      "relevant_commands": [
+        "show ip ospf neighbor",
+        "show ip ospf interface",
+        "show ip ospf"
+      ],
+      "affected_systems": [
+        "broadcast segment",
+        "DR router",
+        "new router"
+      ],
+      "tags": [
+        "routing",
+        "ospf",
+        "dr-election"
+      ]
+    },
+    {
+      "scenario_id": "ospf-004",
+      "title": "OSPF Passive Interface Blocking Adjacency",
+      "category": "ospf",
+      "difficulty": "simple",
+      "description": "A newly configured OSPF router is advertising its directly connected networks but cannot form adjacency with its neighbor on interface GigabitEthernet0/1.",
+      "symptoms": [
+        "No OSPF neighbor on Gi0/1",
+        "Network is in OSPF routing table as directly connected",
+        "Packet capture shows no OSPF hellos on Gi0/1",
+        "Other OSPF adjacencies working normally"
+      ],
+      "environment": {
+        "platform": "Cisco CSR1000v",
+        "ospf_area": 0
+      },
+      "ground_truth_diagnosis": "The interface GigabitEthernet0/1 is configured as passive-interface under the OSPF process. Passive interfaces advertise the connected network but do not send or process OSPF hello packets.",
+      "ground_truth_solution": [
+        "Remove passive-interface for GigabitEthernet0/1",
+        "Or remove passive-interface default and explicitly set other interfaces as passive",
+        "Verify OSPF hello packets are being sent on Gi0/1",
+        "Confirm adjacency forms with the neighbor"
+      ],
+      "relevant_commands": [
+        "show ip ospf interface",
+        "show ip protocols",
+        "show running-config router ospf"
+      ],
+      "affected_systems": [
+        "local router",
+        "neighbor router"
+      ],
+      "tags": [
+        "routing",
+        "ospf",
+        "passive-interface"
+      ]
+    },
+    {
+      "scenario_id": "ospf-005",
+      "title": "OSPF Type 5 LSA Filtering at ABR",
+      "category": "ospf",
+      "difficulty": "moderate",
+      "description": "External routes redistributed into OSPF from BGP are visible in area 0 but not appearing in area 1. All internal OSPF routes are working correctly between areas.",
+      "symptoms": [
+        "Type 5 external LSAs present in area 0 database",
+        "No Type 5 LSAs in area 1 database",
+        "Inter-area routes (Type 3) working normally",
+        "ABR shows both areas in its OSPF process"
+      ],
+      "environment": {
+        "asbr_area": 0,
+        "target_area": 1,
+        "area_type": "stub"
+      },
+      "ground_truth_diagnosis": "Area 1 is configured as a stub area. Stub areas do not accept Type 5 (external) LSAs by design. The ABR generates a default route (Type 3) into the stub area instead.",
+      "ground_truth_solution": [
+        "If external routes are needed, change area 1 from stub to normal",
+        "Or use NSSA (not-so-stubby-area) to allow local redistribution",
+        "Or rely on the default route generated by the ABR into the stub",
+        "Verify LSA database after any area type change"
+      ],
+      "relevant_commands": [
+        "show ip ospf",
+        "show ip ospf database",
+        "show ip ospf database external",
+        "show ip route ospf"
+      ],
+      "affected_systems": [
+        "ABR",
+        "area 1 routers",
+        "ASBR"
+      ],
+      "tags": [
+        "routing",
+        "ospf",
+        "stub-area",
+        "lsa"
+      ]
+    },
+    {
+      "scenario_id": "mtu-001",
+      "title": "Path MTU Discovery Black Hole",
+      "category": "mtu",
+      "difficulty": "moderate",
+      "description": "Users report that HTTPS connections to a specific external website hang after the TLS handshake. Small requests work but large page loads time out. The issue started after a WAN circuit migration.",
+      "symptoms": [
+        "TLS handshake completes successfully",
+        "Large HTTP responses never arrive",
+        "Small API calls work fine",
+        "Ping to destination works",
+        "TCP connections established but data transfer stalls"
+      ],
+      "environment": {
+        "wan_mtu": 1400,
+        "lan_mtu": 1500,
+        "tunnel": "GRE over IPsec",
+        "df_bit": "set"
+      },
+      "ground_truth_diagnosis": "The new WAN circuit uses GRE over IPsec tunneling which reduces the effective MTU to 1400. Large TLS records exceed this MTU and have the DF bit set. An intermediate router is silently dropping the oversized packets instead of sending ICMP Fragmentation Needed messages (PMTUD black hole).",
+      "ground_truth_solution": [
+        "Configure TCP MSS clamping at the tunnel endpoints to 1360",
+        "Or adjust the tunnel MTU to 1400 and enable PMTUD",
+        "Verify the intermediate firewall is not blocking ICMP type 3 code 4",
+        "Test with various packet sizes using ping with DF bit set"
+      ],
+      "relevant_commands": [
+        "ping -M do -s 1472",
+        "ping -M do -s 1372",
+        "ip link show",
+        "iptables -L -n | grep icmp",
+        "tracepath target"
+      ],
+      "affected_systems": [
+        "tunnel endpoint",
+        "WAN router",
+        "intermediate firewall"
+      ],
+      "tags": [
+        "network",
+        "mtu",
+        "pmtud",
+        "tunnel"
+      ]
+    },
+    {
+      "scenario_id": "mtu-002",
+      "title": "Jumbo Frame Mismatch in Data Center",
+      "category": "mtu",
+      "difficulty": "simple",
+      "description": "A new server in the data center cannot transfer large files to the NAS despite having network connectivity. Small files transfer fine but large file copies fail or are extremely slow.",
+      "symptoms": [
+        "Small file transfers succeed",
+        "Large transfers fail at random points",
+        "NFS mounts work but file operations stall",
+        "Ping works with default size",
+        "TCP retransmissions observed in packet capture"
+      ],
+      "environment": {
+        "server_mtu": 9000,
+        "switch_mtu": 1500,
+        "nas_mtu": 9000
+      },
+      "ground_truth_diagnosis": "The intermediate switch port has the default MTU of 1500 while both the server and NAS are configured for jumbo frames (MTU 9000). Frames larger than 1500 bytes are being dropped by the switch.",
+      "ground_truth_solution": [
+        "Configure jumbo frame support on the switch port (MTU 9216)",
+        "Verify end-to-end MTU consistency from server to NAS",
+        "Test with ping using large packet sizes",
+        "Update switch port template for future server deployments"
+      ],
+      "relevant_commands": [
+        "ip link show",
+        "ping -M do -s 8972",
+        "ethtool -k eth0",
+        "show interface mtu"
+      ],
+      "affected_systems": [
+        "server",
+        "switch",
+        "NAS"
+      ],
+      "tags": [
+        "network",
+        "mtu",
+        "jumbo-frames",
+        "data-center"
+      ]
+    },
+    {
+      "scenario_id": "mtu-003",
+      "title": "VXLAN Overhead Causing Fragmentation",
+      "category": "mtu",
+      "difficulty": "complex",
+      "description": "Applications running in a VXLAN overlay network experience intermittent packet loss and performance degradation. The issue affects only cross-VTEP traffic and is worse for applications using large payloads.",
+      "symptoms": [
+        "Intermittent packet loss on cross-VTEP traffic",
+        "Local VTEP traffic unaffected",
+        "Performance degrades with larger payload sizes",
+        "TCP retransmissions spike during bulk transfers",
+        "No errors on physical interfaces"
+      ],
+      "environment": {
+        "overlay": "VXLAN",
+        "underlay_mtu": 1500,
+        "vxlan_overhead": 50,
+        "num_vteps": 8
+      },
+      "ground_truth_diagnosis": "The physical underlay network MTU is set to the default 1500 bytes. VXLAN encapsulation adds 50 bytes of overhead, meaning the maximum inner payload is only 1450 bytes. VMs sending standard 1500-byte frames are causing fragmentation or drops in the underlay.",
+      "ground_truth_solution": [
+        "Increase underlay MTU to at least 1600 (preferably 9000) on all switches and routers in the VXLAN fabric",
+        "Verify MTU consistency across all underlay hops",
+        "Configure inner VM MTU to 1450 as an interim fix",
+        "Test end-to-end with various packet sizes after changes"
+      ],
+      "relevant_commands": [
+        "ip link show",
+        "ping -M do -s 1450",
+        "bridge fdb show",
+        "ip -d link show vxlan0"
+      ],
+      "affected_systems": [
+        "VTEP switches",
+        "underlay network",
+        "VXLAN fabric"
+      ],
+      "tags": [
+        "network",
+        "mtu",
+        "vxlan",
+        "overlay",
+        "multi-system"
+      ]
+    },
+    {
+      "scenario_id": "mtu-004",
+      "title": "GRE Tunnel MTU Causing Application Failures",
+      "category": "mtu",
+      "difficulty": "moderate",
+      "description": "After establishing a GRE tunnel between two sites, certain applications fail while basic connectivity works. SSH works fine but SCP transfers stall, and some web applications fail to load completely.",
+      "symptoms": [
+        "SSH sessions work normally",
+        "SCP and large transfers stall",
+        "Web pages partially load",
+        "Ping with default size works",
+        "No interface errors reported"
+      ],
+      "environment": {
+        "tunnel_type": "GRE",
+        "physical_mtu": 1500,
+        "gre_overhead": 24
+      },
+      "ground_truth_diagnosis": "The GRE tunnel has 24 bytes of overhead reducing the effective MTU to 1476. Applications sending packets close to 1500 bytes are being silently dropped because ICMP unreachable messages are being filtered by an intermediate device, creating a PMTUD black hole.",
+      "ground_truth_solution": [
+        "Set tunnel MTU to 1476 on both endpoints",
+        "Configure ip tcp adjust-mss 1436 on tunnel interfaces",
+        "Ensure ICMP is not being filtered along the path",
+        "Verify application connectivity after MTU adjustment"
+      ],
+      "relevant_commands": [
+        "show interface tunnel0",
+        "ping -M do -s 1452",
+        "ip tunnel show",
+        "iptables -L -n | grep icmp"
+      ],
+      "affected_systems": [
+        "tunnel endpoint A",
+        "tunnel endpoint B",
+        "intermediate firewall"
+      ],
+      "tags": [
+        "network",
+        "mtu",
+        "gre",
+        "tunnel"
+      ]
+    },
+    {
+      "scenario_id": "dns-001",
+      "title": "DNS Resolution Failure After Zone Transfer",
+      "category": "dns",
+      "difficulty": "moderate",
+      "description": "After a DNS zone file update on the primary server, secondary DNS servers are returning SERVFAIL for queries in the updated zone. The primary server resolves correctly.",
+      "symptoms": [
+        "Secondary DNS returns SERVFAIL",
+        "Primary DNS resolves correctly",
+        "Zone transfer appears to complete",
+        "Serial number on secondaries is outdated",
+        "No zone transfer errors in primary log"
+      ],
+      "environment": {
+        "primary": "BIND 9.18",
+        "secondary_count": 3,
+        "zone": "example.com",
+        "dnssec": true
+      },
+      "ground_truth_diagnosis": "The zone file was edited manually and the DNSSEC signatures were not regenerated. The primary serves the unsigned records but secondaries reject the zone during validation because the RRSIG records do not match the updated RRsets.",
+      "ground_truth_solution": [
+        "Re-sign the zone with dnssec-signzone or rndc sign",
+        "Increment the SOA serial number",
+        "Force zone transfer with rndc retransfer on secondaries",
+        "Verify DNSSEC validation passes with dig +dnssec",
+        "Consider using inline-signing to avoid manual re-signing"
+      ],
+      "relevant_commands": [
+        "dig @secondary example.com",
+        "dig +dnssec example.com",
+        "rndc zonestatus example.com",
+        "named-checkzone example.com"
+      ],
+      "affected_systems": [
+        "primary DNS",
+        "secondary DNS servers",
+        "DNSSEC chain"
+      ],
+      "tags": [
+        "dns",
+        "dnssec",
+        "zone-transfer"
+      ]
+    },
+    {
+      "scenario_id": "dns-002",
+      "title": "DNS Cache Poisoning Indicators",
+      "category": "dns",
+      "difficulty": "complex",
+      "description": "Users report being redirected to suspicious websites when accessing internal services by name. The DNS resolver logs show unusual query patterns and some cached records have unexpected TTL values.",
+      "symptoms": [
+        "Incorrect A records for internal domains",
+        "TTL values inconsistent with authoritative zone",
+        "Spike in DNS queries from unknown source IPs",
+        "Some queries return different results than authoritative servers",
+        "NXDOMAIN responses for valid internal names"
+      ],
+      "environment": {
+        "resolver": "Unbound 1.17",
+        "upstream_auth": "PowerDNS 4.8",
+        "query_volume": "~50000/hour"
+      },
+      "ground_truth_diagnosis": "The recursive resolver was targeted by a DNS cache poisoning attack. The attacker exploited the lack of source port randomization and DNSSEC validation on the resolver, successfully injecting forged A records for internal domains pointing to attacker-controlled IPs.",
+      "ground_truth_solution": [
+        "Flush the resolver cache immediately with unbound-control flush_zone",
+        "Enable DNSSEC validation on the resolver",
+        "Verify source port randomization is enabled",
+        "Deploy response rate limiting (RRL)",
+        "Audit cached records against authoritative sources",
+        "Implement DNS-over-TLS for upstream queries"
+      ],
+      "relevant_commands": [
+        "unbound-control dump_cache",
+        "dig @resolver internal.example.com",
+        "dig @authoritative internal.example.com",
+        "unbound-control stats_noreset",
+        "tcpdump -n port 53"
+      ],
+      "affected_systems": [
+        "DNS resolver",
+        "upstream authoritative DNS",
+        "client machines"
+      ],
+      "red_herrings": [
+        "Network latency slightly elevated but within norms"
+      ],
+      "tags": [
+        "dns",
+        "security",
+        "cache-poisoning",
+        "multi-system"
+      ]
+    },
+    {
+      "scenario_id": "dns-003",
+      "title": "Split-Horizon DNS Returning Wrong Records",
+      "category": "dns",
+      "difficulty": "moderate",
+      "description": "VPN users connecting from home are resolving internal service names to public IP addresses instead of internal IPs. Office users resolve correctly to internal addresses.",
+      "symptoms": [
+        "VPN clients get public IP for internal names",
+        "Office workstations resolve to internal IP correctly",
+        "VPN tunnel is established and routing works",
+        "DNS server logs show queries from VPN subnet hitting external view"
+      ],
+      "environment": {
+        "dns_server": "BIND 9.16",
+        "views": [
+          "internal",
+          "external"
+        ],
+        "vpn_subnet": "10.8.0.0/24"
+      },
+      "ground_truth_diagnosis": "The BIND split-horizon (views) configuration uses match-clients with ACLs, and the VPN subnet 10.8.0.0/24 is not included in the internal view's ACL. VPN client queries match the external view and receive public-facing records.",
+      "ground_truth_solution": [
+        "Add VPN subnet 10.8.0.0/24 to the internal view match-clients ACL",
+        "Reload BIND configuration with rndc reload",
+        "Verify VPN clients now resolve to internal IPs",
+        "Test with dig from a VPN client address"
+      ],
+      "relevant_commands": [
+        "dig @dns-server internal.example.com",
+        "named-checkconf",
+        "rndc status",
+        "rndc dumpdb -all"
+      ],
+      "affected_systems": [
+        "BIND DNS server",
+        "VPN clients"
+      ],
+      "tags": [
+        "dns",
+        "split-horizon",
+        "vpn"
+      ]
+    },
+    {
+      "scenario_id": "dns-004",
+      "title": "DNS TTL Causing Stale Records After Migration",
+      "category": "dns",
+      "difficulty": "simple",
+      "description": "After migrating a web application to a new server with a new IP address, some users can access the new site while others still reach the old server. The DNS record was updated 2 hours ago.",
+      "symptoms": [
+        "Inconsistent resolution depending on user location",
+        "Some resolvers return old IP, others new IP",
+        "Authoritative DNS shows correct new IP",
+        "Old server still receiving traffic"
+      ],
+      "environment": {
+        "old_ttl": 86400,
+        "time_since_change": "2 hours",
+        "record_type": "A"
+      },
+      "ground_truth_diagnosis": "The DNS A record had a TTL of 86400 seconds (24 hours). Recursive resolvers that cached the old record will continue serving it until the TTL expires. Some users are hitting resolvers with unexpired cached records.",
+      "ground_truth_solution": [
+        "Wait for the full TTL period (24 hours) for natural propagation",
+        "For future migrations, lower TTL to 300 seconds 48 hours before the change",
+        "Keep the old server running and redirect traffic during transition",
+        "Contact major public resolver operators if faster propagation needed"
+      ],
+      "relevant_commands": [
+        "dig +trace example.com",
+        "dig @8.8.8.8 example.com",
+        "dig @1.1.1.1 example.com"
+      ],
+      "affected_systems": [
+        "DNS authoritative server",
+        "recursive resolvers",
+        "old server",
+        "new server"
+      ],
+      "tags": [
+        "dns",
+        "ttl",
+        "migration"
+      ]
+    },
+    {
+      "scenario_id": "dns-005",
+      "title": "Recursive DNS Forwarding Loop",
+      "category": "dns",
+      "difficulty": "moderate",
+      "description": "The internal DNS resolver is experiencing very high CPU usage and responding slowly to all queries. Log analysis shows an enormous number of queries for a single domain.",
+      "symptoms": [
+        "DNS resolver CPU at 95%",
+        "Query latency exceeding 5 seconds",
+        "Millions of queries for a single domain in logs",
+        "SERVFAIL responses intermittently",
+        "Resolver process consuming all available memory"
+      ],
+      "environment": {
+        "resolver": "dnsmasq 2.89",
+        "forwarder": "10.0.0.53",
+        "upstream": "corporate DNS"
+      },
+      "ground_truth_diagnosis": "A forwarding loop exists between the local dnsmasq resolver and the upstream corporate DNS. The corporate DNS is configured to forward unknown queries back to the local resolver's IP, creating an infinite query loop for domains neither can resolve authoritatively.",
+      "ground_truth_solution": [
+        "Break the forwarding loop by configuring the corporate DNS to use public resolvers as its forwarder instead of the local resolver",
+        "Or configure dnsmasq with server=8.8.8.8 as a fallback to prevent looping",
+        "Restart dnsmasq to clear the query backlog",
+        "Implement query rate limiting to mitigate future loops"
+      ],
+      "relevant_commands": [
+        "dig @10.0.0.53 problematic.domain",
+        "cat /etc/dnsmasq.conf",
+        "ss -ulnp | grep 53",
+        "journalctl -u dnsmasq"
+      ],
+      "affected_systems": [
+        "dnsmasq resolver",
+        "corporate DNS",
+        "network clients"
+      ],
+      "tags": [
+        "dns",
+        "forwarding-loop",
+        "performance"
+      ]
+    },
+    {
+      "scenario_id": "fw-001",
+      "title": "Asymmetric Routing Causing Stateful Firewall Drops",
+      "category": "firewall",
+      "difficulty": "complex",
+      "description": "After adding a second WAN link for redundancy, intermittent connection failures are reported. Some TCP connections establish successfully while others are reset. The issue is most noticeable for long-lived connections.",
+      "symptoms": [
+        "TCP RST packets from firewall",
+        "Connections work then randomly drop",
+        "Issue only affects traffic to certain destinations",
+        "Firewall logs show 'no matching connection' drops",
+        "Single WAN link mode works perfectly"
+      ],
+      "environment": {
+        "firewall": "pfSense 2.7",
+        "wan_links": 2,
+        "routing": "ECMP",
+        "state_table_size": "1M"
+      },
+      "ground_truth_diagnosis": "ECMP load balancing is causing asymmetric routing where outbound packets leave via WAN1 but return packets arrive via WAN2. The stateful firewall on WAN2 has no matching connection state entry and drops the return packets as invalid.",
+      "ground_truth_solution": [
+        "Enable state synchronization between WAN interfaces",
+        "Or configure sticky/persistent routing per-flow instead of per-packet ECMP",
+        "Or disable state tracking for the affected traffic with floating rules",
+        "Configure reply-to directive on firewall rules to force return path matching",
+        "Verify with packet capture on both WAN interfaces"
+      ],
+      "relevant_commands": [
+        "pfctl -ss",
+        "pfctl -si",
+        "tcpdump -i wan1",
+        "tcpdump -i wan2",
+        "netstat -rn"
+      ],
+      "affected_systems": [
+        "pfSense firewall",
+        "WAN1 link",
+        "WAN2 link",
+        "ECMP routing"
+      ],
+      "red_herrings": [
+        "WAN2 link shows slightly higher latency but within SLA"
+      ],
+      "tags": [
+        "firewall",
+        "asymmetric-routing",
+        "stateful",
+        "multi-system"
+      ]
+    },
+    {
+      "scenario_id": "fw-002",
+      "title": "Firewall Connection Table Exhaustion",
+      "category": "firewall",
+      "difficulty": "moderate",
+      "description": "A firewall protecting a busy web application suddenly starts dropping new connections. Existing connections continue to work. The issue appeared during a marketing campaign launch.",
+      "symptoms": [
+        "New TCP SYN packets being dropped",
+        "Existing connections unaffected",
+        "Firewall CPU normal",
+        "Memory utilization at 85%",
+        "Connection count at maximum"
+      ],
+      "environment": {
+        "firewall": "iptables/conntrack",
+        "max_connections": 65536,
+        "current_connections": 65536
+      },
+      "ground_truth_diagnosis": "The conntrack table has reached its maximum size of 65536 entries. The marketing campaign drove a traffic spike that exhausted the connection tracking table, causing all new connections to be dropped.",
+      "ground_truth_solution": [
+        "Increase nf_conntrack_max to 262144 or higher via sysctl",
+        "Reduce conntrack timeout values for TIME_WAIT and FIN_WAIT",
+        "Enable conntrack accounting to identify connection-heavy sources",
+        "Set up monitoring alert at 80% conntrack utilization"
+      ],
+      "relevant_commands": [
+        "conntrack -C",
+        "sysctl net.nf_conntrack_max",
+        "conntrack -L",
+        "dmesg | grep conntrack"
+      ],
+      "affected_systems": [
+        "Linux firewall",
+        "web application",
+        "conntrack subsystem"
+      ],
+      "tags": [
+        "firewall",
+        "conntrack",
+        "capacity",
+        "performance"
+      ]
+    },
+    {
+      "scenario_id": "fw-003",
+      "title": "Firewall Rule Shadowing Blocks Legitimate Traffic",
+      "category": "firewall",
+      "difficulty": "simple",
+      "description": "A newly added firewall rule to permit SSH from a management subnet is not working. SSH connections from that subnet are being denied despite the permit rule being present.",
+      "symptoms": [
+        "SSH from management subnet denied",
+        "Permit rule exists in firewall config",
+        "Firewall log shows traffic matching a deny rule",
+        "Rule counter on permit rule stays at zero"
+      ],
+      "environment": {
+        "firewall": "iptables",
+        "rule_count": 47,
+        "management_subnet": "10.10.0.0/16"
+      },
+      "ground_truth_diagnosis": "The permit rule for the management subnet was added at the bottom of the rule chain, but a broader deny rule earlier in the chain (deny all from 10.0.0.0/8) matches first and drops the traffic. Firewall rules are evaluated top-to-bottom and first match wins.",
+      "ground_truth_solution": [
+        "Move the permit rule above the deny-all rule for 10.0.0.0/8",
+        "Or insert the rule at a specific position using iptables -I with line number",
+        "Verify the rule order with iptables -L -n --line-numbers",
+        "Test SSH connectivity after rule reordering"
+      ],
+      "relevant_commands": [
+        "iptables -L -n --line-numbers",
+        "iptables -L -n -v",
+        "iptables -I INPUT 5 -s 10.10.0.0/16 -p tcp --dport 22 -j ACCEPT"
+      ],
+      "affected_systems": [
+        "Linux firewall",
+        "management access"
+      ],
+      "tags": [
+        "firewall",
+        "rule-order",
+        "access-control"
+      ]
+    },
+    {
+      "scenario_id": "fw-004",
+      "title": "NAT Hairpin Failure for Internal Access",
+      "category": "firewall",
+      "difficulty": "moderate",
+      "description": "Internal users cannot access a public-facing web server using its public DNS name, even though external users access it fine. Internal users can access the server using its private IP address.",
+      "symptoms": [
+        "Internal access via public IP fails",
+        "External access works normally",
+        "Internal access via private IP works",
+        "DNS resolves to public IP for all users",
+        "Firewall shows the traffic but no response"
+      ],
+      "environment": {
+        "firewall": "FortiGate 200F",
+        "server_private_ip": "192.168.1.100",
+        "server_public_ip": "203.0.113.50",
+        "nat_type": "static"
+      },
+      "ground_truth_diagnosis": "The firewall lacks a NAT hairpin (or NAT reflection) rule. When internal users connect to the public IP, the firewall DNATs the destination to 192.168.1.100, but the server responds directly to the client (same subnet) without going through the firewall. The client rejects the response because it came from 192.168.1.100, not the expected 203.0.113.50.",
+      "ground_truth_solution": [
+        "Configure NAT hairpin (NAT reflection) on the firewall for the DNAT rule",
+        "Or add a source NAT rule for internal-to-internal traffic through the firewall",
+        "Or configure split-horizon DNS to return the private IP for internal queries",
+        "Verify internal access via public IP after configuration"
+      ],
+      "relevant_commands": [
+        "diagnose firewall policy list",
+        "get system nat",
+        "diagnose sniffer packet any 'host 203.0.113.50'"
+      ],
+      "affected_systems": [
+        "FortiGate firewall",
+        "web server",
+        "internal DNS"
+      ],
+      "tags": [
+        "firewall",
+        "nat",
+        "hairpin"
+      ]
+    },
+    {
+      "scenario_id": "fw-005",
+      "title": "IPv6 Firewall Allowing Unintended Traffic",
+      "category": "firewall",
+      "difficulty": "moderate",
+      "description": "A security audit found that IPv6 traffic is bypassing firewall restrictions that are enforced for IPv4. Servers that should only be accessible on specific ports are fully reachable via IPv6.",
+      "symptoms": [
+        "IPv4 firewall rules enforced correctly",
+        "IPv6 connections to all ports succeeding",
+        "ip6tables shows default ACCEPT policy",
+        "Security scan shows open ports via IPv6 that are blocked via IPv4"
+      ],
+      "environment": {
+        "firewall": "Linux iptables/ip6tables",
+        "dual_stack": true,
+        "ipv4_rules": 52,
+        "ipv6_rules": 3
+      },
+      "ground_truth_diagnosis": "The firewall rules were only configured for IPv4 (iptables) and not duplicated for IPv6 (ip6tables). Linux maintains separate rule chains for IPv4 and IPv6, and the ip6tables chains have the default ACCEPT policy with minimal rules.",
+      "ground_truth_solution": [
+        "Mirror all IPv4 iptables rules to ip6tables",
+        "Or use nftables which handles both IPv4 and IPv6 in unified rules",
+        "Set ip6tables default policy to DROP while adding rules",
+        "Add specific IPv6 permit rules matching the IPv4 security policy",
+        "Consider disabling IPv6 if not needed"
+      ],
+      "relevant_commands": [
+        "ip6tables -L -n -v",
+        "iptables -L -n -v",
+        "ip -6 addr show",
+        "ss -6 -tlnp"
+      ],
+      "affected_systems": [
+        "Linux firewall",
+        "ip6tables",
+        "server network stack"
+      ],
+      "tags": [
+        "firewall",
+        "ipv6",
+        "security-audit"
+      ]
+    },
+    {
+      "scenario_id": "lb-001",
+      "title": "Load Balancer Health Check False Positives",
+      "category": "load_balancer",
+      "difficulty": "moderate",
+      "description": "A load balancer keeps marking backend servers as healthy even though the application on those servers is returning 500 errors to real users. Traffic continues to be distributed to broken backends.",
+      "symptoms": [
+        "Users receiving 500 errors",
+        "Load balancer shows all backends healthy",
+        "Application logs show database connection failures",
+        "Health check endpoint returns 200 OK",
+        "Manual curl to backends confirms 500 errors on real endpoints"
+      ],
+      "environment": {
+        "lb": "HAProxy 2.8",
+        "backends": 4,
+        "health_check": "HTTP GET /",
+        "health_interval": "5s"
+      },
+      "ground_truth_diagnosis": "The health check is configured to hit the root path (/) which returns a static 200 OK page. The actual application endpoints that depend on the database are failing with 500 errors. The health check does not exercise the application's critical dependencies.",
+      "ground_truth_solution": [
+        "Configure health check to use a dedicated /health endpoint that verifies database connectivity",
+        "Implement deep health checks that test all critical dependencies",
+        "Configure the health check to expect specific response body content",
+        "Add HTTP status code validation beyond just 2xx acceptance"
+      ],
+      "relevant_commands": [
+        "curl -v backend:80/health",
+        "haproxy -c -f /etc/haproxy/haproxy.cfg",
+        "show stat on haproxy socket"
+      ],
+      "affected_systems": [
+        "HAProxy load balancer",
+        "backend servers",
+        "health check system"
+      ],
+      "tags": [
+        "load-balancer",
+        "health-check",
+        "monitoring"
+      ]
+    },
+    {
+      "scenario_id": "lb-002",
+      "title": "Sticky Sessions Breaking After Load Balancer Restart",
+      "category": "load_balancer",
+      "difficulty": "simple",
+      "description": "After restarting the load balancer for a configuration update, all users are being logged out of the web application. The application uses server-side sessions.",
+      "symptoms": [
+        "All active user sessions lost after LB restart",
+        "Users forced to re-authenticate",
+        "Session cookie still present in browser",
+        "Backend servers still have session data in memory"
+      ],
+      "environment": {
+        "lb": "nginx",
+        "session_affinity": "cookie-based",
+        "backends": 3
+      },
+      "ground_truth_diagnosis": "The load balancer uses a cookie-based session affinity with server identifiers generated from upstream block order. After the restart, nginx reassigned internal server IDs, so existing session cookies map to different backends than where the session data is stored.",
+      "ground_truth_solution": [
+        "Use explicit server names in upstream block instead of auto-generated IDs",
+        "Configure sticky cookie with consistent server identifiers",
+        "Or migrate to centralized session storage (Redis/Memcached)",
+        "Implement graceful reload instead of full restart for config changes"
+      ],
+      "relevant_commands": [
+        "nginx -t",
+        "nginx -s reload",
+        "curl -v -b 'session=abc' backend"
+      ],
+      "affected_systems": [
+        "nginx load balancer",
+        "backend application servers",
+        "user sessions"
+      ],
+      "tags": [
+        "load-balancer",
+        "sessions",
+        "affinity"
+      ]
+    },
+    {
+      "scenario_id": "lb-003",
+      "title": "SSL Termination Certificate Chain Incomplete",
+      "category": "load_balancer",
+      "difficulty": "moderate",
+      "description": "Some clients (especially mobile devices and older browsers) report SSL errors when connecting to the website through the load balancer. Desktop Chrome and Firefox work fine.",
+      "symptoms": [
+        "SSL errors on mobile devices and curl",
+        "Desktop browsers work without errors",
+        "SSL Labs test shows chain issues",
+        "Certificate itself is valid and not expired",
+        "Direct backend connection with SSL works"
+      ],
+      "environment": {
+        "lb": "HAProxy 2.8",
+        "cert_provider": "DigiCert",
+        "tls_version": "1.2+"
+      },
+      "ground_truth_diagnosis": "The SSL certificate bundle on the load balancer is missing the intermediate CA certificate. Modern desktop browsers can fetch missing intermediates via AIA (Authority Information Access), but mobile clients and curl cannot, causing the chain validation to fail.",
+      "ground_truth_solution": [
+        "Download the intermediate CA certificate from DigiCert",
+        "Concatenate server cert + intermediate cert into the PEM bundle",
+        "Update the HAProxy ssl-cert path to the complete bundle",
+        "Reload HAProxy and verify with SSL Labs or openssl s_client"
+      ],
+      "relevant_commands": [
+        "openssl s_client -connect host:443 -showcerts",
+        "openssl verify -CAfile chain.pem cert.pem",
+        "haproxy -c -f /etc/haproxy/haproxy.cfg"
+      ],
+      "affected_systems": [
+        "HAProxy load balancer",
+        "SSL certificate chain"
+      ],
+      "tags": [
+        "load-balancer",
+        "ssl",
+        "certificate"
+      ]
+    },
+    {
+      "scenario_id": "lb-004",
+      "title": "Load Balancer Uneven Distribution Under Low Traffic",
+      "category": "load_balancer",
+      "difficulty": "simple",
+      "description": "During off-peak hours, monitoring shows that one backend server handles 80% of requests while the other three are nearly idle. During peak hours, distribution is roughly even.",
+      "symptoms": [
+        "Uneven traffic distribution during low traffic",
+        "One server consistently overloaded relative to peers",
+        "Even distribution returns during high traffic",
+        "Round-robin algorithm configured",
+        "No server weights configured"
+      ],
+      "environment": {
+        "lb": "nginx",
+        "algorithm": "round-robin",
+        "backends": 4,
+        "keepalive_connections": 64
+      },
+      "ground_truth_diagnosis": "HTTP keepalive connections are configured with a high keepalive count (64). During low traffic, a single keepalive connection handles multiple sequential requests to the same backend. Round-robin only applies to new connection establishment, not to requests within existing keepalive connections.",
+      "ground_truth_solution": [
+        "Reduce keepalive connection count to a lower value (e.g., 8)",
+        "Or switch to least-connections algorithm which accounts for active request count",
+        "Or configure keepalive_requests to limit requests per connection",
+        "Monitor per-backend request rates after adjustment"
+      ],
+      "relevant_commands": [
+        "curl -v backend:80",
+        "ss -s",
+        "nginx -T | grep keepalive"
+      ],
+      "affected_systems": [
+        "nginx load balancer",
+        "backend servers"
+      ],
+      "tags": [
+        "load-balancer",
+        "distribution",
+        "keepalive"
+      ]
+    },
+    {
+      "scenario_id": "cert-001",
+      "title": "Wildcard Certificate Not Matching Subdomain",
+      "category": "certificate",
+      "difficulty": "simple",
+      "description": "A wildcard SSL certificate (*.example.com) is installed but users get certificate warnings when accessing deep.sub.example.com.",
+      "symptoms": [
+        "SSL warning for deep.sub.example.com",
+        "No warning for app.example.com",
+        "Certificate shows *.example.com as CN/SAN",
+        "Certificate is valid and not expired"
+      ],
+      "environment": {
+        "cert_type": "wildcard",
+        "cn": "*.example.com",
+        "problem_host": "deep.sub.example.com"
+      },
+      "ground_truth_diagnosis": "Wildcard certificates only match a single level of subdomain. The wildcard *.example.com matches app.example.com but NOT deep.sub.example.com (two levels deep). This is per RFC 6125.",
+      "ground_truth_solution": [
+        "Obtain a separate certificate for *.sub.example.com",
+        "Or add deep.sub.example.com as a SAN on the existing certificate",
+        "Or restructure the hostname to avoid multi-level subdomains",
+        "Consider using a certificate with multiple wildcard SANs"
+      ],
+      "relevant_commands": [
+        "openssl s_client -connect deep.sub.example.com:443",
+        "openssl x509 -in cert.pem -noout -text | grep -A1 'Subject Alternative'"
+      ],
+      "affected_systems": [
+        "web server",
+        "SSL certificate"
+      ],
+      "tags": [
+        "certificate",
+        "wildcard",
+        "tls"
+      ]
+    },
+    {
+      "scenario_id": "cert-002",
+      "title": "Certificate Expiry Causing Service Outage",
+      "category": "certificate",
+      "difficulty": "simple",
+      "description": "A critical API endpoint suddenly started returning TLS handshake failures at 3 AM. No changes were made to the server. All clients connecting to the API report SSL errors.",
+      "symptoms": [
+        "TLS handshake failure for all clients",
+        "No server configuration changes",
+        "Issue started exactly at midnight UTC",
+        "Other endpoints on the same server work (different certificates)",
+        "curl shows certificate expired error"
+      ],
+      "environment": {
+        "server": "nginx 1.24",
+        "cert_provider": "Let's Encrypt",
+        "auto_renewal": "certbot"
+      },
+      "ground_truth_diagnosis": "The Let's Encrypt certificate expired because the certbot auto-renewal cron job failed silently. The certbot renewal hook that reloads nginx was misconfigured, so even though the certificate was renewed on disk, nginx continued serving the old expired certificate from memory.",
+      "ground_truth_solution": [
+        "Renew the certificate manually with certbot renew --force-renewal",
+        "Fix the post-renewal hook to properly reload nginx (nginx -s reload)",
+        "Verify the renewed certificate is being served",
+        "Set up certificate expiry monitoring with alerting at 14 and 7 days before expiry"
+      ],
+      "relevant_commands": [
+        "openssl s_client -connect api.example.com:443",
+        "certbot certificates",
+        "certbot renew --dry-run",
+        "openssl x509 -in /etc/letsencrypt/live/api.example.com/cert.pem -noout -dates"
+      ],
+      "affected_systems": [
+        "nginx web server",
+        "certbot",
+        "Let's Encrypt certificate"
+      ],
+      "tags": [
+        "certificate",
+        "expiry",
+        "automation"
+      ]
+    },
+    {
+      "scenario_id": "cert-003",
+      "title": "Mutual TLS Authentication Failure",
+      "category": "certificate",
+      "difficulty": "complex",
+      "description": "A microservice mesh using mutual TLS (mTLS) has service-to-service communication failures after rotating the CA certificate. Some services communicate fine while others fail with TLS handshake errors.",
+      "symptoms": [
+        "TLS handshake failures between specific service pairs",
+        "Error: certificate signed by unknown authority",
+        "Services restarted after CA rotation work fine",
+        "Long-running services fail",
+        "CA bundle on failing services shows new CA only"
+      ],
+      "environment": {
+        "mesh": "Istio 1.20",
+        "ca_rotation": "manual",
+        "services": 45,
+        "cert_lifetime": "24h"
+      },
+      "ground_truth_diagnosis": "During CA rotation, services that were restarted received certificates signed by the new CA and have both old and new CA certs in their trust bundle. Long-running services still hold certificates signed by the old CA and only have the new CA in their trust bundle (pushed via config update). They present old-CA-signed certs that the restarted services cannot validate because restarted services only trust the new CA.",
+      "ground_truth_solution": [
+        "Ensure both old and new CA certificates are in all service trust bundles during the transition period",
+        "Rolling restart all services to pick up certificates signed by the new CA",
+        "Implement graceful CA rotation with overlap period",
+        "Configure automatic certificate rotation with shorter lifetimes",
+        "Verify mTLS handshakes succeed between all service pairs after rotation"
+      ],
+      "relevant_commands": [
+        "openssl s_client -connect service:443 -cert client.pem -key key.pem",
+        "istioctl proxy-config secret pod-name",
+        "kubectl logs -l app=service-name -c istio-proxy"
+      ],
+      "affected_systems": [
+        "Istio service mesh",
+        "service certificates",
+        "CA trust chain",
+        "long-running pods"
+      ],
+      "red_herrings": [
+        "Istio control plane shows healthy status"
+      ],
+      "tags": [
+        "certificate",
+        "mtls",
+        "service-mesh",
+        "ca-rotation",
+        "multi-system"
+      ]
+    },
+    {
+      "scenario_id": "cert-004",
+      "title": "OCSP Stapling Failure Causing Slow TLS",
+      "category": "certificate",
+      "difficulty": "moderate",
+      "description": "Users report that the website takes several seconds to load on first visit but subsequent page loads are fast. The issue is worse on mobile networks.",
+      "symptoms": [
+        "Slow initial page load (5-10 seconds)",
+        "Subsequent loads are fast",
+        "TLS handshake takes most of the initial delay",
+        "Server CPU and memory normal",
+        "Issue correlates with OCSP responder availability"
+      ],
+      "environment": {
+        "server": "nginx 1.24",
+        "ocsp_stapling": "off",
+        "cert_provider": "DigiCert"
+      },
+      "ground_truth_diagnosis": "OCSP stapling is not enabled on the server. Clients are performing OCSP checks by contacting the CA's OCSP responder directly during the TLS handshake. The OCSP responder is slow or unreliable, adding 3-8 seconds to the initial TLS handshake. Mobile networks amplify this due to higher latency.",
+      "ground_truth_solution": [
+        "Enable OCSP stapling in nginx with ssl_stapling on",
+        "Configure ssl_stapling_verify on with the CA bundle",
+        "Set resolver for OCSP queries",
+        "Verify stapling with openssl s_client -status",
+        "Monitor OCSP stapling status in nginx error log"
+      ],
+      "relevant_commands": [
+        "openssl s_client -connect host:443 -status",
+        "nginx -t",
+        "curl -o /dev/null -w '%{time_starttransfer}' https://host"
+      ],
+      "affected_systems": [
+        "nginx web server",
+        "OCSP responder",
+        "TLS handshake"
+      ],
+      "tags": [
+        "certificate",
+        "ocsp",
+        "performance",
+        "tls"
+      ]
+    },
+    {
+      "scenario_id": "disk-001",
+      "title": "Disk Full Despite No Large Files",
+      "category": "disk",
+      "difficulty": "moderate",
+      "description": "A server reports 100% disk usage on the root partition, but du -sh / shows only 15GB used on a 50GB disk. The discrepancy cannot be explained by reserved blocks.",
+      "symptoms": [
+        "df shows 100% disk usage",
+        "du shows only 15GB used",
+        "Cannot create new files",
+        "No large files found with find",
+        "Disk was fine yesterday"
+      ],
+      "environment": {
+        "os": "Ubuntu 22.04",
+        "filesystem": "ext4",
+        "disk_size": "50GB"
+      },
+      "ground_truth_diagnosis": "A log rotation job failed and the application continued writing to the old log file. The process was then restarted, but the old file handle remained open by a zombie child process. The file was deleted from the filesystem (invisible to du) but the space is not reclaimed until the process closes the file handle. The deleted-but-open file is consuming 35GB.",
+      "ground_truth_solution": [
+        "Identify the process holding deleted file handles with lsof +L1",
+        "Kill or restart the process holding the deleted file handle",
+        "Verify disk space is reclaimed after process termination",
+        "Fix the log rotation configuration to use copytruncate",
+        "Set up disk space monitoring with early warning alerts"
+      ],
+      "relevant_commands": [
+        "df -h",
+        "du -sh /*",
+        "lsof +L1",
+        "find / -xdev -size +100M"
+      ],
+      "affected_systems": [
+        "root filesystem",
+        "application process",
+        "log rotation"
+      ],
+      "tags": [
+        "disk",
+        "filesystem",
+        "deleted-files",
+        "lsof"
+      ]
+    },
+    {
+      "scenario_id": "disk-002",
+      "title": "Inode Exhaustion on Mail Server",
+      "category": "disk",
+      "difficulty": "moderate",
+      "description": "A mail server cannot deliver new messages. The error log shows 'No space left on device' but df -h shows 60% disk space available.",
+      "symptoms": [
+        "Cannot create new files",
+        "df -h shows 60% space available",
+        "Mail delivery failing with ENOSPC",
+        "Small file creation fails",
+        "Large file creation also fails"
+      ],
+      "environment": {
+        "os": "CentOS 8",
+        "filesystem": "ext4",
+        "disk_size": "200GB",
+        "mail_software": "Postfix"
+      },
+      "ground_truth_diagnosis": "The filesystem has exhausted all available inodes despite having free disk space. Each file or directory consumes one inode, and the mail spool directory contains millions of tiny queue files from a spam flood that overwhelmed the system.",
+      "ground_truth_solution": [
+        "Check inode usage with df -i",
+        "Identify the directory with the most files (likely /var/spool/postfix)",
+        "Remove old queue files with postsuper -d ALL deferred",
+        "Consider reformatting with more inodes or using XFS which handles inodes dynamically",
+        "Implement mail queue size monitoring"
+      ],
+      "relevant_commands": [
+        "df -i",
+        "df -h",
+        "find /var/spool -type f | wc -l",
+        "postqueue -p | tail -1"
+      ],
+      "affected_systems": [
+        "mail server filesystem",
+        "Postfix mail queue",
+        "inode table"
+      ],
+      "tags": [
+        "disk",
+        "inode",
+        "mail-server"
+      ]
+    },
+    {
+      "scenario_id": "disk-003",
+      "title": "RAID Array Degraded Performance",
+      "category": "disk",
+      "difficulty": "complex",
+      "description": "A database server has experienced a gradual performance degradation over the past week. Query response times have tripled and disk I/O wait is consistently high.",
+      "symptoms": [
+        "High iowait percentage (40%+)",
+        "Query response times tripled",
+        "Gradual degradation over 7 days",
+        "No change in query volume or pattern",
+        "System memory and CPU otherwise normal"
+      ],
+      "environment": {
+        "raid": "RAID-10",
+        "disks": 8,
+        "controller": "MegaRAID",
+        "disk_type": "SAS 10K RPM"
+      },
+      "ground_truth_diagnosis": "One disk in the RAID-10 array is experiencing predictive failure (SMART warnings) and the RAID controller has proactively initiated a rebuild onto the hot spare. The rebuild process competes with production I/O, and the degraded array has reduced read performance because mirror reads can no longer load-balance across the failed pair.",
+      "ground_truth_solution": [
+        "Check RAID status with megacli -LDInfo -Lall -aALL",
+        "Monitor rebuild progress and ETA",
+        "Reduce rebuild rate if production impact is critical with megacli -AdpSetProp RebuildRate 30",
+        "Replace the failed disk after rebuild completes",
+        "Set up SMART monitoring with automated alerts for predictive failures"
+      ],
+      "relevant_commands": [
+        "megacli -LDInfo -Lall -aALL",
+        "megacli -PDList -aALL",
+        "smartctl -a /dev/sda",
+        "iostat -xz 1 5",
+        "cat /proc/mdstat"
+      ],
+      "affected_systems": [
+        "RAID controller",
+        "disk array",
+        "database server"
+      ],
+      "red_herrings": [
+        "Application deployment happened 2 days into the degradation period"
+      ],
+      "tags": [
+        "disk",
+        "raid",
+        "performance",
+        "database"
+      ]
+    },
+    {
+      "scenario_id": "disk-004",
+      "title": "LVM Snapshot Consuming All Free Space",
+      "category": "disk",
+      "difficulty": "moderate",
+      "description": "A server ran out of disk space on the data volume. The volume group has no free extents left even though the logical volume was provisioned at only 50% of the VG.",
+      "symptoms": [
+        "Data LV at 100% usage",
+        "VG shows 0 free extents",
+        "LV was configured as 50% of VG",
+        "Backup job started failing 3 days ago",
+        "No new data written in significant volume"
+      ],
+      "environment": {
+        "os": "RHEL 9",
+        "vg_size": "500GB",
+        "lv_data_size": "250GB",
+        "lvm_snapshot": true
+      },
+      "ground_truth_diagnosis": "An LVM snapshot was created for the backup job 3 days ago and was never removed. The snapshot's COW (copy-on-write) space has grown to consume all remaining free VG extents as the origin volume continued to receive writes. The backup job failed because the snapshot overflowed.",
+      "ground_truth_solution": [
+        "Remove the stale snapshot with lvremove",
+        "Verify VG free space is reclaimed with vgs",
+        "Fix the backup script to remove snapshots after backup completion",
+        "Set snapshot autoextend in lvm.conf as a safety net",
+        "Add monitoring for snapshot utilization percentage"
+      ],
+      "relevant_commands": [
+        "lvs -a",
+        "vgs",
+        "lvdisplay",
+        "lvremove /dev/vg/snap_data"
+      ],
+      "affected_systems": [
+        "LVM volume group",
+        "data logical volume",
+        "snapshot",
+        "backup system"
+      ],
+      "tags": [
+        "disk",
+        "lvm",
+        "snapshot",
+        "backup"
+      ]
+    },
+    {
+      "scenario_id": "mem-001",
+      "title": "Java Application Memory Leak",
+      "category": "memory",
+      "difficulty": "moderate",
+      "description": "A Java web application's memory usage grows steadily over 3-4 days until the JVM runs out of heap space and crashes with an OutOfMemoryError. Restarting the application temporarily resolves the issue.",
+      "symptoms": [
+        "Gradual heap memory growth over days",
+        "OutOfMemoryError after 3-4 days",
+        "Restart temporarily fixes the issue",
+        "GC pauses increasing over time",
+        "Old generation heap fill rate increasing"
+      ],
+      "environment": {
+        "jvm": "OpenJDK 17",
+        "heap_max": "4GB",
+        "gc": "G1GC",
+        "framework": "Spring Boot 3.1"
+      },
+      "ground_truth_diagnosis": "A Spring Boot endpoint handler creates database connection objects in a request-scoped bean but stores references to them in an application-scoped cache map that is never evicted. Each request leaks a connection wrapper object, gradually filling the old generation heap.",
+      "ground_truth_solution": [
+        "Take a heap dump with jmap -dump:live,format=b,file=heap.hprof PID",
+        "Analyze with Eclipse MAT to identify the leak dominator tree",
+        "Fix the connection cache to use weak references or implement TTL eviction",
+        "Deploy the fix and monitor heap usage over several days",
+        "Configure JVM to take heap dump on OOM with -XX:+HeapDumpOnOutOfMemoryError"
+      ],
+      "relevant_commands": [
+        "jmap -dump:live,format=b,file=heap.hprof PID",
+        "jstat -gcutil PID 5s",
+        "ps aux --sort=-%mem | head -10",
+        "free -m"
+      ],
+      "affected_systems": [
+        "Java application",
+        "JVM heap",
+        "database connections"
+      ],
+      "tags": [
+        "memory",
+        "java",
+        "leak",
+        "application"
+      ]
+    },
+    {
+      "scenario_id": "mem-002",
+      "title": "Linux OOM Killer Targeting Wrong Process",
+      "category": "memory",
+      "difficulty": "complex",
+      "description": "A production database server's PostgreSQL process is being killed by the OOM killer every few days, even though the database is configured to use only 25% of available memory. A different process (monitoring agent) is the actual memory hog but survives.",
+      "symptoms": [
+        "PostgreSQL killed by OOM killer periodically",
+        "dmesg shows OOM killer invoked",
+        "Monitoring agent using 60% of memory",
+        "PostgreSQL configured for 25% shared_buffers",
+        "Monitoring agent has oom_score_adj set to -900"
+      ],
+      "environment": {
+        "os": "Ubuntu 22.04",
+        "ram": "64GB",
+        "postgresql_shared_buffers": "16GB",
+        "monitoring_agent": "custom"
+      },
+      "ground_truth_diagnosis": "The monitoring agent has been configured with oom_score_adj of -900, making it nearly immune to the OOM killer. When memory pressure occurs (monitoring agent consuming 60% + PostgreSQL 25% + other processes), the OOM killer targets PostgreSQL because it has the highest adjusted OOM score among remaining processes.",
+      "ground_truth_solution": [
+        "Fix the monitoring agent memory leak or limit its memory usage with cgroup limits",
+        "Remove or adjust the oom_score_adj on the monitoring agent",
+        "Set oom_score_adj to -500 for PostgreSQL to protect it",
+        "Configure memory cgroups to enforce limits on the monitoring agent",
+        "Set up memory usage alerting before OOM killer triggers"
+      ],
+      "relevant_commands": [
+        "dmesg | grep -i oom",
+        "cat /proc/$(pidof postgres)/oom_score",
+        "cat /proc/$(pidof monitor-agent)/oom_score_adj",
+        "ps aux --sort=-%mem | head -20",
+        "free -m"
+      ],
+      "affected_systems": [
+        "PostgreSQL database",
+        "monitoring agent",
+        "OOM killer",
+        "memory subsystem"
+      ],
+      "red_herrings": [
+        "PostgreSQL slow query log shows some long-running queries"
+      ],
+      "tags": [
+        "memory",
+        "oom-killer",
+        "linux",
+        "database",
+        "multi-system"
+      ]
+    },
+    {
+      "scenario_id": "mem-003",
+      "title": "Container Memory Limit Causing OOMKilled",
+      "category": "memory",
+      "difficulty": "simple",
+      "description": "A containerized application is being OOMKilled by Kubernetes every few hours. The application worked fine in the staging environment with the same memory limits.",
+      "symptoms": [
+        "Pod status shows OOMKilled",
+        "Container restarts every 2-3 hours",
+        "Same image works in staging",
+        "Memory limit set to 512Mi",
+        "Application handles more traffic in production"
+      ],
+      "environment": {
+        "orchestrator": "Kubernetes 1.28",
+        "memory_limit": "512Mi",
+        "memory_request": "256Mi"
+      },
+      "ground_truth_diagnosis": "The production environment handles 3x more traffic than staging. The application's memory usage scales linearly with concurrent connections, and production traffic pushes memory consumption above the 512Mi container limit, triggering the OOMKilled by the kubelet cgroup enforcement.",
+      "ground_truth_solution": [
+        "Increase the container memory limit to match production needs (e.g., 1Gi)",
+        "Set memory request closer to expected usage for proper scheduling",
+        "Profile the application to understand per-connection memory overhead",
+        "Implement horizontal pod autoscaling to distribute load",
+        "Add resource monitoring dashboards for the deployment"
+      ],
+      "relevant_commands": [
+        "kubectl describe pod app-pod",
+        "kubectl top pod app-pod",
+        "kubectl get events --field-selector reason=OOMKilled"
+      ],
+      "affected_systems": [
+        "Kubernetes pod",
+        "container runtime",
+        "application"
+      ],
+      "tags": [
+        "memory",
+        "kubernetes",
+        "container",
+        "oom"
+      ]
+    },
+    {
+      "scenario_id": "mem-004",
+      "title": "Swap Thrashing Causing System Slowdown",
+      "category": "memory",
+      "difficulty": "moderate",
+      "description": "A server has become extremely slow with all operations taking 10-100x longer than normal. The server has not crashed but is nearly unresponsive.",
+      "symptoms": [
+        "All operations extremely slow",
+        "High disk I/O on swap partition",
+        "System load average at 50+",
+        "Interactive SSH sessions lag by seconds",
+        "Top shows high wa (I/O wait) percentage"
+      ],
+      "environment": {
+        "os": "Debian 12",
+        "ram": "16GB",
+        "swap": "32GB",
+        "swappiness": 60
+      },
+      "ground_truth_diagnosis": "Multiple application processes have collectively exceeded physical RAM, causing the system to heavily use swap space. The high swappiness value (60) encourages aggressive swapping. The system is in a swap thrash state where pages are constantly being swapped in and out, creating a disk I/O bottleneck.",
+      "ground_truth_solution": [
+        "Identify and terminate or restart the memory-heavy processes",
+        "Reduce vm.swappiness to 10 to prefer keeping pages in RAM",
+        "Add more physical RAM to the server",
+        "Implement per-process memory limits with cgroups or systemd MemoryMax",
+        "Set up memory usage monitoring to catch issues before swap thrashing begins"
+      ],
+      "relevant_commands": [
+        "free -m",
+        "vmstat 1 5",
+        "swapon --show",
+        "ps aux --sort=-%mem | head -20",
+        "sysctl vm.swappiness"
+      ],
+      "affected_systems": [
+        "server memory subsystem",
+        "swap partition",
+        "all applications"
+      ],
+      "tags": [
+        "memory",
+        "swap",
+        "performance",
+        "linux"
+      ]
+    },
+    {
+      "scenario_id": "net-001",
+      "title": "VLAN Trunk Misconfiguration Causing Partial Connectivity",
+      "category": "general_network",
+      "difficulty": "moderate",
+      "description": "After a switch replacement, some VLANs have connectivity through the trunk link while others do not. The trunk link is up and passing traffic for VLAN 1 and VLAN 10 but not VLAN 20 or VLAN 30.",
+      "symptoms": [
+        "VLAN 1 and 10 traffic works",
+        "VLAN 20 and 30 traffic does not pass",
+        "Trunk link is physically up",
+        "Switchport shows as trunk mode",
+        "STP shows no blocking state on the port"
+      ],
+      "environment": {
+        "switch_new": "Cisco C9300",
+        "switch_peer": "Cisco C3850",
+        "trunk_protocol": "802.1Q"
+      },
+      "ground_truth_diagnosis": "The replacement switch's trunk port has an explicit allowed VLAN list that only includes VLANs 1 and 10. The previous switch had 'switchport trunk allowed vlan all' but the new switch was configured from a template that specifies only the management and server VLANs.",
+      "ground_truth_solution": [
+        "Add missing VLANs to the trunk allowed list: switchport trunk allowed vlan add 20,30",
+        "Verify VLANs are passing traffic with show interface trunk",
+        "Update the switch configuration template to include all required VLANs",
+        "Document the required VLAN list for trunk ports in the network standards"
+      ],
+      "relevant_commands": [
+        "show interface trunk",
+        "show vlan brief",
+        "show running-config interface",
+        "show spanning-tree vlan 20"
+      ],
+      "affected_systems": [
+        "new switch",
+        "peer switch",
+        "trunk link"
+      ],
+      "tags": [
+        "network",
+        "vlan",
+        "trunk",
+        "switch"
+      ]
+    },
+    {
+      "scenario_id": "net-002",
+      "title": "ARP Table Overflow on Layer 3 Switch",
+      "category": "general_network",
+      "difficulty": "complex",
+      "description": "A core Layer 3 switch is intermittently dropping traffic to random destinations. The issue is non-deterministic and affects different hosts at different times. CPU utilization spikes periodically.",
+      "symptoms": [
+        "Intermittent connectivity loss to random hosts",
+        "CPU spikes every 2-3 minutes",
+        "ARP incomplete entries in table",
+        "Control plane policing drops increasing",
+        "Hosts can be pinged after flushing ARP for their IP"
+      ],
+      "environment": {
+        "switch": "Arista 7280R",
+        "connected_hosts": 8000,
+        "arp_table_max": 4096,
+        "subnets": "multiple /22"
+      },
+      "ground_truth_diagnosis": "The ARP table maximum size (4096 entries) is smaller than the number of active hosts (8000) on the connected subnets. The switch constantly evicts and re-learns ARP entries, causing periodic ARP resolution failures and CPU spikes from the ARP process running in software rather than hardware forwarding.",
+      "ground_truth_solution": [
+        "Increase the ARP table size with ip arp cache-limit 16000",
+        "Increase the ARP timeout to reduce churn",
+        "Consider segmenting the large subnets into smaller broadcast domains",
+        "Monitor ARP table utilization as a key health metric",
+        "Verify hardware TCAM can support the larger table"
+      ],
+      "relevant_commands": [
+        "show arp summary",
+        "show ip arp",
+        "show platform hardware tcam utilization",
+        "show cpu processes sorted"
+      ],
+      "affected_systems": [
+        "core L3 switch",
+        "ARP table",
+        "connected hosts"
+      ],
+      "red_herrings": [
+        "Some CRC errors on uplink but within acceptable range"
+      ],
+      "tags": [
+        "network",
+        "arp",
+        "capacity",
+        "switch",
+        "multi-system"
+      ]
+    },
+    {
+      "scenario_id": "net-003",
+      "title": "802.1X Port Authentication Blocking DHCP",
+      "category": "general_network",
+      "difficulty": "moderate",
+      "description": "New devices plugged into network ports are not getting IP addresses via DHCP. Existing devices that were already authenticated work fine. The issue started after a network security upgrade.",
+      "symptoms": [
+        "New devices not getting DHCP addresses",
+        "Existing devices work normally",
+        "DHCP server logs show no requests from new devices",
+        "Ports show up/up but traffic not passing",
+        "Authentication server (RADIUS) is reachable"
+      ],
+      "environment": {
+        "switch": "HP Aruba 2930F",
+        "authentication": "802.1X",
+        "dhcp_server": "Windows Server 2022"
+      },
+      "ground_truth_diagnosis": "802.1X port authentication is configured but DHCP traffic (which occurs before authentication) is being blocked because the pre-authentication ACL (pre-auth VLAN/ACL) does not permit DHCP. New devices cannot obtain an IP address needed to reach the authentication portal or perform 802.1X exchange.",
+      "ground_truth_solution": [
+        "Configure a pre-authentication ACL that permits DHCP (UDP ports 67-68)",
+        "Or configure a guest VLAN for unauthenticated devices with DHCP access",
+        "Or enable MAB (MAC Authentication Bypass) as a fallback for non-802.1X devices",
+        "Test device onboarding flow after ACL change",
+        "Document the authentication flow in network operations procedures"
+      ],
+      "relevant_commands": [
+        "show port-access authenticator",
+        "show port-access clients",
+        "show running-config aaa",
+        "debug dot1x all"
+      ],
+      "affected_systems": [
+        "access switch",
+        "802.1X authenticator",
+        "DHCP server",
+        "new client devices"
+      ],
+      "tags": [
+        "network",
+        "802.1x",
+        "dhcp",
+        "authentication"
+      ]
+    },
+    {
+      "scenario_id": "net-004",
+      "title": "TCP Window Scaling Disabled Causing Slow WAN Transfers",
+      "category": "general_network",
+      "difficulty": "moderate",
+      "description": "File transfers between two offices connected by a 100Mbps WAN link never exceed 5Mbps throughput. Bandwidth tests confirm the WAN link capacity is 100Mbps. Local transfers in each office saturate their LAN.",
+      "symptoms": [
+        "WAN transfers capped at ~5Mbps",
+        "WAN link capacity verified at 100Mbps",
+        "Local transfers at full speed",
+        "No packet loss observed",
+        "RTT between sites is 50ms"
+      ],
+      "environment": {
+        "wan_bandwidth": "100Mbps",
+        "rtt": "50ms",
+        "os_source": "Windows Server 2019",
+        "os_dest": "Linux"
+      },
+      "ground_truth_diagnosis": "TCP window scaling (RFC 1323) is disabled on the Windows Server. Without window scaling, the maximum TCP window size is 65535 bytes. With a 50ms RTT, the maximum throughput is 65535*8/0.050 = ~10.5Mbps. With protocol overhead, effective throughput is around 5Mbps. This is the classic bandwidth-delay product limitation.",
+      "ground_truth_solution": [
+        "Enable TCP window scaling on the Windows Server: netsh int tcp set global autotuninglevel=normal",
+        "Verify TCP window scale option appears in SYN packets",
+        "Test throughput after enabling window scaling",
+        "Ensure intermediate firewalls and WAN optimizers are not stripping TCP options"
+      ],
+      "relevant_commands": [
+        "netsh int tcp show global",
+        "iperf3 -c remote-host",
+        "tcpdump -n -v 'tcp[tcpflags] & tcp-syn != 0'",
+        "ss -i"
+      ],
+      "affected_systems": [
+        "Windows Server",
+        "WAN link",
+        "TCP stack"
+      ],
+      "tags": [
+        "network",
+        "tcp",
+        "performance",
+        "wan"
+      ]
+    },
+    {
+      "scenario_id": "k8s-001",
+      "title": "Pod Stuck in Pending Due to Taint",
+      "category": "kubernetes",
+      "difficulty": "simple",
+      "description": "A deployment's pods are stuck in Pending state. The cluster has available CPU and memory resources but the scheduler cannot place the pods.",
+      "symptoms": [
+        "Pods in Pending state",
+        "Events show FailedScheduling",
+        "Cluster has available resources",
+        "Node resource utilization below 50%",
+        "Other deployments scheduling fine"
+      ],
+      "environment": {
+        "cluster": "Kubernetes 1.28",
+        "nodes": 5,
+        "scheduler": "default"
+      },
+      "ground_truth_diagnosis": "The worker nodes have a taint (dedicated=gpu:NoSchedule) that was applied during a maintenance operation and not removed. The pods do not have a matching toleration, so the scheduler cannot place them on any node.",
+      "ground_truth_solution": [
+        "Remove the incorrect taint from the nodes: kubectl taint nodes --all dedicated=gpu:NoSchedule-",
+        "Or add a toleration to the deployment spec if the taint is intentional",
+        "Verify pods transition from Pending to Running",
+        "Review node taint procedures in runbook"
+      ],
+      "relevant_commands": [
+        "kubectl describe pod pending-pod",
+        "kubectl get nodes -o json | grep -A5 taints",
+        "kubectl get events --sort-by=.lastTimestamp"
+      ],
+      "affected_systems": [
+        "Kubernetes scheduler",
+        "worker nodes",
+        "deployment pods"
+      ],
+      "tags": [
+        "kubernetes",
+        "scheduling",
+        "taints"
+      ]
+    },
+    {
+      "scenario_id": "k8s-002",
+      "title": "Service Endpoints Not Updating After Deployment",
+      "category": "kubernetes",
+      "difficulty": "moderate",
+      "description": "After deploying a new version of a service, the Kubernetes Service still routes traffic to old pods. The new pods are running and ready but receive no traffic.",
+      "symptoms": [
+        "New pods are Running and Ready",
+        "Old pods still receiving traffic",
+        "Service exists with correct selector",
+        "Endpoints resource shows old pod IPs only",
+        "kubectl describe service shows wrong endpoints"
+      ],
+      "environment": {
+        "cluster": "Kubernetes 1.28",
+        "service_type": "ClusterIP",
+        "deployment_strategy": "RollingUpdate"
+      },
+      "ground_truth_diagnosis": "The deployment's new pod template has different labels than the old version. The Service selector matches the old labels but not the new ones. The Service endpoints only include pods matching the selector, which are the old pods.",
+      "ground_truth_solution": [
+        "Update the Service selector to match the new pod labels",
+        "Or fix the deployment template labels to match the existing Service selector",
+        "Verify endpoints include new pod IPs with kubectl get endpoints",
+        "Validate end-to-end connectivity to the new pods through the Service"
+      ],
+      "relevant_commands": [
+        "kubectl get endpoints service-name",
+        "kubectl describe service service-name",
+        "kubectl get pods --show-labels",
+        "kubectl describe deployment"
+      ],
+      "affected_systems": [
+        "Kubernetes Service",
+        "Endpoints controller",
+        "deployment pods"
+      ],
+      "tags": [
+        "kubernetes",
+        "service",
+        "labels",
+        "networking"
+      ]
+    },
+    {
+      "scenario_id": "k8s-003",
+      "title": "PersistentVolumeClaim Stuck in Pending",
+      "category": "kubernetes",
+      "difficulty": "moderate",
+      "description": "A StatefulSet cannot start because its PersistentVolumeClaims are stuck in Pending state. The storage class exists and other PVCs using the same class have provisioned successfully in the past.",
+      "symptoms": [
+        "PVC in Pending state",
+        "StatefulSet pods not created",
+        "Storage class exists and has provisioner",
+        "Events show provisioning failed",
+        "CSI driver pods are running"
+      ],
+      "environment": {
+        "cluster": "Kubernetes 1.28",
+        "storage_class": "csi-ceph-rbd",
+        "csi_driver": "ceph-csi"
+      },
+      "ground_truth_diagnosis": "The Ceph storage pool referenced by the storage class has reached its maximum quota. The CSI provisioner attempts to create the RBD image but Ceph rejects it with ENOSPC. The error is logged in the CSI provisioner but the PVC event only shows a generic provisioning failed message.",
+      "ground_truth_solution": [
+        "Check Ceph pool usage with ceph osd pool stats",
+        "Increase the pool quota or add more OSDs to the Ceph cluster",
+        "Clean up unused RBD images and snapshots",
+        "Verify PVC provisions after quota increase",
+        "Set up Ceph pool utilization monitoring"
+      ],
+      "relevant_commands": [
+        "kubectl describe pvc data-statefulset-0",
+        "kubectl get events --field-selector reason=ProvisioningFailed",
+        "ceph osd pool stats",
+        "rbd ls pool-name"
+      ],
+      "affected_systems": [
+        "Kubernetes PVC",
+        "CSI driver",
+        "Ceph storage pool"
+      ],
+      "tags": [
+        "kubernetes",
+        "storage",
+        "pvc",
+        "ceph"
+      ]
+    },
+    {
+      "scenario_id": "k8s-004",
+      "title": "Network Policy Blocking Pod Communication",
+      "category": "kubernetes",
+      "difficulty": "moderate",
+      "description": "After implementing NetworkPolicies for PCI compliance, the payment service can no longer communicate with the order service. Both services were working before the policies were applied.",
+      "symptoms": [
+        "Payment service cannot reach order service on port 8080",
+        "Payment service can reach other services without NetworkPolicy",
+        "Network policy exists for order service namespace",
+        "Pod-to-pod ping works",
+        "DNS resolution works"
+      ],
+      "environment": {
+        "cluster": "Kubernetes 1.28",
+        "cni": "Calico 3.26",
+        "namespaces": [
+          "payment",
+          "orders"
+        ]
+      },
+      "ground_truth_diagnosis": "The NetworkPolicy applied to the orders namespace has an ingress rule that allows traffic from pods with label app=payment, but the payment service pods have the label app=payment-service (with the -service suffix). The label mismatch causes the NetworkPolicy to deny traffic from the payment service.",
+      "ground_truth_solution": [
+        "Update the NetworkPolicy ingress rule to match app=payment-service",
+        "Or update the payment service pod labels to match the policy",
+        "Verify connectivity with kubectl exec payment-pod -- curl order-service:8080",
+        "Test the policy with a dry-run tool like kubectl-np-viewer"
+      ],
+      "relevant_commands": [
+        "kubectl get networkpolicy -n orders -o yaml",
+        "kubectl get pods -n payment --show-labels",
+        "kubectl exec payment-pod -- curl -v order-service.orders:8080"
+      ],
+      "affected_systems": [
+        "NetworkPolicy",
+        "payment service",
+        "order service",
+        "Calico CNI"
+      ],
+      "tags": [
+        "kubernetes",
+        "network-policy",
+        "microservices"
+      ]
+    },
+    {
+      "scenario_id": "k8s-005",
+      "title": "CrashLoopBackOff Due to Readiness Probe",
+      "category": "kubernetes",
+      "difficulty": "simple",
+      "description": "A newly deployed application enters CrashLoopBackOff state within 30 seconds of starting. The container logs show the application is starting up normally but then gets killed.",
+      "symptoms": [
+        "Pod in CrashLoopBackOff",
+        "Container logs show normal startup",
+        "Application initialization takes 45 seconds",
+        "Readiness probe starts failing at 10 seconds",
+        "Pod restarts every 30 seconds"
+      ],
+      "environment": {
+        "cluster": "Kubernetes 1.28",
+        "startup_time": "45 seconds",
+        "readiness_initial_delay": "10s",
+        "readiness_failure_threshold": 3,
+        "readiness_period": "5s"
+      },
+      "ground_truth_diagnosis": "The liveness probe (not the readiness probe) has the same short initial delay of 10 seconds with a failure threshold of 3 and period of 5 seconds. The application needs 45 seconds to start but the liveness probe fails at 10+15=25 seconds and kubelet kills the container, causing the CrashLoopBackOff.",
+      "ground_truth_solution": [
+        "Increase the liveness probe initialDelaySeconds to 60 (above startup time)",
+        "Or use a startupProbe with a generous timeout for the startup phase",
+        "Set startup probe failureThreshold * periodSeconds > max startup time",
+        "Test with kubectl describe pod to confirm probe timing"
+      ],
+      "relevant_commands": [
+        "kubectl describe pod app-pod",
+        "kubectl logs app-pod --previous",
+        "kubectl get events --sort-by=.lastTimestamp"
+      ],
+      "affected_systems": [
+        "Kubernetes pod",
+        "liveness probe",
+        "kubelet"
+      ],
+      "tags": [
+        "kubernetes",
+        "probes",
+        "crashloop"
+      ]
+    },
+    {
+      "scenario_id": "db-001",
+      "title": "Database Connection Pool Exhaustion",
+      "category": "database",
+      "difficulty": "moderate",
+      "description": "An application starts returning database timeout errors under moderate load. The database server CPU and memory are normal but the application cannot establish new connections.",
+      "symptoms": [
+        "Application timeout errors for DB connections",
+        "Database server resources normal",
+        "Connection count at pool maximum",
+        "Slow queries visible in process list",
+        "Some connections idle for minutes"
+      ],
+      "environment": {
+        "database": "PostgreSQL 15",
+        "pool_size": 20,
+        "app_instances": 5,
+        "total_connections": 100
+      },
+      "ground_truth_diagnosis": "The application connection pool size is 20 per instance with 5 instances, totaling 100 connections. However, some long-running analytics queries are holding connections for minutes without releasing them, starving the pool. The pg_stat_activity shows 60 connections in 'idle in transaction' state.",
+      "ground_truth_solution": [
+        "Set idle_in_transaction_session_timeout in PostgreSQL to auto-terminate stuck transactions",
+        "Fix the application to properly commit/rollback and release connections",
+        "Increase pool size as a short-term mitigation",
+        "Separate OLTP and analytics workloads with read replicas",
+        "Add connection pool monitoring with alerts at 80% utilization"
+      ],
+      "relevant_commands": [
+        "SELECT count(*) FROM pg_stat_activity GROUP BY state",
+        "SHOW max_connections",
+        "SELECT * FROM pg_stat_activity WHERE state = 'idle in transaction'",
+        "SHOW idle_in_transaction_session_timeout"
+      ],
+      "affected_systems": [
+        "PostgreSQL database",
+        "application connection pool",
+        "analytics queries"
+      ],
+      "tags": [
+        "database",
+        "connection-pool",
+        "postgresql"
+      ]
+    },
+    {
+      "scenario_id": "db-002",
+      "title": "Replication Lag Causing Stale Reads",
+      "category": "database",
+      "difficulty": "moderate",
+      "description": "Users report seeing stale data after making updates. A user updates their profile, refreshes the page, and sees the old data. A second refresh shows the correct data. The issue is intermittent.",
+      "symptoms": [
+        "Stale reads after writes",
+        "Issue is intermittent (sometimes works)",
+        "Primary database shows correct data immediately",
+        "Replica lag varies between 0 and 5 seconds",
+        "Application routes reads to replicas"
+      ],
+      "environment": {
+        "database": "MySQL 8.0",
+        "primary": 1,
+        "replicas": 3,
+        "replication": "async"
+      },
+      "ground_truth_diagnosis": "The application uses read replicas for all SELECT queries, including reads that immediately follow a write. With asynchronous replication, there is a lag of 0-5 seconds between the primary and replicas. Read-after-write on a lagging replica returns stale data.",
+      "ground_truth_solution": [
+        "Implement read-after-write consistency by routing reads to primary for a short window after writes",
+        "Or use semi-synchronous replication to reduce lag",
+        "Or implement session-level read routing that pins to primary after a write",
+        "Monitor replication lag and alert when it exceeds threshold",
+        "Consider GTID-based routing for more granular control"
+      ],
+      "relevant_commands": [
+        "SHOW REPLICA STATUS",
+        "SHOW PROCESSLIST",
+        "SELECT * FROM performance_schema.replication_connection_status"
+      ],
+      "affected_systems": [
+        "MySQL primary",
+        "MySQL replicas",
+        "application read routing"
+      ],
+      "tags": [
+        "database",
+        "replication",
+        "consistency",
+        "mysql"
+      ]
+    },
+    {
+      "scenario_id": "db-003",
+      "title": "Index Bloat Causing Query Performance Degradation",
+      "category": "database",
+      "difficulty": "complex",
+      "description": "A PostgreSQL database that handles high-volume transaction processing has experienced gradually worsening query performance over 6 months. VACUUM runs regularly and table sizes seem normal.",
+      "symptoms": [
+        "Query execution times doubled over 6 months",
+        "Table sizes stable",
+        "VACUUM running on schedule",
+        "Index sizes growing disproportionately",
+        "Sequential scans appearing where index scans expected"
+      ],
+      "environment": {
+        "database": "PostgreSQL 14",
+        "table_rows": "50M",
+        "update_rate": "10K/hour",
+        "hot_updates": "low"
+      },
+      "ground_truth_diagnosis": "B-tree index bloat from frequent UPDATE operations. PostgreSQL's MVCC creates new tuple versions for each UPDATE, and while VACUUM reclaims table space, it cannot efficiently reclaim B-tree index page space. Index pages accumulate dead pointers, growing the index size by 300% and degrading scan performance.",
+      "ground_truth_solution": [
+        "REINDEX the affected indexes concurrently: REINDEX INDEX CONCURRENTLY idx_name",
+        "Or use pg_repack for online index rebuild without locks",
+        "Enable fillfactor tuning (e.g., 90%) to allow HOT updates",
+        "Schedule periodic REINDEX during maintenance windows",
+        "Monitor index bloat ratio with pgstattuple extension"
+      ],
+      "relevant_commands": [
+        "SELECT pg_size_pretty(pg_relation_size('index_name'))",
+        "SELECT * FROM pgstattuple('index_name')",
+        "REINDEX INDEX CONCURRENTLY index_name",
+        "EXPLAIN (ANALYZE, BUFFERS) SELECT ..."
+      ],
+      "affected_systems": [
+        "PostgreSQL indexes",
+        "query planner",
+        "MVCC"
+      ],
+      "red_herrings": [
+        "Autovacuum running normally",
+        "Table bloat is minimal"
+      ],
+      "tags": [
+        "database",
+        "postgresql",
+        "index-bloat",
+        "performance"
+      ]
+    },
+    {
+      "scenario_id": "db-004",
+      "title": "Lock Contention Causing Deadlocks",
+      "category": "database",
+      "difficulty": "complex",
+      "description": "An e-commerce application experiences periodic deadlock errors during peak checkout hours. The deadlocks involve the inventory and orders tables and cause transaction rollbacks.",
+      "symptoms": [
+        "Deadlock errors in application logs",
+        "Only occurs during peak hours",
+        "Involves inventory and orders tables",
+        "Transaction rollbacks causing failed checkouts",
+        "Database CPU spikes during deadlock resolution"
+      ],
+      "environment": {
+        "database": "MySQL 8.0 InnoDB",
+        "isolation_level": "REPEATABLE READ",
+        "peak_tps": 500
+      },
+      "ground_truth_diagnosis": "Two concurrent transaction patterns create a classic deadlock: Pattern A (checkout) acquires a lock on the orders table then the inventory table, while Pattern B (inventory sync) acquires locks in the reverse order (inventory then orders). Under high concurrency, these circular lock dependencies result in deadlocks that InnoDB must resolve by rolling back one transaction.",
+      "ground_truth_solution": [
+        "Enforce a consistent lock ordering: always acquire inventory lock before orders lock in all transaction patterns",
+        "Reduce transaction scope to minimize lock hold duration",
+        "Consider using SELECT ... FOR UPDATE SKIP LOCKED for inventory",
+        "Lower isolation level to READ COMMITTED if repeatable read is not required",
+        "Implement application-level retry logic for deadlock errors"
+      ],
+      "relevant_commands": [
+        "SHOW ENGINE INNODB STATUS",
+        "SELECT * FROM information_schema.INNODB_LOCK_WAITS",
+        "SELECT * FROM performance_schema.data_locks",
+        "SHOW PROCESSLIST"
+      ],
+      "affected_systems": [
+        "MySQL InnoDB",
+        "orders table",
+        "inventory table",
+        "checkout flow"
+      ],
+      "tags": [
+        "database",
+        "deadlock",
+        "locking",
+        "mysql",
+        "multi-system"
+      ]
+    },
+    {
+      "scenario_id": "k8s-006",
+      "title": "Horizontal Pod Autoscaler Not Scaling",
+      "category": "kubernetes",
+      "difficulty": "moderate",
+      "description": "The HPA is configured for a deployment but pods are not scaling up despite CPU utilization exceeding the target threshold.",
+      "symptoms": [
+        "HPA shows 'unknown' for current CPU",
+        "Pods at high CPU but no new replicas",
+        "HPA events show unable to get metrics",
+        "Metrics server deployed and running",
+        "Other HPAs in the cluster work correctly"
+      ],
+      "environment": {
+        "cluster": "Kubernetes 1.28",
+        "hpa_target_cpu": "70%",
+        "current_cpu": "95%"
+      },
+      "ground_truth_diagnosis": "The deployment pods do not have CPU resource requests defined. The HPA calculates CPU utilization as a percentage of the resource request, and without requests, the metrics API cannot compute the utilization percentage, returning 'unknown' to the HPA controller.",
+      "ground_truth_solution": [
+        "Add CPU resource requests to the deployment pod spec",
+        "Set a meaningful request value based on baseline CPU usage",
+        "Verify HPA shows correct current CPU percentage after update",
+        "Test scaling by generating load"
+      ],
+      "relevant_commands": [
+        "kubectl describe hpa deployment-hpa",
+        "kubectl top pods",
+        "kubectl get deployment -o yaml | grep -A5 resources"
+      ],
+      "affected_systems": [
+        "HPA controller",
+        "metrics server",
+        "deployment pods"
+      ],
+      "tags": [
+        "kubernetes",
+        "autoscaling",
+        "hpa",
+        "resources"
+      ]
+    },
+    {
+      "scenario_id": "net-005",
+      "title": "Spanning Tree Topology Change Causing Brief Outages",
+      "category": "general_network",
+      "difficulty": "complex",
+      "description": "The network experiences brief (30-second) connectivity outages approximately every 4 hours. The outages affect all VLANs and all connected devices lose connectivity simultaneously before recovering.",
+      "symptoms": [
+        "30-second outages every 4 hours",
+        "All VLANs affected simultaneously",
+        "Switch logs show STP topology change notifications",
+        "Root bridge election happening during outage",
+        "Traffic resumes after convergence"
+      ],
+      "environment": {
+        "switches": 12,
+        "stp_mode": "PVST+",
+        "vlans": 15
+      },
+      "ground_truth_diagnosis": "A rogue device (an unmanaged switch plugged into an access port) is periodically sending superior BPDUs with a lower bridge priority, triggering a spanning tree root bridge election. The 30-second outage corresponds to STP convergence time. The rogue device sends BPDUs every 4 hours when its spanning tree process restarts.",
+      "ground_truth_solution": [
+        "Enable BPDU Guard on all access ports to shut down ports receiving unexpected BPDUs",
+        "Enable Root Guard on designated ports toward the edge",
+        "Identify and remove the rogue device",
+        "Configure STP root bridge with the lowest priority on the intended root switch",
+        "Enable Rapid PVST+ to reduce convergence time"
+      ],
+      "relevant_commands": [
+        "show spanning-tree",
+        "show spanning-tree root",
+        "show spanning-tree interface detail",
+        "show log | include STP|BPDU"
+      ],
+      "affected_systems": [
+        "spanning tree domain",
+        "all switches",
+        "rogue device"
+      ],
+      "red_herrings": [
+        "One uplink shows high utilization but within design parameters"
+      ],
+      "tags": [
+        "network",
+        "spanning-tree",
+        "rogue-device",
+        "multi-system"
+      ]
+    },
+    {
+      "scenario_id": "cert-005",
+      "title": "Certificate Transparency Log Blocking Issuance",
+      "category": "certificate",
+      "difficulty": "moderate",
+      "description": "Attempts to issue a new certificate from the internal CA are failing with a CT log submission error. Public CAs work fine but the internal CA cannot complete certificate issuance.",
+      "symptoms": [
+        "Internal CA certificate issuance failing",
+        "Error referencing Certificate Transparency",
+        "Public CA certificates issue successfully",
+        "Internal CA was working until a policy update",
+        "Browser requires CT for all certificates"
+      ],
+      "environment": {
+        "internal_ca": "Microsoft AD CS",
+        "ct_requirement": "browser policy",
+        "browser": "Chrome"
+      },
+      "ground_truth_diagnosis": "A Chrome browser policy update now enforces Certificate Transparency for all certificates, including those from internal CAs. The internal CA does not submit to public CT logs (by design for internal certificates), causing Chrome to reject newly issued certificates as non-compliant with CT requirements.",
+      "ground_truth_solution": [
+        "Configure Chrome enterprise policy to exempt the internal CA from CT requirements",
+        "Deploy CertificateTransparencyEnforcementDisabledForCas policy with internal CA hash",
+        "Or deploy an internal CT log server if CT enforcement is desired internally",
+        "Distribute the policy via Group Policy or MDM"
+      ],
+      "relevant_commands": [
+        "openssl x509 -in cert.pem -noout -text | grep -A5 'CT Precertificate'",
+        "chrome://policy",
+        "certutil -dump cert.pem"
+      ],
+      "affected_systems": [
+        "internal CA",
+        "Chrome browser policy",
+        "certificate issuance"
+      ],
+      "tags": [
+        "certificate",
+        "ct-log",
+        "internal-ca",
+        "browser-policy"
+      ]
+    },
+    {
+      "scenario_id": "fw-006",
+      "title": "Fragmented Packet Bypass Through Firewall",
+      "category": "firewall",
+      "difficulty": "complex",
+      "description": "A penetration test discovered that fragmented packets can bypass the firewall's deep packet inspection. The first fragment passes inspection but subsequent fragments are forwarded without inspection.",
+      "symptoms": [
+        "Fragmented packets bypassing DPI rules",
+        "First fragment correctly inspected",
+        "Subsequent fragments forwarded blindly",
+        "IDS alerts on reassembled traffic at destination",
+        "Normal (unfragmented) traffic inspected correctly"
+      ],
+      "environment": {
+        "firewall": "Linux nftables",
+        "inspection": "deep packet inspection via nDPI",
+        "fragment_reassembly": "disabled"
+      },
+      "ground_truth_diagnosis": "The firewall is configured to inspect packets individually without reassembling IP fragments first. Only the first fragment contains the L4 header (TCP/UDP port numbers) needed for DPI rules. Subsequent fragments lack L4 headers and match the default-accept policy, bypassing the DPI engine entirely.",
+      "ground_truth_solution": [
+        "Enable IP fragment reassembly before inspection with nf_defrag_ipv4 module",
+        "Configure nftables to reassemble fragments: ip defrag",
+        "Or drop all IP fragments at the firewall and rely on PMTUD",
+        "Verify that fragmented packet tests are now correctly blocked",
+        "Re-run the penetration test to confirm remediation"
+      ],
+      "relevant_commands": [
+        "nft list ruleset",
+        "sysctl net.ipv4.ipfrag_high_thresh",
+        "modprobe nf_defrag_ipv4",
+        "nft add rule ip filter forward ip frag-off != 0 drop"
+      ],
+      "affected_systems": [
+        "nftables firewall",
+        "DPI engine",
+        "fragment reassembly"
+      ],
+      "tags": [
+        "firewall",
+        "fragmentation",
+        "security",
+        "dpi"
+      ]
+    },
+    {
+      "scenario_id": "db-005",
+      "title": "Autovacuum Blocked by Long Transactions",
+      "category": "database",
+      "difficulty": "complex",
+      "description": "A PostgreSQL database has accumulated excessive table bloat over the past month. Autovacuum is enabled and running but is not reclaiming dead tuples effectively. Table sizes are growing 10x beyond expected.",
+      "symptoms": [
+        "Table sizes 10x expected",
+        "Dead tuple count in millions",
+        "Autovacuum running but not cleaning",
+        "pg_stat_user_tables shows last_autovacuum recently",
+        "Transaction wraparound warnings approaching"
+      ],
+      "environment": {
+        "database": "PostgreSQL 15",
+        "table_size": "50GB (expected 5GB)",
+        "dead_tuples": "30M"
+      },
+      "ground_truth_diagnosis": "A long-running reporting query (open transaction for 12+ hours) holds a snapshot that prevents autovacuum from removing any dead tuples created after the transaction started. The xmin horizon is anchored to this old transaction, blocking all tuple cleanup across the entire database, not just the tables the query accesses.",
+      "ground_truth_solution": [
+        "Identify and terminate the long-running transaction: SELECT * FROM pg_stat_activity WHERE state = 'idle in transaction' ORDER BY xact_start",
+        "Set idle_in_transaction_session_timeout to prevent future occurrences",
+        "Run VACUUM FULL on the most bloated tables during maintenance window",
+        "Move long-running analytics to a streaming replica with hot_standby_feedback=off",
+        "Monitor oldest transaction age as a key health metric"
+      ],
+      "relevant_commands": [
+        "SELECT * FROM pg_stat_activity ORDER BY xact_start LIMIT 5",
+        "SELECT relname, n_dead_tup, last_autovacuum FROM pg_stat_user_tables ORDER BY n_dead_tup DESC",
+        "SELECT age(datfrozenxid) FROM pg_database"
+      ],
+      "affected_systems": [
+        "PostgreSQL autovacuum",
+        "transaction management",
+        "table storage"
+      ],
+      "red_herrings": [
+        "Autovacuum settings look correctly tuned",
+        "Disk I/O is within normal range"
+      ],
+      "tags": [
+        "database",
+        "postgresql",
+        "vacuum",
+        "bloat",
+        "multi-system"
+      ]
+    }
+  ]
+}

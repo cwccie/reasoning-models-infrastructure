@@ -1,0 +1,5913 @@
+{
+  "evaluation_results": {
+    "mock-standard-gpt4": [
+      {
+        "scenario_id": "bgp-001",
+        "model_name": "mock-standard-gpt4",
+        "correctness": 0.0882,
+        "reasoning_quality": 0.5,
+        "diagnostic_completeness": 0.4,
+        "actionability": 0.1229,
+        "overall": 0.2605,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0882,
+          "valid_reasoning_steps": 0,
+          "total_reasoning_steps": 0,
+          "commands_matched": 0.8,
+          "systems_referenced": 3,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "bgp-002",
+        "model_name": "mock-standard-gpt4",
+        "correctness": 0.0526,
+        "reasoning_quality": 0.5,
+        "diagnostic_completeness": 0.4,
+        "actionability": 0.0545,
+        "overall": 0.2343,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0526,
+          "valid_reasoning_steps": 0,
+          "total_reasoning_steps": 0,
+          "commands_matched": 0.8,
+          "systems_referenced": 4,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "bgp-003",
+        "model_name": "mock-standard-gpt4",
+        "correctness": 0.027,
+        "reasoning_quality": 0.5,
+        "diagnostic_completeness": 0.75,
+        "actionability": 0.0519,
+        "overall": 0.2948,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.027,
+          "valid_reasoning_steps": 0,
+          "total_reasoning_steps": 0,
+          "commands_matched": 1.0,
+          "systems_referenced": 2,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "bgp-004",
+        "model_name": "mock-standard-gpt4",
+        "correctness": 0.0513,
+        "reasoning_quality": 0.5,
+        "diagnostic_completeness": 0.3333,
+        "actionability": 0.0667,
+        "overall": 0.2229,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0513,
+          "valid_reasoning_steps": 0,
+          "total_reasoning_steps": 0,
+          "commands_matched": 0.6666666666666666,
+          "systems_referenced": 2,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "bgp-005",
+        "model_name": "mock-standard-gpt4",
+        "correctness": 0.0541,
+        "reasoning_quality": 0.5,
+        "diagnostic_completeness": 0.75,
+        "actionability": 0.026,
+        "overall": 0.2991,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0541,
+          "valid_reasoning_steps": 0,
+          "total_reasoning_steps": 0,
+          "commands_matched": 1.0,
+          "systems_referenced": 2,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "bgp-006",
+        "model_name": "mock-standard-gpt4",
+        "correctness": 0.0476,
+        "reasoning_quality": 0.5,
+        "diagnostic_completeness": 0.5,
+        "actionability": 0.0888,
+        "overall": 0.2594,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0476,
+          "valid_reasoning_steps": 0,
+          "total_reasoning_steps": 0,
+          "commands_matched": 1.0,
+          "systems_referenced": 3,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "ospf-001",
+        "model_name": "mock-standard-gpt4",
+        "correctness": 0.1,
+        "reasoning_quality": 0.5,
+        "diagnostic_completeness": 0.875,
+        "actionability": 0.0682,
+        "overall": 0.3486,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.1,
+          "valid_reasoning_steps": 0,
+          "total_reasoning_steps": 0,
+          "commands_matched": 0.75,
+          "systems_referenced": 3,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "ospf-002",
+        "model_name": "mock-standard-gpt4",
+        "correctness": 0.0545,
+        "reasoning_quality": 0.5,
+        "diagnostic_completeness": 0.6,
+        "actionability": 0.0505,
+        "overall": 0.2742,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0545,
+          "valid_reasoning_steps": 0,
+          "total_reasoning_steps": 0,
+          "commands_matched": 1.0,
+          "systems_referenced": 5,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "ospf-003",
+        "model_name": "mock-standard-gpt4",
+        "correctness": 0.122,
+        "reasoning_quality": 0.5,
+        "diagnostic_completeness": 0.5,
+        "actionability": 0.0931,
+        "overall": 0.2863,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.122,
+          "valid_reasoning_steps": 0,
+          "total_reasoning_steps": 0,
+          "commands_matched": 1.0,
+          "systems_referenced": 3,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "ospf-004",
+        "model_name": "mock-standard-gpt4",
+        "correctness": 0.0833,
+        "reasoning_quality": 0.5,
+        "diagnostic_completeness": 0.75,
+        "actionability": 0.108,
+        "overall": 0.3258,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0833,
+          "valid_reasoning_steps": 0,
+          "total_reasoning_steps": 0,
+          "commands_matched": 1.0,
+          "systems_referenced": 2,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "ospf-005",
+        "model_name": "mock-standard-gpt4",
+        "correctness": 0.075,
+        "reasoning_quality": 0.5,
+        "diagnostic_completeness": 0.5,
+        "actionability": 0.0576,
+        "overall": 0.2628,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.075,
+          "valid_reasoning_steps": 0,
+          "total_reasoning_steps": 0,
+          "commands_matched": 1.0,
+          "systems_referenced": 3,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "mtu-001",
+        "model_name": "mock-standard-gpt4",
+        "correctness": 0.0536,
+        "reasoning_quality": 0.5,
+        "diagnostic_completeness": 0.3,
+        "actionability": 0.0891,
+        "overall": 0.2216,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0536,
+          "valid_reasoning_steps": 0,
+          "total_reasoning_steps": 0,
+          "commands_matched": 0.6,
+          "systems_referenced": 3,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "mtu-002",
+        "model_name": "mock-standard-gpt4",
+        "correctness": 0.0476,
+        "reasoning_quality": 0.5,
+        "diagnostic_completeness": 0.375,
+        "actionability": 0.0871,
+        "overall": 0.2341,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0476,
+          "valid_reasoning_steps": 0,
+          "total_reasoning_steps": 0,
+          "commands_matched": 0.75,
+          "systems_referenced": 3,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "mtu-003",
+        "model_name": "mock-standard-gpt4",
+        "correctness": 0.0833,
+        "reasoning_quality": 0.5,
+        "diagnostic_completeness": 0.375,
+        "actionability": 0.0878,
+        "overall": 0.2467,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0833,
+          "valid_reasoning_steps": 0,
+          "total_reasoning_steps": 0,
+          "commands_matched": 0.75,
+          "systems_referenced": 3,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "mtu-004",
+        "model_name": "mock-standard-gpt4",
+        "correctness": 0.0612,
+        "reasoning_quality": 0.5,
+        "diagnostic_completeness": 0.7083,
+        "actionability": 0.0887,
+        "overall": 0.3058,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0612,
+          "valid_reasoning_steps": 0,
+          "total_reasoning_steps": 0,
+          "commands_matched": 0.75,
+          "systems_referenced": 3,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "dns-001",
+        "model_name": "mock-standard-gpt4",
+        "correctness": 0.0238,
+        "reasoning_quality": 0.5,
+        "diagnostic_completeness": 0.5833,
+        "actionability": 0.0585,
+        "overall": 0.2617,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0238,
+          "valid_reasoning_steps": 0,
+          "total_reasoning_steps": 0,
+          "commands_matched": 0.5,
+          "systems_referenced": 3,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "dns-002",
+        "model_name": "mock-standard-gpt4",
+        "correctness": 0.087,
+        "reasoning_quality": 0.5,
+        "diagnostic_completeness": 0.5333,
+        "actionability": 0.0812,
+        "overall": 0.2783,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.087,
+          "valid_reasoning_steps": 0,
+          "total_reasoning_steps": 0,
+          "commands_matched": 0.4,
+          "systems_referenced": 3,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "dns-003",
+        "model_name": "mock-standard-gpt4",
+        "correctness": 0.1,
+        "reasoning_quality": 0.5,
+        "diagnostic_completeness": 0.375,
+        "actionability": 0.0637,
+        "overall": 0.2477,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.1,
+          "valid_reasoning_steps": 0,
+          "total_reasoning_steps": 0,
+          "commands_matched": 0.25,
+          "systems_referenced": 2,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "dns-004",
+        "model_name": "mock-standard-gpt4",
+        "correctness": 0.0714,
+        "reasoning_quality": 0.5,
+        "diagnostic_completeness": 0.625,
+        "actionability": 0.0916,
+        "overall": 0.2933,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0714,
+          "valid_reasoning_steps": 0,
+          "total_reasoning_steps": 0,
+          "commands_matched": 1.0,
+          "systems_referenced": 4,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "dns-005",
+        "model_name": "mock-standard-gpt4",
+        "correctness": 0.0889,
+        "reasoning_quality": 0.5,
+        "diagnostic_completeness": 0.2917,
+        "actionability": 0.0487,
+        "overall": 0.2242,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0889,
+          "valid_reasoning_steps": 0,
+          "total_reasoning_steps": 0,
+          "commands_matched": 0.25,
+          "systems_referenced": 3,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "fw-001",
+        "model_name": "mock-standard-gpt4",
+        "correctness": 0.0909,
+        "reasoning_quality": 0.5,
+        "diagnostic_completeness": 0.125,
+        "actionability": 0.0501,
+        "overall": 0.1918,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0909,
+          "valid_reasoning_steps": 0,
+          "total_reasoning_steps": 0,
+          "commands_matched": 0.0,
+          "systems_referenced": 4,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "fw-002",
+        "model_name": "mock-standard-gpt4",
+        "correctness": 0.0465,
+        "reasoning_quality": 0.5,
+        "diagnostic_completeness": 0.5833,
+        "actionability": 0.0277,
+        "overall": 0.2635,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0465,
+          "valid_reasoning_steps": 0,
+          "total_reasoning_steps": 0,
+          "commands_matched": 0.5,
+          "systems_referenced": 3,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "fw-003",
+        "model_name": "mock-standard-gpt4",
+        "correctness": 0.0851,
+        "reasoning_quality": 0.5,
+        "diagnostic_completeness": 0.75,
+        "actionability": 0.0832,
+        "overall": 0.3214,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0851,
+          "valid_reasoning_steps": 0,
+          "total_reasoning_steps": 0,
+          "commands_matched": 1.0,
+          "systems_referenced": 2,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "fw-004",
+        "model_name": "mock-standard-gpt4",
+        "correctness": 0.0377,
+        "reasoning_quality": 0.5,
+        "diagnostic_completeness": 0.1667,
+        "actionability": 0.102,
+        "overall": 0.1919,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0377,
+          "valid_reasoning_steps": 0,
+          "total_reasoning_steps": 0,
+          "commands_matched": 0.0,
+          "systems_referenced": 3,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "fw-005",
+        "model_name": "mock-standard-gpt4",
+        "correctness": 0.0476,
+        "reasoning_quality": 0.5,
+        "diagnostic_completeness": 0.4167,
+        "actionability": 0.0321,
+        "overall": 0.2314,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0476,
+          "valid_reasoning_steps": 0,
+          "total_reasoning_steps": 0,
+          "commands_matched": 0.5,
+          "systems_referenced": 3,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "lb-001",
+        "model_name": "mock-standard-gpt4",
+        "correctness": 0.1087,
+        "reasoning_quality": 0.5,
+        "diagnostic_completeness": 0.8333,
+        "actionability": 0.0409,
+        "overall": 0.3379,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.1087,
+          "valid_reasoning_steps": 0,
+          "total_reasoning_steps": 0,
+          "commands_matched": 0.6666666666666666,
+          "systems_referenced": 3,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "lb-002",
+        "model_name": "mock-standard-gpt4",
+        "correctness": 0.0638,
+        "reasoning_quality": 0.5,
+        "diagnostic_completeness": 0.5,
+        "actionability": 0.0179,
+        "overall": 0.2509,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0638,
+          "valid_reasoning_steps": 0,
+          "total_reasoning_steps": 0,
+          "commands_matched": 0.3333333333333333,
+          "systems_referenced": 3,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "lb-003",
+        "model_name": "mock-standard-gpt4",
+        "correctness": 0.0638,
+        "reasoning_quality": 0.5,
+        "diagnostic_completeness": 0.4167,
+        "actionability": 0.0637,
+        "overall": 0.2434,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0638,
+          "valid_reasoning_steps": 0,
+          "total_reasoning_steps": 0,
+          "commands_matched": 0.3333333333333333,
+          "systems_referenced": 2,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "lb-004",
+        "model_name": "mock-standard-gpt4",
+        "correctness": 0.0435,
+        "reasoning_quality": 0.5,
+        "diagnostic_completeness": 0.6667,
+        "actionability": 0.0168,
+        "overall": 0.2769,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0435,
+          "valid_reasoning_steps": 0,
+          "total_reasoning_steps": 0,
+          "commands_matched": 0.3333333333333333,
+          "systems_referenced": 2,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "cert-001",
+        "model_name": "mock-standard-gpt4",
+        "correctness": 0.0811,
+        "reasoning_quality": 0.5,
+        "diagnostic_completeness": 0.75,
+        "actionability": 0.0989,
+        "overall": 0.3232,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0811,
+          "valid_reasoning_steps": 0,
+          "total_reasoning_steps": 0,
+          "commands_matched": 1.0,
+          "systems_referenced": 2,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "cert-002",
+        "model_name": "mock-standard-gpt4",
+        "correctness": 0.0698,
+        "reasoning_quality": 0.5,
+        "diagnostic_completeness": 0.4167,
+        "actionability": 0.138,
+        "overall": 0.2603,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0698,
+          "valid_reasoning_steps": 0,
+          "total_reasoning_steps": 0,
+          "commands_matched": 0.5,
+          "systems_referenced": 3,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "cert-003",
+        "model_name": "mock-standard-gpt4",
+        "correctness": 0.0385,
+        "reasoning_quality": 0.5,
+        "diagnostic_completeness": 0.2917,
+        "actionability": 0.0598,
+        "overall": 0.2088,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0385,
+          "valid_reasoning_steps": 0,
+          "total_reasoning_steps": 0,
+          "commands_matched": 0.3333333333333333,
+          "systems_referenced": 4,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "cert-004",
+        "model_name": "mock-standard-gpt4",
+        "correctness": 0.0625,
+        "reasoning_quality": 0.5,
+        "diagnostic_completeness": 0.0,
+        "actionability": 0.0663,
+        "overall": 0.1601,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0625,
+          "valid_reasoning_steps": 0,
+          "total_reasoning_steps": 0,
+          "commands_matched": 0.0,
+          "systems_referenced": 3,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "disk-001",
+        "model_name": "mock-standard-gpt4",
+        "correctness": 0.0556,
+        "reasoning_quality": 0.5,
+        "diagnostic_completeness": 0.5417,
+        "actionability": 0.1098,
+        "overall": 0.2747,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0556,
+          "valid_reasoning_steps": 0,
+          "total_reasoning_steps": 0,
+          "commands_matched": 0.75,
+          "systems_referenced": 3,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "disk-002",
+        "model_name": "mock-standard-gpt4",
+        "correctness": 0.0625,
+        "reasoning_quality": 0.5,
+        "diagnostic_completeness": 0.25,
+        "actionability": 0.0456,
+        "overall": 0.206,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0625,
+          "valid_reasoning_steps": 0,
+          "total_reasoning_steps": 0,
+          "commands_matched": 0.5,
+          "systems_referenced": 3,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "disk-003",
+        "model_name": "mock-standard-gpt4",
+        "correctness": 0.0943,
+        "reasoning_quality": 0.5,
+        "diagnostic_completeness": 0.1667,
+        "actionability": 0.0975,
+        "overall": 0.2108,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0943,
+          "valid_reasoning_steps": 0,
+          "total_reasoning_steps": 0,
+          "commands_matched": 0.0,
+          "systems_referenced": 3,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "disk-004",
+        "model_name": "mock-standard-gpt4",
+        "correctness": 0.0192,
+        "reasoning_quality": 0.5,
+        "diagnostic_completeness": 0.0,
+        "actionability": 0.0746,
+        "overall": 0.1466,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0192,
+          "valid_reasoning_steps": 0,
+          "total_reasoning_steps": 0,
+          "commands_matched": 0.0,
+          "systems_referenced": 4,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "mem-001",
+        "model_name": "mock-standard-gpt4",
+        "correctness": 0.0833,
+        "reasoning_quality": 0.5,
+        "diagnostic_completeness": 0.25,
+        "actionability": 0.0607,
+        "overall": 0.2163,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0833,
+          "valid_reasoning_steps": 0,
+          "total_reasoning_steps": 0,
+          "commands_matched": 0.5,
+          "systems_referenced": 3,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "mem-002",
+        "model_name": "mock-standard-gpt4",
+        "correctness": 0.0385,
+        "reasoning_quality": 0.5,
+        "diagnostic_completeness": 0.425,
+        "actionability": 0.0966,
+        "overall": 0.2428,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0385,
+          "valid_reasoning_steps": 0,
+          "total_reasoning_steps": 0,
+          "commands_matched": 0.6,
+          "systems_referenced": 4,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "mem-003",
+        "model_name": "mock-standard-gpt4",
+        "correctness": 0.0455,
+        "reasoning_quality": 0.5,
+        "diagnostic_completeness": 0.0,
+        "actionability": 0.0986,
+        "overall": 0.1606,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0455,
+          "valid_reasoning_steps": 0,
+          "total_reasoning_steps": 0,
+          "commands_matched": 0.0,
+          "systems_referenced": 3,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "mem-004",
+        "model_name": "mock-standard-gpt4",
+        "correctness": 0.098,
+        "reasoning_quality": 0.5,
+        "diagnostic_completeness": 0.0,
+        "actionability": 0.0625,
+        "overall": 0.1718,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.098,
+          "valid_reasoning_steps": 0,
+          "total_reasoning_steps": 0,
+          "commands_matched": 0.0,
+          "systems_referenced": 3,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "net-001",
+        "model_name": "mock-standard-gpt4",
+        "correctness": 0.0417,
+        "reasoning_quality": 0.5,
+        "diagnostic_completeness": 0.0,
+        "actionability": 0.0976,
+        "overall": 0.1591,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0417,
+          "valid_reasoning_steps": 0,
+          "total_reasoning_steps": 0,
+          "commands_matched": 0.0,
+          "systems_referenced": 3,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "net-002",
+        "model_name": "mock-standard-gpt4",
+        "correctness": 0.08,
+        "reasoning_quality": 0.5,
+        "diagnostic_completeness": 0.0,
+        "actionability": 0.0809,
+        "overall": 0.1692,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.08,
+          "valid_reasoning_steps": 0,
+          "total_reasoning_steps": 0,
+          "commands_matched": 0.0,
+          "systems_referenced": 3,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "net-003",
+        "model_name": "mock-standard-gpt4",
+        "correctness": 0.0385,
+        "reasoning_quality": 0.5,
+        "diagnostic_completeness": 0.0,
+        "actionability": 0.0632,
+        "overall": 0.1511,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0385,
+          "valid_reasoning_steps": 0,
+          "total_reasoning_steps": 0,
+          "commands_matched": 0.0,
+          "systems_referenced": 4,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "net-004",
+        "model_name": "mock-standard-gpt4",
+        "correctness": 0.0851,
+        "reasoning_quality": 0.5,
+        "diagnostic_completeness": 0.0,
+        "actionability": 0.046,
+        "overall": 0.164,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0851,
+          "valid_reasoning_steps": 0,
+          "total_reasoning_steps": 0,
+          "commands_matched": 0.0,
+          "systems_referenced": 3,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "k8s-001",
+        "model_name": "mock-standard-gpt4",
+        "correctness": 0.0732,
+        "reasoning_quality": 0.5,
+        "diagnostic_completeness": 0.0,
+        "actionability": 0.0511,
+        "overall": 0.1608,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0732,
+          "valid_reasoning_steps": 0,
+          "total_reasoning_steps": 0,
+          "commands_matched": 0.0,
+          "systems_referenced": 3,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "k8s-002",
+        "model_name": "mock-standard-gpt4",
+        "correctness": 0.0244,
+        "reasoning_quality": 0.5,
+        "diagnostic_completeness": 0.8333,
+        "actionability": 0.0564,
+        "overall": 0.3115,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0244,
+          "valid_reasoning_steps": 0,
+          "total_reasoning_steps": 0,
+          "commands_matched": 1.0,
+          "systems_referenced": 3,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "k8s-003",
+        "model_name": "mock-standard-gpt4",
+        "correctness": 0.0816,
+        "reasoning_quality": 0.5,
+        "diagnostic_completeness": 0.4167,
+        "actionability": 0.0717,
+        "overall": 0.2512,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0816,
+          "valid_reasoning_steps": 0,
+          "total_reasoning_steps": 0,
+          "commands_matched": 0.5,
+          "systems_referenced": 3,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "k8s-004",
+        "model_name": "mock-standard-gpt4",
+        "correctness": 0.0222,
+        "reasoning_quality": 0.5,
+        "diagnostic_completeness": 0.0,
+        "actionability": 0.0598,
+        "overall": 0.1447,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0222,
+          "valid_reasoning_steps": 0,
+          "total_reasoning_steps": 0,
+          "commands_matched": 0.0,
+          "systems_referenced": 4,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "k8s-005",
+        "model_name": "mock-standard-gpt4",
+        "correctness": 0.0392,
+        "reasoning_quality": 0.5,
+        "diagnostic_completeness": 0.6667,
+        "actionability": 0.0429,
+        "overall": 0.2806,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0392,
+          "valid_reasoning_steps": 0,
+          "total_reasoning_steps": 0,
+          "commands_matched": 1.0,
+          "systems_referenced": 3,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "db-001",
+        "model_name": "mock-standard-gpt4",
+        "correctness": 0.06,
+        "reasoning_quality": 0.5,
+        "diagnostic_completeness": 0.0,
+        "actionability": 0.0572,
+        "overall": 0.1574,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.06,
+          "valid_reasoning_steps": 0,
+          "total_reasoning_steps": 0,
+          "commands_matched": 0.0,
+          "systems_referenced": 3,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "db-002",
+        "model_name": "mock-standard-gpt4",
+        "correctness": 0.0833,
+        "reasoning_quality": 0.5,
+        "diagnostic_completeness": 0.3333,
+        "actionability": 0.044,
+        "overall": 0.2296,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0833,
+          "valid_reasoning_steps": 0,
+          "total_reasoning_steps": 0,
+          "commands_matched": 0.6666666666666666,
+          "systems_referenced": 3,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "db-003",
+        "model_name": "mock-standard-gpt4",
+        "correctness": 0.0182,
+        "reasoning_quality": 0.5,
+        "diagnostic_completeness": 0.0,
+        "actionability": 0.0413,
+        "overall": 0.1396,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0182,
+          "valid_reasoning_steps": 0,
+          "total_reasoning_steps": 0,
+          "commands_matched": 0.0,
+          "systems_referenced": 3,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "db-004",
+        "model_name": "mock-standard-gpt4",
+        "correctness": 0.0702,
+        "reasoning_quality": 0.5,
+        "diagnostic_completeness": 0.375,
+        "actionability": 0.0271,
+        "overall": 0.23,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0702,
+          "valid_reasoning_steps": 0,
+          "total_reasoning_steps": 0,
+          "commands_matched": 0.5,
+          "systems_referenced": 4,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "k8s-006",
+        "model_name": "mock-standard-gpt4",
+        "correctness": 0.0455,
+        "reasoning_quality": 0.5,
+        "diagnostic_completeness": 0.6667,
+        "actionability": 0.0408,
+        "overall": 0.2824,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0455,
+          "valid_reasoning_steps": 0,
+          "total_reasoning_steps": 0,
+          "commands_matched": 1.0,
+          "systems_referenced": 3,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "net-005",
+        "model_name": "mock-standard-gpt4",
+        "correctness": 0.0755,
+        "reasoning_quality": 0.5,
+        "diagnostic_completeness": 0.0,
+        "actionability": 0.0791,
+        "overall": 0.1672,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0755,
+          "valid_reasoning_steps": 0,
+          "total_reasoning_steps": 0,
+          "commands_matched": 0.0,
+          "systems_referenced": 3,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "cert-005",
+        "model_name": "mock-standard-gpt4",
+        "correctness": 0.0588,
+        "reasoning_quality": 0.5,
+        "diagnostic_completeness": 0.5,
+        "actionability": 0.0433,
+        "overall": 0.2543,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0588,
+          "valid_reasoning_steps": 0,
+          "total_reasoning_steps": 0,
+          "commands_matched": 0.3333333333333333,
+          "systems_referenced": 3,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "fw-006",
+        "model_name": "mock-standard-gpt4",
+        "correctness": 0.0612,
+        "reasoning_quality": 0.5,
+        "diagnostic_completeness": 0.1667,
+        "actionability": 0.067,
+        "overall": 0.1932,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0612,
+          "valid_reasoning_steps": 0,
+          "total_reasoning_steps": 0,
+          "commands_matched": 0.0,
+          "systems_referenced": 3,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "db-005",
+        "model_name": "mock-standard-gpt4",
+        "correctness": 0.0545,
+        "reasoning_quality": 0.5,
+        "diagnostic_completeness": 0.0,
+        "actionability": 0.0374,
+        "overall": 0.1516,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0545,
+          "valid_reasoning_steps": 0,
+          "total_reasoning_steps": 0,
+          "commands_matched": 0.0,
+          "systems_referenced": 3,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      }
+    ],
+    "mock-reasoning-deepseek-r1": [
+      {
+        "scenario_id": "bgp-001",
+        "model_name": "mock-reasoning-deepseek-r1",
+        "correctness": 0.0625,
+        "reasoning_quality": 0.75,
+        "diagnostic_completeness": 0.4,
+        "actionability": 0.0826,
+        "overall": 0.3059,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0625,
+          "valid_reasoning_steps": 6,
+          "total_reasoning_steps": 8,
+          "commands_matched": 0.8,
+          "systems_referenced": 3,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "bgp-002",
+        "model_name": "mock-reasoning-deepseek-r1",
+        "correctness": 0.0385,
+        "reasoning_quality": 0.875,
+        "diagnostic_completeness": 0.525,
+        "actionability": 0.0692,
+        "overall": 0.3511,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0385,
+          "valid_reasoning_steps": 7,
+          "total_reasoning_steps": 8,
+          "commands_matched": 0.8,
+          "systems_referenced": 4,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "bgp-003",
+        "model_name": "mock-reasoning-deepseek-r1",
+        "correctness": 0.0196,
+        "reasoning_quality": 0.75,
+        "diagnostic_completeness": 0.75,
+        "actionability": 0.0937,
+        "overall": 0.3631,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0196,
+          "valid_reasoning_steps": 6,
+          "total_reasoning_steps": 8,
+          "commands_matched": 1.0,
+          "systems_referenced": 2,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "bgp-004",
+        "model_name": "mock-reasoning-deepseek-r1",
+        "correctness": 0.0377,
+        "reasoning_quality": 0.875,
+        "diagnostic_completeness": 0.5833,
+        "actionability": 0.0648,
+        "overall": 0.3616,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0377,
+          "valid_reasoning_steps": 7,
+          "total_reasoning_steps": 8,
+          "commands_matched": 0.6666666666666666,
+          "systems_referenced": 2,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "bgp-005",
+        "model_name": "mock-reasoning-deepseek-r1",
+        "correctness": 0.06,
+        "reasoning_quality": 0.875,
+        "diagnostic_completeness": 0.75,
+        "actionability": 0.0467,
+        "overall": 0.3991,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.06,
+          "valid_reasoning_steps": 7,
+          "total_reasoning_steps": 8,
+          "commands_matched": 1.0,
+          "systems_referenced": 2,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "bgp-006",
+        "model_name": "mock-reasoning-deepseek-r1",
+        "correctness": 0.0545,
+        "reasoning_quality": 0.75,
+        "diagnostic_completeness": 0.6667,
+        "actionability": 0.087,
+        "overall": 0.3573,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0545,
+          "valid_reasoning_steps": 6,
+          "total_reasoning_steps": 8,
+          "commands_matched": 1.0,
+          "systems_referenced": 3,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "ospf-001",
+        "model_name": "mock-reasoning-deepseek-r1",
+        "correctness": 0.0943,
+        "reasoning_quality": 0.8333,
+        "diagnostic_completeness": 1.0,
+        "actionability": 0.0509,
+        "overall": 0.4515,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0943,
+          "valid_reasoning_steps": 5,
+          "total_reasoning_steps": 6,
+          "commands_matched": 1.0,
+          "systems_referenced": 3,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "ospf-002",
+        "model_name": "mock-reasoning-deepseek-r1",
+        "correctness": 0.0909,
+        "reasoning_quality": 0.8333,
+        "diagnostic_completeness": 0.7,
+        "actionability": 0.0477,
+        "overall": 0.3897,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0909,
+          "valid_reasoning_steps": 5,
+          "total_reasoning_steps": 6,
+          "commands_matched": 1.0,
+          "systems_referenced": 5,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "ospf-003",
+        "model_name": "mock-reasoning-deepseek-r1",
+        "correctness": 0.0714,
+        "reasoning_quality": 0.8333,
+        "diagnostic_completeness": 0.5,
+        "actionability": 0.0902,
+        "overall": 0.3514,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0714,
+          "valid_reasoning_steps": 5,
+          "total_reasoning_steps": 6,
+          "commands_matched": 1.0,
+          "systems_referenced": 3,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "ospf-004",
+        "model_name": "mock-reasoning-deepseek-r1",
+        "correctness": 0.0816,
+        "reasoning_quality": 0.8333,
+        "diagnostic_completeness": 0.75,
+        "actionability": 0.0597,
+        "overall": 0.3988,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0816,
+          "valid_reasoning_steps": 5,
+          "total_reasoning_steps": 6,
+          "commands_matched": 1.0,
+          "systems_referenced": 2,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "ospf-005",
+        "model_name": "mock-reasoning-deepseek-r1",
+        "correctness": 0.0755,
+        "reasoning_quality": 0.875,
+        "diagnostic_completeness": 0.6667,
+        "actionability": 0.0544,
+        "overall": 0.3894,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0755,
+          "valid_reasoning_steps": 7,
+          "total_reasoning_steps": 8,
+          "commands_matched": 1.0,
+          "systems_referenced": 3,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "mtu-001",
+        "model_name": "mock-reasoning-deepseek-r1",
+        "correctness": 0.0896,
+        "reasoning_quality": 0.8333,
+        "diagnostic_completeness": 0.4,
+        "actionability": 0.1005,
+        "overall": 0.3398,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0896,
+          "valid_reasoning_steps": 5,
+          "total_reasoning_steps": 6,
+          "commands_matched": 0.8,
+          "systems_referenced": 3,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "mtu-002",
+        "model_name": "mock-reasoning-deepseek-r1",
+        "correctness": 0.0741,
+        "reasoning_quality": 0.8333,
+        "diagnostic_completeness": 0.375,
+        "actionability": 0.089,
+        "overall": 0.3271,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0741,
+          "valid_reasoning_steps": 5,
+          "total_reasoning_steps": 6,
+          "commands_matched": 0.75,
+          "systems_referenced": 3,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "mtu-003",
+        "model_name": "mock-reasoning-deepseek-r1",
+        "correctness": 0.082,
+        "reasoning_quality": 0.8333,
+        "diagnostic_completeness": 0.375,
+        "actionability": 0.1161,
+        "overall": 0.3352,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.082,
+          "valid_reasoning_steps": 5,
+          "total_reasoning_steps": 6,
+          "commands_matched": 0.75,
+          "systems_referenced": 3,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "mtu-004",
+        "model_name": "mock-reasoning-deepseek-r1",
+        "correctness": 0.0645,
+        "reasoning_quality": 0.8333,
+        "diagnostic_completeness": 0.5417,
+        "actionability": 0.0954,
+        "overall": 0.3583,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0645,
+          "valid_reasoning_steps": 5,
+          "total_reasoning_steps": 6,
+          "commands_matched": 0.75,
+          "systems_referenced": 3,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "dns-001",
+        "model_name": "mock-reasoning-deepseek-r1",
+        "correctness": 0.0556,
+        "reasoning_quality": 0.8333,
+        "diagnostic_completeness": 0.7083,
+        "actionability": 0.0915,
+        "overall": 0.3877,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0556,
+          "valid_reasoning_steps": 5,
+          "total_reasoning_steps": 6,
+          "commands_matched": 0.75,
+          "systems_referenced": 3,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "dns-002",
+        "model_name": "mock-reasoning-deepseek-r1",
+        "correctness": 0.1034,
+        "reasoning_quality": 0.8333,
+        "diagnostic_completeness": 0.5333,
+        "actionability": 0.0505,
+        "overall": 0.3613,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.1034,
+          "valid_reasoning_steps": 5,
+          "total_reasoning_steps": 6,
+          "commands_matched": 0.4,
+          "systems_referenced": 3,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "dns-003",
+        "model_name": "mock-reasoning-deepseek-r1",
+        "correctness": 0.0741,
+        "reasoning_quality": 0.8333,
+        "diagnostic_completeness": 0.625,
+        "actionability": 0.0813,
+        "overall": 0.3755,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0741,
+          "valid_reasoning_steps": 5,
+          "total_reasoning_steps": 6,
+          "commands_matched": 0.75,
+          "systems_referenced": 2,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "dns-004",
+        "model_name": "mock-reasoning-deepseek-r1",
+        "correctness": 0.0727,
+        "reasoning_quality": 0.8333,
+        "diagnostic_completeness": 0.75,
+        "actionability": 0.0623,
+        "overall": 0.3962,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0727,
+          "valid_reasoning_steps": 5,
+          "total_reasoning_steps": 6,
+          "commands_matched": 1.0,
+          "systems_referenced": 4,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "dns-005",
+        "model_name": "mock-reasoning-deepseek-r1",
+        "correctness": 0.0862,
+        "reasoning_quality": 1.0,
+        "diagnostic_completeness": 0.2917,
+        "actionability": 0.0863,
+        "overall": 0.3558,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0862,
+          "valid_reasoning_steps": 6,
+          "total_reasoning_steps": 6,
+          "commands_matched": 0.25,
+          "systems_referenced": 3,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "fw-001",
+        "model_name": "mock-reasoning-deepseek-r1",
+        "correctness": 0.0877,
+        "reasoning_quality": 0.8333,
+        "diagnostic_completeness": 0.125,
+        "actionability": 0.0911,
+        "overall": 0.2823,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0877,
+          "valid_reasoning_steps": 5,
+          "total_reasoning_steps": 6,
+          "commands_matched": 0.0,
+          "systems_referenced": 4,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "fw-002",
+        "model_name": "mock-reasoning-deepseek-r1",
+        "correctness": 0.0536,
+        "reasoning_quality": 0.8333,
+        "diagnostic_completeness": 0.5833,
+        "actionability": 0.0508,
+        "overall": 0.3539,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0536,
+          "valid_reasoning_steps": 5,
+          "total_reasoning_steps": 6,
+          "commands_matched": 0.5,
+          "systems_referenced": 3,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "fw-003",
+        "model_name": "mock-reasoning-deepseek-r1",
+        "correctness": 0.1207,
+        "reasoning_quality": 1.0,
+        "diagnostic_completeness": 0.75,
+        "actionability": 0.0902,
+        "overall": 0.4603,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.1207,
+          "valid_reasoning_steps": 6,
+          "total_reasoning_steps": 6,
+          "commands_matched": 1.0,
+          "systems_referenced": 2,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "fw-004",
+        "model_name": "mock-reasoning-deepseek-r1",
+        "correctness": 0.0455,
+        "reasoning_quality": 0.8333,
+        "diagnostic_completeness": 0.1667,
+        "actionability": 0.0828,
+        "overall": 0.2741,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0455,
+          "valid_reasoning_steps": 5,
+          "total_reasoning_steps": 6,
+          "commands_matched": 0.0,
+          "systems_referenced": 3,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "fw-005",
+        "model_name": "mock-reasoning-deepseek-r1",
+        "correctness": 0.0545,
+        "reasoning_quality": 0.8333,
+        "diagnostic_completeness": 0.4167,
+        "actionability": 0.0559,
+        "overall": 0.3219,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0545,
+          "valid_reasoning_steps": 5,
+          "total_reasoning_steps": 6,
+          "commands_matched": 0.5,
+          "systems_referenced": 3,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "lb-001",
+        "model_name": "mock-reasoning-deepseek-r1",
+        "correctness": 0.0656,
+        "reasoning_quality": 0.8333,
+        "diagnostic_completeness": 0.8333,
+        "actionability": 0.0558,
+        "overall": 0.4091,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0656,
+          "valid_reasoning_steps": 5,
+          "total_reasoning_steps": 6,
+          "commands_matched": 1.0,
+          "systems_referenced": 3,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "lb-002",
+        "model_name": "mock-reasoning-deepseek-r1",
+        "correctness": 0.0667,
+        "reasoning_quality": 1.0,
+        "diagnostic_completeness": 0.5,
+        "actionability": 0.0375,
+        "overall": 0.3808,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0667,
+          "valid_reasoning_steps": 6,
+          "total_reasoning_steps": 6,
+          "commands_matched": 0.3333333333333333,
+          "systems_referenced": 3,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "lb-003",
+        "model_name": "mock-reasoning-deepseek-r1",
+        "correctness": 0.0492,
+        "reasoning_quality": 0.8333,
+        "diagnostic_completeness": 0.4167,
+        "actionability": 0.1026,
+        "overall": 0.3294,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0492,
+          "valid_reasoning_steps": 5,
+          "total_reasoning_steps": 6,
+          "commands_matched": 0.3333333333333333,
+          "systems_referenced": 2,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "lb-004",
+        "model_name": "mock-reasoning-deepseek-r1",
+        "correctness": 0.0333,
+        "reasoning_quality": 0.8333,
+        "diagnostic_completeness": 0.8333,
+        "actionability": 0.0193,
+        "overall": 0.3905,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0333,
+          "valid_reasoning_steps": 5,
+          "total_reasoning_steps": 6,
+          "commands_matched": 0.6666666666666666,
+          "systems_referenced": 2,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "cert-001",
+        "model_name": "mock-reasoning-deepseek-r1",
+        "correctness": 0.102,
+        "reasoning_quality": 0.8333,
+        "diagnostic_completeness": 0.75,
+        "actionability": 0.1027,
+        "overall": 0.4146,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.102,
+          "valid_reasoning_steps": 5,
+          "total_reasoning_steps": 6,
+          "commands_matched": 1.0,
+          "systems_referenced": 2,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "cert-002",
+        "model_name": "mock-reasoning-deepseek-r1",
+        "correctness": 0.0526,
+        "reasoning_quality": 0.8333,
+        "diagnostic_completeness": 0.4167,
+        "actionability": 0.1256,
+        "overall": 0.3352,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0526,
+          "valid_reasoning_steps": 5,
+          "total_reasoning_steps": 6,
+          "commands_matched": 0.5,
+          "systems_referenced": 3,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "cert-003",
+        "model_name": "mock-reasoning-deepseek-r1",
+        "correctness": 0.0462,
+        "reasoning_quality": 1.0,
+        "diagnostic_completeness": 0.2917,
+        "actionability": 0.0907,
+        "overall": 0.3426,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0462,
+          "valid_reasoning_steps": 6,
+          "total_reasoning_steps": 6,
+          "commands_matched": 0.3333333333333333,
+          "systems_referenced": 4,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "cert-004",
+        "model_name": "mock-reasoning-deepseek-r1",
+        "correctness": 0.0484,
+        "reasoning_quality": 0.8333,
+        "diagnostic_completeness": 0.0,
+        "actionability": 0.0733,
+        "overall": 0.2399,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0484,
+          "valid_reasoning_steps": 5,
+          "total_reasoning_steps": 6,
+          "commands_matched": 0.0,
+          "systems_referenced": 3,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "disk-001",
+        "model_name": "mock-reasoning-deepseek-r1",
+        "correctness": 0.0758,
+        "reasoning_quality": 0.8333,
+        "diagnostic_completeness": 0.6667,
+        "actionability": 0.1208,
+        "overall": 0.3923,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0758,
+          "valid_reasoning_steps": 5,
+          "total_reasoning_steps": 6,
+          "commands_matched": 1.0,
+          "systems_referenced": 3,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "disk-002",
+        "model_name": "mock-reasoning-deepseek-r1",
+        "correctness": 0.0833,
+        "reasoning_quality": 0.8333,
+        "diagnostic_completeness": 0.375,
+        "actionability": 0.0867,
+        "overall": 0.3298,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0833,
+          "valid_reasoning_steps": 5,
+          "total_reasoning_steps": 6,
+          "commands_matched": 0.75,
+          "systems_referenced": 3,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "disk-003",
+        "model_name": "mock-reasoning-deepseek-r1",
+        "correctness": 0.0909,
+        "reasoning_quality": 1.0,
+        "diagnostic_completeness": 0.1667,
+        "actionability": 0.0824,
+        "overall": 0.3316,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0909,
+          "valid_reasoning_steps": 6,
+          "total_reasoning_steps": 6,
+          "commands_matched": 0.0,
+          "systems_referenced": 3,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "disk-004",
+        "model_name": "mock-reasoning-deepseek-r1",
+        "correctness": 0.0635,
+        "reasoning_quality": 0.8333,
+        "diagnostic_completeness": 0.0,
+        "actionability": 0.1062,
+        "overall": 0.2518,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0635,
+          "valid_reasoning_steps": 5,
+          "total_reasoning_steps": 6,
+          "commands_matched": 0.0,
+          "systems_referenced": 4,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "mem-001",
+        "model_name": "mock-reasoning-deepseek-r1",
+        "correctness": 0.0645,
+        "reasoning_quality": 0.8333,
+        "diagnostic_completeness": 0.25,
+        "actionability": 0.109,
+        "overall": 0.3027,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0645,
+          "valid_reasoning_steps": 5,
+          "total_reasoning_steps": 6,
+          "commands_matched": 0.5,
+          "systems_referenced": 3,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "mem-002",
+        "model_name": "mock-reasoning-deepseek-r1",
+        "correctness": 0.0462,
+        "reasoning_quality": 0.8333,
+        "diagnostic_completeness": 0.875,
+        "actionability": 0.1139,
+        "overall": 0.4223,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0462,
+          "valid_reasoning_steps": 5,
+          "total_reasoning_steps": 6,
+          "commands_matched": 1.0,
+          "systems_referenced": 4,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "mem-003",
+        "model_name": "mock-reasoning-deepseek-r1",
+        "correctness": 0.0526,
+        "reasoning_quality": 0.8333,
+        "diagnostic_completeness": 0.0,
+        "actionability": 0.1174,
+        "overall": 0.2502,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0526,
+          "valid_reasoning_steps": 5,
+          "total_reasoning_steps": 6,
+          "commands_matched": 0.0,
+          "systems_referenced": 3,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "mem-004",
+        "model_name": "mock-reasoning-deepseek-r1",
+        "correctness": 0.0938,
+        "reasoning_quality": 0.8333,
+        "diagnostic_completeness": 0.0,
+        "actionability": 0.1013,
+        "overall": 0.2614,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0938,
+          "valid_reasoning_steps": 5,
+          "total_reasoning_steps": 6,
+          "commands_matched": 0.0,
+          "systems_referenced": 3,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "net-001",
+        "model_name": "mock-reasoning-deepseek-r1",
+        "correctness": 0.0667,
+        "reasoning_quality": 0.75,
+        "diagnostic_completeness": 0.0,
+        "actionability": 0.1072,
+        "overall": 0.2323,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0667,
+          "valid_reasoning_steps": 3,
+          "total_reasoning_steps": 4,
+          "commands_matched": 0.0,
+          "systems_referenced": 3,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "net-002",
+        "model_name": "mock-reasoning-deepseek-r1",
+        "correctness": 0.0794,
+        "reasoning_quality": 1.0,
+        "diagnostic_completeness": 0.0,
+        "actionability": 0.0754,
+        "overall": 0.2929,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0794,
+          "valid_reasoning_steps": 4,
+          "total_reasoning_steps": 4,
+          "commands_matched": 0.0,
+          "systems_referenced": 3,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "net-003",
+        "model_name": "mock-reasoning-deepseek-r1",
+        "correctness": 0.0303,
+        "reasoning_quality": 1.0,
+        "diagnostic_completeness": 0.0,
+        "actionability": 0.0608,
+        "overall": 0.2728,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0303,
+          "valid_reasoning_steps": 4,
+          "total_reasoning_steps": 4,
+          "commands_matched": 0.0,
+          "systems_referenced": 4,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "net-004",
+        "model_name": "mock-reasoning-deepseek-r1",
+        "correctness": 0.0656,
+        "reasoning_quality": 0.75,
+        "diagnostic_completeness": 0.125,
+        "actionability": 0.0425,
+        "overall": 0.244,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0656,
+          "valid_reasoning_steps": 3,
+          "total_reasoning_steps": 4,
+          "commands_matched": 0.25,
+          "systems_referenced": 3,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "k8s-001",
+        "model_name": "mock-reasoning-deepseek-r1",
+        "correctness": 0.0741,
+        "reasoning_quality": 0.8333,
+        "diagnostic_completeness": 0.0,
+        "actionability": 0.0594,
+        "overall": 0.2461,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0741,
+          "valid_reasoning_steps": 5,
+          "total_reasoning_steps": 6,
+          "commands_matched": 0.0,
+          "systems_referenced": 3,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "k8s-002",
+        "model_name": "mock-reasoning-deepseek-r1",
+        "correctness": 0.0182,
+        "reasoning_quality": 0.8333,
+        "diagnostic_completeness": 0.8333,
+        "actionability": 0.1253,
+        "overall": 0.4064,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0182,
+          "valid_reasoning_steps": 5,
+          "total_reasoning_steps": 6,
+          "commands_matched": 1.0,
+          "systems_referenced": 3,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "k8s-003",
+        "model_name": "mock-reasoning-deepseek-r1",
+        "correctness": 0.0635,
+        "reasoning_quality": 0.8333,
+        "diagnostic_completeness": 0.4167,
+        "actionability": 0.0782,
+        "overall": 0.3295,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0635,
+          "valid_reasoning_steps": 5,
+          "total_reasoning_steps": 6,
+          "commands_matched": 0.5,
+          "systems_referenced": 3,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "k8s-004",
+        "model_name": "mock-reasoning-deepseek-r1",
+        "correctness": 0.0169,
+        "reasoning_quality": 0.8333,
+        "diagnostic_completeness": 0.0,
+        "actionability": 0.1274,
+        "overall": 0.2397,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0169,
+          "valid_reasoning_steps": 5,
+          "total_reasoning_steps": 6,
+          "commands_matched": 0.0,
+          "systems_referenced": 4,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "k8s-005",
+        "model_name": "mock-reasoning-deepseek-r1",
+        "correctness": 0.0635,
+        "reasoning_quality": 1.0,
+        "diagnostic_completeness": 0.6667,
+        "actionability": 0.0651,
+        "overall": 0.4186,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0635,
+          "valid_reasoning_steps": 6,
+          "total_reasoning_steps": 6,
+          "commands_matched": 1.0,
+          "systems_referenced": 3,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "db-001",
+        "model_name": "mock-reasoning-deepseek-r1",
+        "correctness": 0.0469,
+        "reasoning_quality": 0.8333,
+        "diagnostic_completeness": 0.0,
+        "actionability": 0.0894,
+        "overall": 0.2426,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0469,
+          "valid_reasoning_steps": 5,
+          "total_reasoning_steps": 6,
+          "commands_matched": 0.0,
+          "systems_referenced": 3,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "db-002",
+        "model_name": "mock-reasoning-deepseek-r1",
+        "correctness": 0.1,
+        "reasoning_quality": 0.75,
+        "diagnostic_completeness": 0.5,
+        "actionability": 0.032,
+        "overall": 0.3289,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.1,
+          "valid_reasoning_steps": 3,
+          "total_reasoning_steps": 4,
+          "commands_matched": 0.6666666666666666,
+          "systems_referenced": 3,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "db-003",
+        "model_name": "mock-reasoning-deepseek-r1",
+        "correctness": 0.0294,
+        "reasoning_quality": 1.0,
+        "diagnostic_completeness": 0.2917,
+        "actionability": 0.0503,
+        "overall": 0.3287,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0294,
+          "valid_reasoning_steps": 4,
+          "total_reasoning_steps": 4,
+          "commands_matched": 0.25,
+          "systems_referenced": 3,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "db-004",
+        "model_name": "mock-reasoning-deepseek-r1",
+        "correctness": 0.0417,
+        "reasoning_quality": 1.0,
+        "diagnostic_completeness": 0.375,
+        "actionability": 0.0286,
+        "overall": 0.3453,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0417,
+          "valid_reasoning_steps": 4,
+          "total_reasoning_steps": 4,
+          "commands_matched": 0.5,
+          "systems_referenced": 4,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "k8s-006",
+        "model_name": "mock-reasoning-deepseek-r1",
+        "correctness": 0.0909,
+        "reasoning_quality": 0.8333,
+        "diagnostic_completeness": 0.6667,
+        "actionability": 0.0575,
+        "overall": 0.385,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0909,
+          "valid_reasoning_steps": 5,
+          "total_reasoning_steps": 6,
+          "commands_matched": 1.0,
+          "systems_referenced": 3,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "net-005",
+        "model_name": "mock-reasoning-deepseek-r1",
+        "correctness": 0.0758,
+        "reasoning_quality": 1.0,
+        "diagnostic_completeness": 0.0,
+        "actionability": 0.0928,
+        "overall": 0.2951,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0758,
+          "valid_reasoning_steps": 4,
+          "total_reasoning_steps": 4,
+          "commands_matched": 0.0,
+          "systems_referenced": 3,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "cert-005",
+        "model_name": "mock-reasoning-deepseek-r1",
+        "correctness": 0.0794,
+        "reasoning_quality": 1.0,
+        "diagnostic_completeness": 0.5,
+        "actionability": 0.0697,
+        "overall": 0.3917,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0794,
+          "valid_reasoning_steps": 6,
+          "total_reasoning_steps": 6,
+          "commands_matched": 0.3333333333333333,
+          "systems_referenced": 3,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "fw-006",
+        "model_name": "mock-reasoning-deepseek-r1",
+        "correctness": 0.0645,
+        "reasoning_quality": 0.8333,
+        "diagnostic_completeness": 0.4167,
+        "actionability": 0.0886,
+        "overall": 0.332,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0645,
+          "valid_reasoning_steps": 5,
+          "total_reasoning_steps": 6,
+          "commands_matched": 0.5,
+          "systems_referenced": 3,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "db-005",
+        "model_name": "mock-reasoning-deepseek-r1",
+        "correctness": 0.0746,
+        "reasoning_quality": 0.75,
+        "diagnostic_completeness": 0.0,
+        "actionability": 0.062,
+        "overall": 0.226,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0746,
+          "valid_reasoning_steps": 3,
+          "total_reasoning_steps": 4,
+          "commands_matched": 0.0,
+          "systems_referenced": 3,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      }
+    ],
+    "mock-small-reasoning-qwen-qwq": [
+      {
+        "scenario_id": "bgp-001",
+        "model_name": "mock-small-reasoning-qwen-qwq",
+        "correctness": 0.0811,
+        "reasoning_quality": 0.75,
+        "diagnostic_completeness": 0.4,
+        "actionability": 0.1072,
+        "overall": 0.3173,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0811,
+          "valid_reasoning_steps": 3,
+          "total_reasoning_steps": 4,
+          "commands_matched": 0.8,
+          "systems_referenced": 3,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "bgp-002",
+        "model_name": "mock-small-reasoning-qwen-qwq",
+        "correctness": 0.0238,
+        "reasoning_quality": 1.0,
+        "diagnostic_completeness": 0.4,
+        "actionability": 0.0772,
+        "overall": 0.3538,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0238,
+          "valid_reasoning_steps": 4,
+          "total_reasoning_steps": 4,
+          "commands_matched": 0.8,
+          "systems_referenced": 4,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "bgp-003",
+        "model_name": "mock-small-reasoning-qwen-qwq",
+        "correctness": 0.0789,
+        "reasoning_quality": 0.75,
+        "diagnostic_completeness": 0.75,
+        "actionability": 0.0519,
+        "overall": 0.3755,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0789,
+          "valid_reasoning_steps": 3,
+          "total_reasoning_steps": 4,
+          "commands_matched": 1.0,
+          "systems_referenced": 2,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "bgp-004",
+        "model_name": "mock-small-reasoning-qwen-qwq",
+        "correctness": 0.0476,
+        "reasoning_quality": 0.75,
+        "diagnostic_completeness": 0.3333,
+        "actionability": 0.0437,
+        "overall": 0.2796,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0476,
+          "valid_reasoning_steps": 3,
+          "total_reasoning_steps": 4,
+          "commands_matched": 0.6666666666666666,
+          "systems_referenced": 2,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "bgp-005",
+        "model_name": "mock-small-reasoning-qwen-qwq",
+        "correctness": 0.0244,
+        "reasoning_quality": 0.75,
+        "diagnostic_completeness": 0.75,
+        "actionability": 0.026,
+        "overall": 0.3512,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0244,
+          "valid_reasoning_steps": 3,
+          "total_reasoning_steps": 4,
+          "commands_matched": 1.0,
+          "systems_referenced": 2,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "bgp-006",
+        "model_name": "mock-small-reasoning-qwen-qwq",
+        "correctness": 0.0217,
+        "reasoning_quality": 0.75,
+        "diagnostic_completeness": 0.5,
+        "actionability": 0.1162,
+        "overall": 0.3184,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0217,
+          "valid_reasoning_steps": 3,
+          "total_reasoning_steps": 4,
+          "commands_matched": 1.0,
+          "systems_referenced": 3,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "ospf-001",
+        "model_name": "mock-small-reasoning-qwen-qwq",
+        "correctness": 0.093,
+        "reasoning_quality": 1.0,
+        "diagnostic_completeness": 0.875,
+        "actionability": 0.1095,
+        "overall": 0.4795,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.093,
+          "valid_reasoning_steps": 3,
+          "total_reasoning_steps": 3,
+          "commands_matched": 0.75,
+          "systems_referenced": 3,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "ospf-002",
+        "model_name": "mock-small-reasoning-qwen-qwq",
+        "correctness": 0.0702,
+        "reasoning_quality": 0.6667,
+        "diagnostic_completeness": 0.5,
+        "actionability": 0.0531,
+        "overall": 0.3019,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0702,
+          "valid_reasoning_steps": 2,
+          "total_reasoning_steps": 3,
+          "commands_matched": 1.0,
+          "systems_referenced": 5,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "ospf-003",
+        "model_name": "mock-small-reasoning-qwen-qwq",
+        "correctness": 0.1136,
+        "reasoning_quality": 0.6667,
+        "diagnostic_completeness": 0.5,
+        "actionability": 0.0993,
+        "overall": 0.3263,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.1136,
+          "valid_reasoning_steps": 2,
+          "total_reasoning_steps": 3,
+          "commands_matched": 1.0,
+          "systems_referenced": 3,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "ospf-004",
+        "model_name": "mock-small-reasoning-qwen-qwq",
+        "correctness": 0.0769,
+        "reasoning_quality": 0.6667,
+        "diagnostic_completeness": 0.75,
+        "actionability": 0.0896,
+        "overall": 0.3615,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0769,
+          "valid_reasoning_steps": 2,
+          "total_reasoning_steps": 3,
+          "commands_matched": 1.0,
+          "systems_referenced": 2,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "ospf-005",
+        "model_name": "mock-small-reasoning-qwen-qwq",
+        "correctness": 0.0455,
+        "reasoning_quality": 1.0,
+        "diagnostic_completeness": 0.5,
+        "actionability": 0.0478,
+        "overall": 0.3755,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0455,
+          "valid_reasoning_steps": 4,
+          "total_reasoning_steps": 4,
+          "commands_matched": 1.0,
+          "systems_referenced": 3,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "mtu-001",
+        "model_name": "mock-small-reasoning-qwen-qwq",
+        "correctness": 0.0508,
+        "reasoning_quality": 1.0,
+        "diagnostic_completeness": 0.3,
+        "actionability": 0.0866,
+        "overall": 0.3451,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0508,
+          "valid_reasoning_steps": 3,
+          "total_reasoning_steps": 3,
+          "commands_matched": 0.6,
+          "systems_referenced": 3,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "mtu-002",
+        "model_name": "mock-small-reasoning-qwen-qwq",
+        "correctness": 0.0444,
+        "reasoning_quality": 1.0,
+        "diagnostic_completeness": 0.375,
+        "actionability": 0.0648,
+        "overall": 0.3535,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0444,
+          "valid_reasoning_steps": 3,
+          "total_reasoning_steps": 3,
+          "commands_matched": 0.75,
+          "systems_referenced": 3,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "mtu-003",
+        "model_name": "mock-small-reasoning-qwen-qwq",
+        "correctness": 0.0784,
+        "reasoning_quality": 1.0,
+        "diagnostic_completeness": 0.375,
+        "actionability": 0.0738,
+        "overall": 0.3672,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0784,
+          "valid_reasoning_steps": 3,
+          "total_reasoning_steps": 3,
+          "commands_matched": 0.75,
+          "systems_referenced": 3,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "mtu-004",
+        "model_name": "mock-small-reasoning-qwen-qwq",
+        "correctness": 0.0784,
+        "reasoning_quality": 1.0,
+        "diagnostic_completeness": 0.7083,
+        "actionability": 0.1076,
+        "overall": 0.4406,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0784,
+          "valid_reasoning_steps": 3,
+          "total_reasoning_steps": 3,
+          "commands_matched": 0.75,
+          "systems_referenced": 3,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "dns-001",
+        "model_name": "mock-small-reasoning-qwen-qwq",
+        "correctness": 0.0222,
+        "reasoning_quality": 1.0,
+        "diagnostic_completeness": 0.5833,
+        "actionability": 0.069,
+        "overall": 0.3882,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0222,
+          "valid_reasoning_steps": 3,
+          "total_reasoning_steps": 3,
+          "commands_matched": 0.5,
+          "systems_referenced": 3,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "dns-002",
+        "model_name": "mock-small-reasoning-qwen-qwq",
+        "correctness": 0.1042,
+        "reasoning_quality": 1.0,
+        "diagnostic_completeness": 0.5333,
+        "actionability": 0.0751,
+        "overall": 0.4081,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.1042,
+          "valid_reasoning_steps": 3,
+          "total_reasoning_steps": 3,
+          "commands_matched": 0.4,
+          "systems_referenced": 3,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "dns-003",
+        "model_name": "mock-small-reasoning-qwen-qwq",
+        "correctness": 0.0444,
+        "reasoning_quality": 1.0,
+        "diagnostic_completeness": 0.375,
+        "actionability": 0.0714,
+        "overall": 0.3548,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0444,
+          "valid_reasoning_steps": 3,
+          "total_reasoning_steps": 3,
+          "commands_matched": 0.25,
+          "systems_referenced": 2,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "dns-004",
+        "model_name": "mock-small-reasoning-qwen-qwq",
+        "correctness": 0.0667,
+        "reasoning_quality": 1.0,
+        "diagnostic_completeness": 0.625,
+        "actionability": 0.1092,
+        "overall": 0.4202,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0667,
+          "valid_reasoning_steps": 3,
+          "total_reasoning_steps": 3,
+          "commands_matched": 1.0,
+          "systems_referenced": 4,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "dns-005",
+        "model_name": "mock-small-reasoning-qwen-qwq",
+        "correctness": 0.0833,
+        "reasoning_quality": 1.0,
+        "diagnostic_completeness": 0.2917,
+        "actionability": 0.0487,
+        "overall": 0.3472,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0833,
+          "valid_reasoning_steps": 3,
+          "total_reasoning_steps": 3,
+          "commands_matched": 0.25,
+          "systems_referenced": 3,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "fw-001",
+        "model_name": "mock-small-reasoning-qwen-qwq",
+        "correctness": 0.0851,
+        "reasoning_quality": 1.0,
+        "diagnostic_completeness": 0.125,
+        "actionability": 0.0698,
+        "overall": 0.3187,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0851,
+          "valid_reasoning_steps": 3,
+          "total_reasoning_steps": 3,
+          "commands_matched": 0.0,
+          "systems_referenced": 4,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "fw-002",
+        "model_name": "mock-small-reasoning-qwen-qwq",
+        "correctness": 0.0909,
+        "reasoning_quality": 0.6667,
+        "diagnostic_completeness": 0.5833,
+        "actionability": 0.033,
+        "overall": 0.3217,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0909,
+          "valid_reasoning_steps": 2,
+          "total_reasoning_steps": 3,
+          "commands_matched": 0.5,
+          "systems_referenced": 3,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "fw-003",
+        "model_name": "mock-small-reasoning-qwen-qwq",
+        "correctness": 0.0588,
+        "reasoning_quality": 1.0,
+        "diagnostic_completeness": 0.75,
+        "actionability": 0.1062,
+        "overall": 0.4418,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0588,
+          "valid_reasoning_steps": 3,
+          "total_reasoning_steps": 3,
+          "commands_matched": 1.0,
+          "systems_referenced": 2,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "fw-004",
+        "model_name": "mock-small-reasoning-qwen-qwq",
+        "correctness": 0.0545,
+        "reasoning_quality": 0.6667,
+        "diagnostic_completeness": 0.1667,
+        "actionability": 0.1245,
+        "overall": 0.244,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0545,
+          "valid_reasoning_steps": 2,
+          "total_reasoning_steps": 3,
+          "commands_matched": 0.0,
+          "systems_referenced": 3,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "fw-005",
+        "model_name": "mock-small-reasoning-qwen-qwq",
+        "correctness": 0.0444,
+        "reasoning_quality": 0.6667,
+        "diagnostic_completeness": 0.4167,
+        "actionability": 0.037,
+        "overall": 0.273,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0444,
+          "valid_reasoning_steps": 2,
+          "total_reasoning_steps": 3,
+          "commands_matched": 0.5,
+          "systems_referenced": 3,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "lb-001",
+        "model_name": "mock-small-reasoning-qwen-qwq",
+        "correctness": 0.08,
+        "reasoning_quality": 1.0,
+        "diagnostic_completeness": 0.8333,
+        "actionability": 0.0645,
+        "overall": 0.4576,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.08,
+          "valid_reasoning_steps": 3,
+          "total_reasoning_steps": 3,
+          "commands_matched": 0.6666666666666666,
+          "systems_referenced": 3,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "lb-002",
+        "model_name": "mock-small-reasoning-qwen-qwq",
+        "correctness": 0.06,
+        "reasoning_quality": 1.0,
+        "diagnostic_completeness": 0.5,
+        "actionability": 0.019,
+        "overall": 0.3748,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.06,
+          "valid_reasoning_steps": 3,
+          "total_reasoning_steps": 3,
+          "commands_matched": 0.3333333333333333,
+          "systems_referenced": 3,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "lb-003",
+        "model_name": "mock-small-reasoning-qwen-qwq",
+        "correctness": 0.06,
+        "reasoning_quality": 0.6667,
+        "diagnostic_completeness": 0.4167,
+        "actionability": 0.1013,
+        "overall": 0.2913,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.06,
+          "valid_reasoning_steps": 2,
+          "total_reasoning_steps": 3,
+          "commands_matched": 0.3333333333333333,
+          "systems_referenced": 2,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "lb-004",
+        "model_name": "mock-small-reasoning-qwen-qwq",
+        "correctness": 0.0625,
+        "reasoning_quality": 1.0,
+        "diagnostic_completeness": 0.6667,
+        "actionability": 0.0179,
+        "overall": 0.4088,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0625,
+          "valid_reasoning_steps": 3,
+          "total_reasoning_steps": 3,
+          "commands_matched": 0.3333333333333333,
+          "systems_referenced": 2,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "cert-001",
+        "model_name": "mock-small-reasoning-qwen-qwq",
+        "correctness": 0.0488,
+        "reasoning_quality": 1.0,
+        "diagnostic_completeness": 0.75,
+        "actionability": 0.1059,
+        "overall": 0.4383,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0488,
+          "valid_reasoning_steps": 3,
+          "total_reasoning_steps": 3,
+          "commands_matched": 1.0,
+          "systems_referenced": 2,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "cert-002",
+        "model_name": "mock-small-reasoning-qwen-qwq",
+        "correctness": 0.0652,
+        "reasoning_quality": 1.0,
+        "diagnostic_completeness": 0.4167,
+        "actionability": 0.1371,
+        "overall": 0.3836,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0652,
+          "valid_reasoning_steps": 3,
+          "total_reasoning_steps": 3,
+          "commands_matched": 0.5,
+          "systems_referenced": 3,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "cert-003",
+        "model_name": "mock-small-reasoning-qwen-qwq",
+        "correctness": 0.0179,
+        "reasoning_quality": 1.0,
+        "diagnostic_completeness": 0.5417,
+        "actionability": 0.0919,
+        "overall": 0.383,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0179,
+          "valid_reasoning_steps": 3,
+          "total_reasoning_steps": 3,
+          "commands_matched": 0.3333333333333333,
+          "systems_referenced": 4,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "cert-004",
+        "model_name": "mock-small-reasoning-qwen-qwq",
+        "correctness": 0.08,
+        "reasoning_quality": 1.0,
+        "diagnostic_completeness": 0.0,
+        "actionability": 0.0708,
+        "overall": 0.2922,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.08,
+          "valid_reasoning_steps": 3,
+          "total_reasoning_steps": 3,
+          "commands_matched": 0.0,
+          "systems_referenced": 3,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "disk-001",
+        "model_name": "mock-small-reasoning-qwen-qwq",
+        "correctness": 0.0526,
+        "reasoning_quality": 0.6667,
+        "diagnostic_completeness": 0.25,
+        "actionability": 0.1106,
+        "overall": 0.2572,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0526,
+          "valid_reasoning_steps": 2,
+          "total_reasoning_steps": 3,
+          "commands_matched": 0.5,
+          "systems_referenced": 3,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "disk-002",
+        "model_name": "mock-small-reasoning-qwen-qwq",
+        "correctness": 0.08,
+        "reasoning_quality": 1.0,
+        "diagnostic_completeness": 0.25,
+        "actionability": 0.042,
+        "overall": 0.3364,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.08,
+          "valid_reasoning_steps": 3,
+          "total_reasoning_steps": 3,
+          "commands_matched": 0.5,
+          "systems_referenced": 3,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "disk-003",
+        "model_name": "mock-small-reasoning-qwen-qwq",
+        "correctness": 0.0517,
+        "reasoning_quality": 1.0,
+        "diagnostic_completeness": 0.1667,
+        "actionability": 0.1048,
+        "overall": 0.3224,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0517,
+          "valid_reasoning_steps": 3,
+          "total_reasoning_steps": 3,
+          "commands_matched": 0.0,
+          "systems_referenced": 3,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "disk-004",
+        "model_name": "mock-small-reasoning-qwen-qwq",
+        "correctness": 0.037,
+        "reasoning_quality": 1.0,
+        "diagnostic_completeness": 0.0,
+        "actionability": 0.0949,
+        "overall": 0.2819,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.037,
+          "valid_reasoning_steps": 3,
+          "total_reasoning_steps": 3,
+          "commands_matched": 0.0,
+          "systems_referenced": 4,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "mem-001",
+        "model_name": "mock-small-reasoning-qwen-qwq",
+        "correctness": 0.0577,
+        "reasoning_quality": 1.0,
+        "diagnostic_completeness": 0.125,
+        "actionability": 0.1002,
+        "overall": 0.3152,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0577,
+          "valid_reasoning_steps": 3,
+          "total_reasoning_steps": 3,
+          "commands_matched": 0.25,
+          "systems_referenced": 3,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "mem-002",
+        "model_name": "mock-small-reasoning-qwen-qwq",
+        "correctness": 0.0556,
+        "reasoning_quality": 1.0,
+        "diagnostic_completeness": 0.225,
+        "actionability": 0.0917,
+        "overall": 0.3328,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0556,
+          "valid_reasoning_steps": 3,
+          "total_reasoning_steps": 3,
+          "commands_matched": 0.2,
+          "systems_referenced": 4,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "mem-003",
+        "model_name": "mock-small-reasoning-qwen-qwq",
+        "correctness": 0.0426,
+        "reasoning_quality": 0.6667,
+        "diagnostic_completeness": 0.0,
+        "actionability": 0.1035,
+        "overall": 0.2023,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0426,
+          "valid_reasoning_steps": 2,
+          "total_reasoning_steps": 3,
+          "commands_matched": 0.0,
+          "systems_referenced": 3,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "mem-004",
+        "model_name": "mock-small-reasoning-qwen-qwq",
+        "correctness": 0.0926,
+        "reasoning_quality": 0.6667,
+        "diagnostic_completeness": 0.0,
+        "actionability": 0.069,
+        "overall": 0.2129,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0926,
+          "valid_reasoning_steps": 2,
+          "total_reasoning_steps": 3,
+          "commands_matched": 0.0,
+          "systems_referenced": 3,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "net-001",
+        "model_name": "mock-small-reasoning-qwen-qwq",
+        "correctness": 0.0392,
+        "reasoning_quality": 0.5,
+        "diagnostic_completeness": 0.0,
+        "actionability": 0.0995,
+        "overall": 0.1586,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0392,
+          "valid_reasoning_steps": 1,
+          "total_reasoning_steps": 2,
+          "commands_matched": 0.0,
+          "systems_referenced": 3,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "net-002",
+        "model_name": "mock-small-reasoning-qwen-qwq",
+        "correctness": 0.0364,
+        "reasoning_quality": 1.0,
+        "diagnostic_completeness": 0.0,
+        "actionability": 0.071,
+        "overall": 0.2769,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0364,
+          "valid_reasoning_steps": 2,
+          "total_reasoning_steps": 2,
+          "commands_matched": 0.0,
+          "systems_referenced": 3,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "net-003",
+        "model_name": "mock-small-reasoning-qwen-qwq",
+        "correctness": 0.0556,
+        "reasoning_quality": 1.0,
+        "diagnostic_completeness": 0.0,
+        "actionability": 0.0447,
+        "overall": 0.2784,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0556,
+          "valid_reasoning_steps": 2,
+          "total_reasoning_steps": 2,
+          "commands_matched": 0.0,
+          "systems_referenced": 4,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "net-004",
+        "model_name": "mock-small-reasoning-qwen-qwq",
+        "correctness": 0.0588,
+        "reasoning_quality": 1.0,
+        "diagnostic_completeness": 0.0,
+        "actionability": 0.0564,
+        "overall": 0.2819,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0588,
+          "valid_reasoning_steps": 2,
+          "total_reasoning_steps": 2,
+          "commands_matched": 0.0,
+          "systems_referenced": 3,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "k8s-001",
+        "model_name": "mock-small-reasoning-qwen-qwq",
+        "correctness": 0.0682,
+        "reasoning_quality": 0.6667,
+        "diagnostic_completeness": 0.0,
+        "actionability": 0.0628,
+        "overall": 0.2031,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0682,
+          "valid_reasoning_steps": 2,
+          "total_reasoning_steps": 3,
+          "commands_matched": 0.0,
+          "systems_referenced": 3,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "k8s-002",
+        "model_name": "mock-small-reasoning-qwen-qwq",
+        "correctness": 0.0227,
+        "reasoning_quality": 1.0,
+        "diagnostic_completeness": 0.8333,
+        "actionability": 0.1184,
+        "overall": 0.4483,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0227,
+          "valid_reasoning_steps": 3,
+          "total_reasoning_steps": 3,
+          "commands_matched": 1.0,
+          "systems_referenced": 3,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "k8s-003",
+        "model_name": "mock-small-reasoning-qwen-qwq",
+        "correctness": 0.0566,
+        "reasoning_quality": 0.6667,
+        "diagnostic_completeness": 0.4167,
+        "actionability": 0.0766,
+        "overall": 0.2851,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0566,
+          "valid_reasoning_steps": 2,
+          "total_reasoning_steps": 3,
+          "commands_matched": 0.5,
+          "systems_referenced": 3,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "k8s-004",
+        "model_name": "mock-small-reasoning-qwen-qwq",
+        "correctness": 0.0426,
+        "reasoning_quality": 0.6667,
+        "diagnostic_completeness": 0.25,
+        "actionability": 0.1015,
+        "overall": 0.2519,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0426,
+          "valid_reasoning_steps": 2,
+          "total_reasoning_steps": 3,
+          "commands_matched": 0.0,
+          "systems_referenced": 4,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "k8s-005",
+        "model_name": "mock-small-reasoning-qwen-qwq",
+        "correctness": 0.0566,
+        "reasoning_quality": 1.0,
+        "diagnostic_completeness": 0.6667,
+        "actionability": 0.0571,
+        "overall": 0.4146,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0566,
+          "valid_reasoning_steps": 3,
+          "total_reasoning_steps": 3,
+          "commands_matched": 1.0,
+          "systems_referenced": 3,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "db-001",
+        "model_name": "mock-small-reasoning-qwen-qwq",
+        "correctness": 0.0182,
+        "reasoning_quality": 0.6667,
+        "diagnostic_completeness": 0.0,
+        "actionability": 0.0892,
+        "overall": 0.1909,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0182,
+          "valid_reasoning_steps": 2,
+          "total_reasoning_steps": 3,
+          "commands_matched": 0.0,
+          "systems_referenced": 3,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "db-002",
+        "model_name": "mock-small-reasoning-qwen-qwq",
+        "correctness": 0.0577,
+        "reasoning_quality": 1.0,
+        "diagnostic_completeness": 0.3333,
+        "actionability": 0.0549,
+        "overall": 0.3478,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0577,
+          "valid_reasoning_steps": 2,
+          "total_reasoning_steps": 2,
+          "commands_matched": 0.6666666666666666,
+          "systems_referenced": 3,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "db-003",
+        "model_name": "mock-small-reasoning-qwen-qwq",
+        "correctness": 0.0172,
+        "reasoning_quality": 1.0,
+        "diagnostic_completeness": 0.0,
+        "actionability": 0.0376,
+        "overall": 0.2636,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0172,
+          "valid_reasoning_steps": 2,
+          "total_reasoning_steps": 2,
+          "commands_matched": 0.0,
+          "systems_referenced": 3,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "db-004",
+        "model_name": "mock-small-reasoning-qwen-qwq",
+        "correctness": 0.0492,
+        "reasoning_quality": 1.0,
+        "diagnostic_completeness": 0.25,
+        "actionability": 0.0293,
+        "overall": 0.3231,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0492,
+          "valid_reasoning_steps": 2,
+          "total_reasoning_steps": 2,
+          "commands_matched": 0.5,
+          "systems_referenced": 4,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "k8s-006",
+        "model_name": "mock-small-reasoning-qwen-qwq",
+        "correctness": 0.0652,
+        "reasoning_quality": 0.6667,
+        "diagnostic_completeness": 0.6667,
+        "actionability": 0.0492,
+        "overall": 0.3327,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0652,
+          "valid_reasoning_steps": 2,
+          "total_reasoning_steps": 3,
+          "commands_matched": 1.0,
+          "systems_referenced": 3,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "net-005",
+        "model_name": "mock-small-reasoning-qwen-qwq",
+        "correctness": 0.0526,
+        "reasoning_quality": 1.0,
+        "diagnostic_completeness": 0.0,
+        "actionability": 0.0883,
+        "overall": 0.2861,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0526,
+          "valid_reasoning_steps": 2,
+          "total_reasoning_steps": 2,
+          "commands_matched": 0.0,
+          "systems_referenced": 3,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "cert-005",
+        "model_name": "mock-small-reasoning-qwen-qwq",
+        "correctness": 0.0755,
+        "reasoning_quality": 1.0,
+        "diagnostic_completeness": 0.5,
+        "actionability": 0.0433,
+        "overall": 0.3851,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0755,
+          "valid_reasoning_steps": 3,
+          "total_reasoning_steps": 3,
+          "commands_matched": 0.3333333333333333,
+          "systems_referenced": 3,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "fw-006",
+        "model_name": "mock-small-reasoning-qwen-qwq",
+        "correctness": 0.0577,
+        "reasoning_quality": 0.6667,
+        "diagnostic_completeness": 0.1667,
+        "actionability": 0.0749,
+        "overall": 0.2352,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0577,
+          "valid_reasoning_steps": 2,
+          "total_reasoning_steps": 3,
+          "commands_matched": 0.0,
+          "systems_referenced": 3,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      },
+      {
+        "scenario_id": "db-005",
+        "model_name": "mock-small-reasoning-qwen-qwq",
+        "correctness": 0.0517,
+        "reasoning_quality": 0.5,
+        "diagnostic_completeness": 0.0,
+        "actionability": 0.0408,
+        "overall": 0.1513,
+        "detail": {
+          "diagnosis_keyword_overlap": 0.0517,
+          "valid_reasoning_steps": 1,
+          "total_reasoning_steps": 2,
+          "commands_matched": 0.0,
+          "systems_referenced": 3,
+          "weights": {
+            "correctness": 0.35,
+            "reasoning_quality": 0.25,
+            "diagnostic_completeness": 0.2,
+            "actionability": 0.2
+          }
+        }
+      }
+    ]
+  },
+  "reasoning_analyses": {
+    "mock-reasoning-deepseek-r1": [
+      {
+        "model_name": "mock-reasoning-deepseek-r1",
+        "scenario_id": "bgp-001",
+        "total_steps": 8,
+        "valid_steps": 6,
+        "evidence_grounded_steps": 6,
+        "pattern_distribution": {
+          "hypothesis_test": 2,
+          "elimination": 2,
+          "verification": 2,
+          "decomposition": 2
+        },
+        "dominant_pattern": "hypothesis_test",
+        "depth_class": "deep",
+        "has_backtracking": false,
+        "has_verification": true,
+        "coherence_score": 0.8
+      },
+      {
+        "model_name": "mock-reasoning-deepseek-r1",
+        "scenario_id": "bgp-002",
+        "total_steps": 8,
+        "valid_steps": 7,
+        "evidence_grounded_steps": 6,
+        "pattern_distribution": {
+          "hypothesis_test": 2,
+          "elimination": 2,
+          "verification": 2,
+          "decomposition": 2
+        },
+        "dominant_pattern": "hypothesis_test",
+        "depth_class": "deep",
+        "has_backtracking": false,
+        "has_verification": true,
+        "coherence_score": 0.8625
+      },
+      {
+        "model_name": "mock-reasoning-deepseek-r1",
+        "scenario_id": "bgp-003",
+        "total_steps": 8,
+        "valid_steps": 6,
+        "evidence_grounded_steps": 6,
+        "pattern_distribution": {
+          "hypothesis_test": 2,
+          "elimination": 2,
+          "verification": 2,
+          "decomposition": 2
+        },
+        "dominant_pattern": "hypothesis_test",
+        "depth_class": "deep",
+        "has_backtracking": false,
+        "has_verification": true,
+        "coherence_score": 0.8
+      },
+      {
+        "model_name": "mock-reasoning-deepseek-r1",
+        "scenario_id": "bgp-004",
+        "total_steps": 8,
+        "valid_steps": 7,
+        "evidence_grounded_steps": 6,
+        "pattern_distribution": {
+          "hypothesis_test": 2,
+          "elimination": 2,
+          "verification": 2,
+          "decomposition": 2
+        },
+        "dominant_pattern": "hypothesis_test",
+        "depth_class": "deep",
+        "has_backtracking": false,
+        "has_verification": true,
+        "coherence_score": 0.8625
+      },
+      {
+        "model_name": "mock-reasoning-deepseek-r1",
+        "scenario_id": "bgp-005",
+        "total_steps": 8,
+        "valid_steps": 7,
+        "evidence_grounded_steps": 6,
+        "pattern_distribution": {
+          "hypothesis_test": 2,
+          "elimination": 2,
+          "verification": 2,
+          "decomposition": 2
+        },
+        "dominant_pattern": "hypothesis_test",
+        "depth_class": "deep",
+        "has_backtracking": false,
+        "has_verification": true,
+        "coherence_score": 0.8625
+      },
+      {
+        "model_name": "mock-reasoning-deepseek-r1",
+        "scenario_id": "bgp-006",
+        "total_steps": 8,
+        "valid_steps": 6,
+        "evidence_grounded_steps": 6,
+        "pattern_distribution": {
+          "hypothesis_test": 2,
+          "elimination": 2,
+          "verification": 2,
+          "decomposition": 2
+        },
+        "dominant_pattern": "hypothesis_test",
+        "depth_class": "deep",
+        "has_backtracking": false,
+        "has_verification": true,
+        "coherence_score": 0.8
+      },
+      {
+        "model_name": "mock-reasoning-deepseek-r1",
+        "scenario_id": "ospf-001",
+        "total_steps": 6,
+        "valid_steps": 5,
+        "evidence_grounded_steps": 6,
+        "pattern_distribution": {
+          "hypothesis_test": 2,
+          "verification": 2,
+          "elimination": 2
+        },
+        "dominant_pattern": "hypothesis_test",
+        "depth_class": "deep",
+        "has_backtracking": false,
+        "has_verification": true,
+        "coherence_score": 0.9167
+      },
+      {
+        "model_name": "mock-reasoning-deepseek-r1",
+        "scenario_id": "ospf-002",
+        "total_steps": 6,
+        "valid_steps": 5,
+        "evidence_grounded_steps": 6,
+        "pattern_distribution": {
+          "hypothesis_test": 2,
+          "verification": 2,
+          "elimination": 2
+        },
+        "dominant_pattern": "hypothesis_test",
+        "depth_class": "deep",
+        "has_backtracking": false,
+        "has_verification": true,
+        "coherence_score": 0.9167
+      },
+      {
+        "model_name": "mock-reasoning-deepseek-r1",
+        "scenario_id": "ospf-003",
+        "total_steps": 6,
+        "valid_steps": 5,
+        "evidence_grounded_steps": 6,
+        "pattern_distribution": {
+          "hypothesis_test": 2,
+          "verification": 2,
+          "elimination": 2
+        },
+        "dominant_pattern": "hypothesis_test",
+        "depth_class": "deep",
+        "has_backtracking": false,
+        "has_verification": true,
+        "coherence_score": 0.9167
+      },
+      {
+        "model_name": "mock-reasoning-deepseek-r1",
+        "scenario_id": "ospf-004",
+        "total_steps": 6,
+        "valid_steps": 5,
+        "evidence_grounded_steps": 6,
+        "pattern_distribution": {
+          "hypothesis_test": 2,
+          "verification": 2,
+          "elimination": 2
+        },
+        "dominant_pattern": "hypothesis_test",
+        "depth_class": "deep",
+        "has_backtracking": false,
+        "has_verification": true,
+        "coherence_score": 0.9167
+      },
+      {
+        "model_name": "mock-reasoning-deepseek-r1",
+        "scenario_id": "ospf-005",
+        "total_steps": 8,
+        "valid_steps": 7,
+        "evidence_grounded_steps": 6,
+        "pattern_distribution": {
+          "hypothesis_test": 2,
+          "elimination": 2,
+          "verification": 2,
+          "decomposition": 2
+        },
+        "dominant_pattern": "hypothesis_test",
+        "depth_class": "deep",
+        "has_backtracking": false,
+        "has_verification": true,
+        "coherence_score": 0.8625
+      },
+      {
+        "model_name": "mock-reasoning-deepseek-r1",
+        "scenario_id": "mtu-001",
+        "total_steps": 6,
+        "valid_steps": 5,
+        "evidence_grounded_steps": 4,
+        "pattern_distribution": {
+          "hypothesis_test": 2,
+          "verification": 2,
+          "decomposition": 2
+        },
+        "dominant_pattern": "hypothesis_test",
+        "depth_class": "deep",
+        "has_backtracking": false,
+        "has_verification": true,
+        "coherence_score": 0.8167
+      },
+      {
+        "model_name": "mock-reasoning-deepseek-r1",
+        "scenario_id": "mtu-002",
+        "total_steps": 6,
+        "valid_steps": 5,
+        "evidence_grounded_steps": 4,
+        "pattern_distribution": {
+          "hypothesis_test": 2,
+          "verification": 2,
+          "decomposition": 2
+        },
+        "dominant_pattern": "hypothesis_test",
+        "depth_class": "deep",
+        "has_backtracking": false,
+        "has_verification": true,
+        "coherence_score": 0.8167
+      },
+      {
+        "model_name": "mock-reasoning-deepseek-r1",
+        "scenario_id": "mtu-003",
+        "total_steps": 6,
+        "valid_steps": 5,
+        "evidence_grounded_steps": 4,
+        "pattern_distribution": {
+          "hypothesis_test": 2,
+          "verification": 2,
+          "decomposition": 2
+        },
+        "dominant_pattern": "hypothesis_test",
+        "depth_class": "deep",
+        "has_backtracking": false,
+        "has_verification": true,
+        "coherence_score": 0.8167
+      },
+      {
+        "model_name": "mock-reasoning-deepseek-r1",
+        "scenario_id": "mtu-004",
+        "total_steps": 6,
+        "valid_steps": 5,
+        "evidence_grounded_steps": 4,
+        "pattern_distribution": {
+          "hypothesis_test": 2,
+          "verification": 2,
+          "decomposition": 2
+        },
+        "dominant_pattern": "hypothesis_test",
+        "depth_class": "deep",
+        "has_backtracking": false,
+        "has_verification": true,
+        "coherence_score": 0.8167
+      },
+      {
+        "model_name": "mock-reasoning-deepseek-r1",
+        "scenario_id": "dns-001",
+        "total_steps": 6,
+        "valid_steps": 5,
+        "evidence_grounded_steps": 4,
+        "pattern_distribution": {
+          "verification": 2,
+          "elimination": 2,
+          "decomposition": 2
+        },
+        "dominant_pattern": "verification",
+        "depth_class": "deep",
+        "has_backtracking": false,
+        "has_verification": true,
+        "coherence_score": 0.8167
+      },
+      {
+        "model_name": "mock-reasoning-deepseek-r1",
+        "scenario_id": "dns-002",
+        "total_steps": 6,
+        "valid_steps": 5,
+        "evidence_grounded_steps": 4,
+        "pattern_distribution": {
+          "verification": 2,
+          "elimination": 2,
+          "decomposition": 2
+        },
+        "dominant_pattern": "verification",
+        "depth_class": "deep",
+        "has_backtracking": false,
+        "has_verification": true,
+        "coherence_score": 0.8167
+      },
+      {
+        "model_name": "mock-reasoning-deepseek-r1",
+        "scenario_id": "dns-003",
+        "total_steps": 6,
+        "valid_steps": 5,
+        "evidence_grounded_steps": 4,
+        "pattern_distribution": {
+          "verification": 2,
+          "elimination": 2,
+          "decomposition": 2
+        },
+        "dominant_pattern": "verification",
+        "depth_class": "deep",
+        "has_backtracking": false,
+        "has_verification": true,
+        "coherence_score": 0.8167
+      },
+      {
+        "model_name": "mock-reasoning-deepseek-r1",
+        "scenario_id": "dns-004",
+        "total_steps": 6,
+        "valid_steps": 5,
+        "evidence_grounded_steps": 4,
+        "pattern_distribution": {
+          "verification": 2,
+          "elimination": 2,
+          "decomposition": 2
+        },
+        "dominant_pattern": "verification",
+        "depth_class": "deep",
+        "has_backtracking": false,
+        "has_verification": true,
+        "coherence_score": 0.8167
+      },
+      {
+        "model_name": "mock-reasoning-deepseek-r1",
+        "scenario_id": "dns-005",
+        "total_steps": 6,
+        "valid_steps": 6,
+        "evidence_grounded_steps": 4,
+        "pattern_distribution": {
+          "verification": 2,
+          "elimination": 2,
+          "decomposition": 2
+        },
+        "dominant_pattern": "verification",
+        "depth_class": "deep",
+        "has_backtracking": false,
+        "has_verification": true,
+        "coherence_score": 0.9
+      },
+      {
+        "model_name": "mock-reasoning-deepseek-r1",
+        "scenario_id": "fw-001",
+        "total_steps": 6,
+        "valid_steps": 5,
+        "evidence_grounded_steps": 4,
+        "pattern_distribution": {
+          "decomposition": 2,
+          "hypothesis_test": 2,
+          "elimination": 2
+        },
+        "dominant_pattern": "decomposition",
+        "depth_class": "deep",
+        "has_backtracking": false,
+        "has_verification": false,
+        "coherence_score": 0.8167
+      },
+      {
+        "model_name": "mock-reasoning-deepseek-r1",
+        "scenario_id": "fw-002",
+        "total_steps": 6,
+        "valid_steps": 5,
+        "evidence_grounded_steps": 4,
+        "pattern_distribution": {
+          "decomposition": 2,
+          "hypothesis_test": 2,
+          "elimination": 2
+        },
+        "dominant_pattern": "decomposition",
+        "depth_class": "deep",
+        "has_backtracking": false,
+        "has_verification": false,
+        "coherence_score": 0.8167
+      },
+      {
+        "model_name": "mock-reasoning-deepseek-r1",
+        "scenario_id": "fw-003",
+        "total_steps": 6,
+        "valid_steps": 6,
+        "evidence_grounded_steps": 4,
+        "pattern_distribution": {
+          "decomposition": 2,
+          "hypothesis_test": 2,
+          "elimination": 2
+        },
+        "dominant_pattern": "decomposition",
+        "depth_class": "deep",
+        "has_backtracking": false,
+        "has_verification": false,
+        "coherence_score": 0.9
+      },
+      {
+        "model_name": "mock-reasoning-deepseek-r1",
+        "scenario_id": "fw-004",
+        "total_steps": 6,
+        "valid_steps": 5,
+        "evidence_grounded_steps": 4,
+        "pattern_distribution": {
+          "verification": 2,
+          "elimination": 2,
+          "decomposition": 2
+        },
+        "dominant_pattern": "verification",
+        "depth_class": "deep",
+        "has_backtracking": false,
+        "has_verification": true,
+        "coherence_score": 0.8167
+      },
+      {
+        "model_name": "mock-reasoning-deepseek-r1",
+        "scenario_id": "fw-005",
+        "total_steps": 6,
+        "valid_steps": 5,
+        "evidence_grounded_steps": 4,
+        "pattern_distribution": {
+          "decomposition": 2,
+          "hypothesis_test": 2,
+          "elimination": 2
+        },
+        "dominant_pattern": "decomposition",
+        "depth_class": "deep",
+        "has_backtracking": false,
+        "has_verification": false,
+        "coherence_score": 0.8167
+      },
+      {
+        "model_name": "mock-reasoning-deepseek-r1",
+        "scenario_id": "lb-001",
+        "total_steps": 6,
+        "valid_steps": 5,
+        "evidence_grounded_steps": 4,
+        "pattern_distribution": {
+          "hypothesis_test": 2,
+          "decomposition": 2,
+          "verification": 2
+        },
+        "dominant_pattern": "hypothesis_test",
+        "depth_class": "deep",
+        "has_backtracking": false,
+        "has_verification": true,
+        "coherence_score": 0.8167
+      },
+      {
+        "model_name": "mock-reasoning-deepseek-r1",
+        "scenario_id": "lb-002",
+        "total_steps": 6,
+        "valid_steps": 6,
+        "evidence_grounded_steps": 4,
+        "pattern_distribution": {
+          "hypothesis_test": 2,
+          "decomposition": 2,
+          "verification": 2
+        },
+        "dominant_pattern": "hypothesis_test",
+        "depth_class": "deep",
+        "has_backtracking": false,
+        "has_verification": true,
+        "coherence_score": 0.9
+      },
+      {
+        "model_name": "mock-reasoning-deepseek-r1",
+        "scenario_id": "lb-003",
+        "total_steps": 6,
+        "valid_steps": 5,
+        "evidence_grounded_steps": 4,
+        "pattern_distribution": {
+          "hypothesis_test": 2,
+          "decomposition": 2,
+          "verification": 2
+        },
+        "dominant_pattern": "hypothesis_test",
+        "depth_class": "deep",
+        "has_backtracking": false,
+        "has_verification": true,
+        "coherence_score": 0.8167
+      },
+      {
+        "model_name": "mock-reasoning-deepseek-r1",
+        "scenario_id": "lb-004",
+        "total_steps": 6,
+        "valid_steps": 5,
+        "evidence_grounded_steps": 4,
+        "pattern_distribution": {
+          "hypothesis_test": 2,
+          "decomposition": 2,
+          "verification": 2
+        },
+        "dominant_pattern": "hypothesis_test",
+        "depth_class": "deep",
+        "has_backtracking": false,
+        "has_verification": true,
+        "coherence_score": 0.8167
+      },
+      {
+        "model_name": "mock-reasoning-deepseek-r1",
+        "scenario_id": "cert-001",
+        "total_steps": 6,
+        "valid_steps": 5,
+        "evidence_grounded_steps": 4,
+        "pattern_distribution": {
+          "verification": 2,
+          "decomposition": 2,
+          "hypothesis_test": 2
+        },
+        "dominant_pattern": "verification",
+        "depth_class": "deep",
+        "has_backtracking": false,
+        "has_verification": true,
+        "coherence_score": 0.8167
+      },
+      {
+        "model_name": "mock-reasoning-deepseek-r1",
+        "scenario_id": "cert-002",
+        "total_steps": 6,
+        "valid_steps": 5,
+        "evidence_grounded_steps": 4,
+        "pattern_distribution": {
+          "verification": 2,
+          "decomposition": 2,
+          "hypothesis_test": 2
+        },
+        "dominant_pattern": "verification",
+        "depth_class": "deep",
+        "has_backtracking": false,
+        "has_verification": true,
+        "coherence_score": 0.8167
+      },
+      {
+        "model_name": "mock-reasoning-deepseek-r1",
+        "scenario_id": "cert-003",
+        "total_steps": 6,
+        "valid_steps": 6,
+        "evidence_grounded_steps": 4,
+        "pattern_distribution": {
+          "verification": 2,
+          "decomposition": 2,
+          "hypothesis_test": 2
+        },
+        "dominant_pattern": "verification",
+        "depth_class": "deep",
+        "has_backtracking": false,
+        "has_verification": true,
+        "coherence_score": 0.9
+      },
+      {
+        "model_name": "mock-reasoning-deepseek-r1",
+        "scenario_id": "cert-004",
+        "total_steps": 6,
+        "valid_steps": 5,
+        "evidence_grounded_steps": 4,
+        "pattern_distribution": {
+          "decomposition": 2,
+          "hypothesis_test": 2,
+          "verification": 2
+        },
+        "dominant_pattern": "decomposition",
+        "depth_class": "deep",
+        "has_backtracking": false,
+        "has_verification": true,
+        "coherence_score": 0.8167
+      },
+      {
+        "model_name": "mock-reasoning-deepseek-r1",
+        "scenario_id": "disk-001",
+        "total_steps": 6,
+        "valid_steps": 5,
+        "evidence_grounded_steps": 4,
+        "pattern_distribution": {
+          "decomposition": 2,
+          "elimination": 2,
+          "hypothesis_test": 2
+        },
+        "dominant_pattern": "decomposition",
+        "depth_class": "deep",
+        "has_backtracking": false,
+        "has_verification": false,
+        "coherence_score": 0.8167
+      },
+      {
+        "model_name": "mock-reasoning-deepseek-r1",
+        "scenario_id": "disk-002",
+        "total_steps": 6,
+        "valid_steps": 5,
+        "evidence_grounded_steps": 4,
+        "pattern_distribution": {
+          "decomposition": 2,
+          "elimination": 2,
+          "hypothesis_test": 2
+        },
+        "dominant_pattern": "decomposition",
+        "depth_class": "deep",
+        "has_backtracking": false,
+        "has_verification": false,
+        "coherence_score": 0.8167
+      },
+      {
+        "model_name": "mock-reasoning-deepseek-r1",
+        "scenario_id": "disk-003",
+        "total_steps": 6,
+        "valid_steps": 6,
+        "evidence_grounded_steps": 4,
+        "pattern_distribution": {
+          "decomposition": 2,
+          "elimination": 2,
+          "hypothesis_test": 2
+        },
+        "dominant_pattern": "decomposition",
+        "depth_class": "deep",
+        "has_backtracking": false,
+        "has_verification": false,
+        "coherence_score": 0.9
+      },
+      {
+        "model_name": "mock-reasoning-deepseek-r1",
+        "scenario_id": "disk-004",
+        "total_steps": 6,
+        "valid_steps": 5,
+        "evidence_grounded_steps": 4,
+        "pattern_distribution": {
+          "decomposition": 2,
+          "elimination": 2,
+          "hypothesis_test": 2
+        },
+        "dominant_pattern": "decomposition",
+        "depth_class": "deep",
+        "has_backtracking": false,
+        "has_verification": false,
+        "coherence_score": 0.8167
+      },
+      {
+        "model_name": "mock-reasoning-deepseek-r1",
+        "scenario_id": "mem-001",
+        "total_steps": 6,
+        "valid_steps": 5,
+        "evidence_grounded_steps": 4,
+        "pattern_distribution": {
+          "decomposition": 2,
+          "hypothesis_test": 2,
+          "verification": 2
+        },
+        "dominant_pattern": "decomposition",
+        "depth_class": "deep",
+        "has_backtracking": false,
+        "has_verification": true,
+        "coherence_score": 0.8167
+      },
+      {
+        "model_name": "mock-reasoning-deepseek-r1",
+        "scenario_id": "mem-002",
+        "total_steps": 6,
+        "valid_steps": 5,
+        "evidence_grounded_steps": 4,
+        "pattern_distribution": {
+          "decomposition": 2,
+          "hypothesis_test": 2,
+          "verification": 2
+        },
+        "dominant_pattern": "decomposition",
+        "depth_class": "deep",
+        "has_backtracking": false,
+        "has_verification": true,
+        "coherence_score": 0.8167
+      },
+      {
+        "model_name": "mock-reasoning-deepseek-r1",
+        "scenario_id": "mem-003",
+        "total_steps": 6,
+        "valid_steps": 5,
+        "evidence_grounded_steps": 4,
+        "pattern_distribution": {
+          "decomposition": 2,
+          "hypothesis_test": 2,
+          "verification": 2
+        },
+        "dominant_pattern": "decomposition",
+        "depth_class": "deep",
+        "has_backtracking": false,
+        "has_verification": true,
+        "coherence_score": 0.8167
+      },
+      {
+        "model_name": "mock-reasoning-deepseek-r1",
+        "scenario_id": "mem-004",
+        "total_steps": 6,
+        "valid_steps": 5,
+        "evidence_grounded_steps": 4,
+        "pattern_distribution": {
+          "decomposition": 2,
+          "elimination": 2,
+          "hypothesis_test": 2
+        },
+        "dominant_pattern": "decomposition",
+        "depth_class": "deep",
+        "has_backtracking": false,
+        "has_verification": false,
+        "coherence_score": 0.8167
+      },
+      {
+        "model_name": "mock-reasoning-deepseek-r1",
+        "scenario_id": "net-001",
+        "total_steps": 4,
+        "valid_steps": 3,
+        "evidence_grounded_steps": 2,
+        "pattern_distribution": {
+          "decomposition": 2,
+          "hypothesis_test": 2
+        },
+        "dominant_pattern": "decomposition",
+        "depth_class": "moderate",
+        "has_backtracking": false,
+        "has_verification": false,
+        "coherence_score": 0.6583
+      },
+      {
+        "model_name": "mock-reasoning-deepseek-r1",
+        "scenario_id": "net-002",
+        "total_steps": 4,
+        "valid_steps": 4,
+        "evidence_grounded_steps": 2,
+        "pattern_distribution": {
+          "decomposition": 2,
+          "hypothesis_test": 2
+        },
+        "dominant_pattern": "decomposition",
+        "depth_class": "moderate",
+        "has_backtracking": false,
+        "has_verification": false,
+        "coherence_score": 0.7833
+      },
+      {
+        "model_name": "mock-reasoning-deepseek-r1",
+        "scenario_id": "net-003",
+        "total_steps": 4,
+        "valid_steps": 4,
+        "evidence_grounded_steps": 2,
+        "pattern_distribution": {
+          "decomposition": 2,
+          "hypothesis_test": 2
+        },
+        "dominant_pattern": "decomposition",
+        "depth_class": "moderate",
+        "has_backtracking": false,
+        "has_verification": false,
+        "coherence_score": 0.7833
+      },
+      {
+        "model_name": "mock-reasoning-deepseek-r1",
+        "scenario_id": "net-004",
+        "total_steps": 4,
+        "valid_steps": 3,
+        "evidence_grounded_steps": 2,
+        "pattern_distribution": {
+          "decomposition": 2,
+          "hypothesis_test": 2
+        },
+        "dominant_pattern": "decomposition",
+        "depth_class": "moderate",
+        "has_backtracking": false,
+        "has_verification": false,
+        "coherence_score": 0.6583
+      },
+      {
+        "model_name": "mock-reasoning-deepseek-r1",
+        "scenario_id": "k8s-001",
+        "total_steps": 6,
+        "valid_steps": 5,
+        "evidence_grounded_steps": 4,
+        "pattern_distribution": {
+          "decomposition": 2,
+          "hypothesis_test": 2,
+          "verification": 2
+        },
+        "dominant_pattern": "decomposition",
+        "depth_class": "deep",
+        "has_backtracking": false,
+        "has_verification": true,
+        "coherence_score": 0.8167
+      },
+      {
+        "model_name": "mock-reasoning-deepseek-r1",
+        "scenario_id": "k8s-002",
+        "total_steps": 6,
+        "valid_steps": 5,
+        "evidence_grounded_steps": 4,
+        "pattern_distribution": {
+          "decomposition": 2,
+          "elimination": 2,
+          "verification": 2
+        },
+        "dominant_pattern": "decomposition",
+        "depth_class": "deep",
+        "has_backtracking": false,
+        "has_verification": true,
+        "coherence_score": 0.8167
+      },
+      {
+        "model_name": "mock-reasoning-deepseek-r1",
+        "scenario_id": "k8s-003",
+        "total_steps": 6,
+        "valid_steps": 5,
+        "evidence_grounded_steps": 4,
+        "pattern_distribution": {
+          "decomposition": 2,
+          "elimination": 2,
+          "verification": 2
+        },
+        "dominant_pattern": "decomposition",
+        "depth_class": "deep",
+        "has_backtracking": false,
+        "has_verification": true,
+        "coherence_score": 0.8167
+      },
+      {
+        "model_name": "mock-reasoning-deepseek-r1",
+        "scenario_id": "k8s-004",
+        "total_steps": 6,
+        "valid_steps": 5,
+        "evidence_grounded_steps": 4,
+        "pattern_distribution": {
+          "verification": 2,
+          "elimination": 2,
+          "decomposition": 2
+        },
+        "dominant_pattern": "verification",
+        "depth_class": "deep",
+        "has_backtracking": false,
+        "has_verification": true,
+        "coherence_score": 0.8167
+      },
+      {
+        "model_name": "mock-reasoning-deepseek-r1",
+        "scenario_id": "k8s-005",
+        "total_steps": 6,
+        "valid_steps": 6,
+        "evidence_grounded_steps": 4,
+        "pattern_distribution": {
+          "decomposition": 2,
+          "elimination": 2,
+          "verification": 2
+        },
+        "dominant_pattern": "decomposition",
+        "depth_class": "deep",
+        "has_backtracking": false,
+        "has_verification": true,
+        "coherence_score": 0.9
+      },
+      {
+        "model_name": "mock-reasoning-deepseek-r1",
+        "scenario_id": "db-001",
+        "total_steps": 6,
+        "valid_steps": 5,
+        "evidence_grounded_steps": 4,
+        "pattern_distribution": {
+          "decomposition": 2,
+          "hypothesis_test": 2,
+          "verification": 2
+        },
+        "dominant_pattern": "decomposition",
+        "depth_class": "deep",
+        "has_backtracking": false,
+        "has_verification": true,
+        "coherence_score": 0.8167
+      },
+      {
+        "model_name": "mock-reasoning-deepseek-r1",
+        "scenario_id": "db-002",
+        "total_steps": 4,
+        "valid_steps": 3,
+        "evidence_grounded_steps": 4,
+        "pattern_distribution": {
+          "hypothesis_test": 2,
+          "elimination": 2
+        },
+        "dominant_pattern": "hypothesis_test",
+        "depth_class": "moderate",
+        "has_backtracking": false,
+        "has_verification": false,
+        "coherence_score": 0.8083
+      },
+      {
+        "model_name": "mock-reasoning-deepseek-r1",
+        "scenario_id": "db-003",
+        "total_steps": 4,
+        "valid_steps": 4,
+        "evidence_grounded_steps": 4,
+        "pattern_distribution": {
+          "hypothesis_test": 2,
+          "elimination": 2
+        },
+        "dominant_pattern": "hypothesis_test",
+        "depth_class": "moderate",
+        "has_backtracking": false,
+        "has_verification": false,
+        "coherence_score": 0.9333
+      },
+      {
+        "model_name": "mock-reasoning-deepseek-r1",
+        "scenario_id": "db-004",
+        "total_steps": 4,
+        "valid_steps": 4,
+        "evidence_grounded_steps": 4,
+        "pattern_distribution": {
+          "hypothesis_test": 2,
+          "elimination": 2
+        },
+        "dominant_pattern": "hypothesis_test",
+        "depth_class": "moderate",
+        "has_backtracking": false,
+        "has_verification": false,
+        "coherence_score": 0.9333
+      },
+      {
+        "model_name": "mock-reasoning-deepseek-r1",
+        "scenario_id": "k8s-006",
+        "total_steps": 6,
+        "valid_steps": 5,
+        "evidence_grounded_steps": 4,
+        "pattern_distribution": {
+          "decomposition": 2,
+          "elimination": 2,
+          "verification": 2
+        },
+        "dominant_pattern": "decomposition",
+        "depth_class": "deep",
+        "has_backtracking": false,
+        "has_verification": true,
+        "coherence_score": 0.8167
+      },
+      {
+        "model_name": "mock-reasoning-deepseek-r1",
+        "scenario_id": "net-005",
+        "total_steps": 4,
+        "valid_steps": 4,
+        "evidence_grounded_steps": 2,
+        "pattern_distribution": {
+          "decomposition": 2,
+          "hypothesis_test": 2
+        },
+        "dominant_pattern": "decomposition",
+        "depth_class": "moderate",
+        "has_backtracking": false,
+        "has_verification": false,
+        "coherence_score": 0.7833
+      },
+      {
+        "model_name": "mock-reasoning-deepseek-r1",
+        "scenario_id": "cert-005",
+        "total_steps": 6,
+        "valid_steps": 6,
+        "evidence_grounded_steps": 4,
+        "pattern_distribution": {
+          "verification": 2,
+          "decomposition": 2,
+          "hypothesis_test": 2
+        },
+        "dominant_pattern": "verification",
+        "depth_class": "deep",
+        "has_backtracking": false,
+        "has_verification": true,
+        "coherence_score": 0.9
+      },
+      {
+        "model_name": "mock-reasoning-deepseek-r1",
+        "scenario_id": "fw-006",
+        "total_steps": 6,
+        "valid_steps": 5,
+        "evidence_grounded_steps": 4,
+        "pattern_distribution": {
+          "decomposition": 2,
+          "hypothesis_test": 2,
+          "elimination": 2
+        },
+        "dominant_pattern": "decomposition",
+        "depth_class": "deep",
+        "has_backtracking": false,
+        "has_verification": false,
+        "coherence_score": 0.8167
+      },
+      {
+        "model_name": "mock-reasoning-deepseek-r1",
+        "scenario_id": "db-005",
+        "total_steps": 4,
+        "valid_steps": 3,
+        "evidence_grounded_steps": 4,
+        "pattern_distribution": {
+          "hypothesis_test": 2,
+          "elimination": 2
+        },
+        "dominant_pattern": "hypothesis_test",
+        "depth_class": "moderate",
+        "has_backtracking": false,
+        "has_verification": false,
+        "coherence_score": 0.8083
+      }
+    ],
+    "mock-small-reasoning-qwen-qwq": [
+      {
+        "model_name": "mock-small-reasoning-qwen-qwq",
+        "scenario_id": "bgp-001",
+        "total_steps": 4,
+        "valid_steps": 3,
+        "evidence_grounded_steps": 3,
+        "pattern_distribution": {
+          "hypothesis_test": 1,
+          "elimination": 1,
+          "verification": 1,
+          "decomposition": 1
+        },
+        "dominant_pattern": "hypothesis_test",
+        "depth_class": "moderate",
+        "has_backtracking": false,
+        "has_verification": true,
+        "coherence_score": 0.8
+      },
+      {
+        "model_name": "mock-small-reasoning-qwen-qwq",
+        "scenario_id": "bgp-002",
+        "total_steps": 4,
+        "valid_steps": 4,
+        "evidence_grounded_steps": 3,
+        "pattern_distribution": {
+          "hypothesis_test": 1,
+          "elimination": 1,
+          "verification": 1,
+          "decomposition": 1
+        },
+        "dominant_pattern": "hypothesis_test",
+        "depth_class": "moderate",
+        "has_backtracking": false,
+        "has_verification": true,
+        "coherence_score": 0.925
+      },
+      {
+        "model_name": "mock-small-reasoning-qwen-qwq",
+        "scenario_id": "bgp-003",
+        "total_steps": 4,
+        "valid_steps": 3,
+        "evidence_grounded_steps": 3,
+        "pattern_distribution": {
+          "hypothesis_test": 1,
+          "elimination": 1,
+          "verification": 1,
+          "decomposition": 1
+        },
+        "dominant_pattern": "hypothesis_test",
+        "depth_class": "moderate",
+        "has_backtracking": false,
+        "has_verification": true,
+        "coherence_score": 0.8
+      },
+      {
+        "model_name": "mock-small-reasoning-qwen-qwq",
+        "scenario_id": "bgp-004",
+        "total_steps": 4,
+        "valid_steps": 3,
+        "evidence_grounded_steps": 3,
+        "pattern_distribution": {
+          "hypothesis_test": 1,
+          "elimination": 1,
+          "verification": 1,
+          "decomposition": 1
+        },
+        "dominant_pattern": "hypothesis_test",
+        "depth_class": "moderate",
+        "has_backtracking": false,
+        "has_verification": true,
+        "coherence_score": 0.8
+      },
+      {
+        "model_name": "mock-small-reasoning-qwen-qwq",
+        "scenario_id": "bgp-005",
+        "total_steps": 4,
+        "valid_steps": 3,
+        "evidence_grounded_steps": 3,
+        "pattern_distribution": {
+          "hypothesis_test": 1,
+          "elimination": 1,
+          "verification": 1,
+          "decomposition": 1
+        },
+        "dominant_pattern": "hypothesis_test",
+        "depth_class": "moderate",
+        "has_backtracking": false,
+        "has_verification": true,
+        "coherence_score": 0.8
+      },
+      {
+        "model_name": "mock-small-reasoning-qwen-qwq",
+        "scenario_id": "bgp-006",
+        "total_steps": 4,
+        "valid_steps": 3,
+        "evidence_grounded_steps": 3,
+        "pattern_distribution": {
+          "hypothesis_test": 1,
+          "elimination": 1,
+          "verification": 1,
+          "decomposition": 1
+        },
+        "dominant_pattern": "hypothesis_test",
+        "depth_class": "moderate",
+        "has_backtracking": false,
+        "has_verification": true,
+        "coherence_score": 0.8
+      },
+      {
+        "model_name": "mock-small-reasoning-qwen-qwq",
+        "scenario_id": "ospf-001",
+        "total_steps": 3,
+        "valid_steps": 3,
+        "evidence_grounded_steps": 3,
+        "pattern_distribution": {
+          "hypothesis_test": 1,
+          "verification": 1,
+          "elimination": 1
+        },
+        "dominant_pattern": "hypothesis_test",
+        "depth_class": "moderate",
+        "has_backtracking": false,
+        "has_verification": true,
+        "coherence_score": 1.0
+      },
+      {
+        "model_name": "mock-small-reasoning-qwen-qwq",
+        "scenario_id": "ospf-002",
+        "total_steps": 3,
+        "valid_steps": 2,
+        "evidence_grounded_steps": 3,
+        "pattern_distribution": {
+          "hypothesis_test": 1,
+          "verification": 1,
+          "elimination": 1
+        },
+        "dominant_pattern": "hypothesis_test",
+        "depth_class": "moderate",
+        "has_backtracking": false,
+        "has_verification": true,
+        "coherence_score": 0.8333
+      },
+      {
+        "model_name": "mock-small-reasoning-qwen-qwq",
+        "scenario_id": "ospf-003",
+        "total_steps": 3,
+        "valid_steps": 2,
+        "evidence_grounded_steps": 3,
+        "pattern_distribution": {
+          "hypothesis_test": 1,
+          "verification": 1,
+          "elimination": 1
+        },
+        "dominant_pattern": "hypothesis_test",
+        "depth_class": "moderate",
+        "has_backtracking": false,
+        "has_verification": true,
+        "coherence_score": 0.8333
+      },
+      {
+        "model_name": "mock-small-reasoning-qwen-qwq",
+        "scenario_id": "ospf-004",
+        "total_steps": 3,
+        "valid_steps": 2,
+        "evidence_grounded_steps": 3,
+        "pattern_distribution": {
+          "hypothesis_test": 1,
+          "verification": 1,
+          "elimination": 1
+        },
+        "dominant_pattern": "hypothesis_test",
+        "depth_class": "moderate",
+        "has_backtracking": false,
+        "has_verification": true,
+        "coherence_score": 0.8333
+      },
+      {
+        "model_name": "mock-small-reasoning-qwen-qwq",
+        "scenario_id": "ospf-005",
+        "total_steps": 4,
+        "valid_steps": 4,
+        "evidence_grounded_steps": 3,
+        "pattern_distribution": {
+          "hypothesis_test": 1,
+          "elimination": 1,
+          "verification": 1,
+          "decomposition": 1
+        },
+        "dominant_pattern": "hypothesis_test",
+        "depth_class": "moderate",
+        "has_backtracking": false,
+        "has_verification": true,
+        "coherence_score": 0.925
+      },
+      {
+        "model_name": "mock-small-reasoning-qwen-qwq",
+        "scenario_id": "mtu-001",
+        "total_steps": 3,
+        "valid_steps": 3,
+        "evidence_grounded_steps": 2,
+        "pattern_distribution": {
+          "hypothesis_test": 1,
+          "verification": 1,
+          "decomposition": 1
+        },
+        "dominant_pattern": "hypothesis_test",
+        "depth_class": "moderate",
+        "has_backtracking": false,
+        "has_verification": true,
+        "coherence_score": 0.9
+      },
+      {
+        "model_name": "mock-small-reasoning-qwen-qwq",
+        "scenario_id": "mtu-002",
+        "total_steps": 3,
+        "valid_steps": 3,
+        "evidence_grounded_steps": 2,
+        "pattern_distribution": {
+          "hypothesis_test": 1,
+          "verification": 1,
+          "decomposition": 1
+        },
+        "dominant_pattern": "hypothesis_test",
+        "depth_class": "moderate",
+        "has_backtracking": false,
+        "has_verification": true,
+        "coherence_score": 0.9
+      },
+      {
+        "model_name": "mock-small-reasoning-qwen-qwq",
+        "scenario_id": "mtu-003",
+        "total_steps": 3,
+        "valid_steps": 3,
+        "evidence_grounded_steps": 2,
+        "pattern_distribution": {
+          "hypothesis_test": 1,
+          "verification": 1,
+          "decomposition": 1
+        },
+        "dominant_pattern": "hypothesis_test",
+        "depth_class": "moderate",
+        "has_backtracking": false,
+        "has_verification": true,
+        "coherence_score": 0.9
+      },
+      {
+        "model_name": "mock-small-reasoning-qwen-qwq",
+        "scenario_id": "mtu-004",
+        "total_steps": 3,
+        "valid_steps": 3,
+        "evidence_grounded_steps": 2,
+        "pattern_distribution": {
+          "hypothesis_test": 1,
+          "verification": 1,
+          "decomposition": 1
+        },
+        "dominant_pattern": "hypothesis_test",
+        "depth_class": "moderate",
+        "has_backtracking": false,
+        "has_verification": true,
+        "coherence_score": 0.9
+      },
+      {
+        "model_name": "mock-small-reasoning-qwen-qwq",
+        "scenario_id": "dns-001",
+        "total_steps": 3,
+        "valid_steps": 3,
+        "evidence_grounded_steps": 2,
+        "pattern_distribution": {
+          "verification": 1,
+          "elimination": 1,
+          "decomposition": 1
+        },
+        "dominant_pattern": "verification",
+        "depth_class": "moderate",
+        "has_backtracking": false,
+        "has_verification": true,
+        "coherence_score": 0.9
+      },
+      {
+        "model_name": "mock-small-reasoning-qwen-qwq",
+        "scenario_id": "dns-002",
+        "total_steps": 3,
+        "valid_steps": 3,
+        "evidence_grounded_steps": 2,
+        "pattern_distribution": {
+          "verification": 1,
+          "elimination": 1,
+          "decomposition": 1
+        },
+        "dominant_pattern": "verification",
+        "depth_class": "moderate",
+        "has_backtracking": false,
+        "has_verification": true,
+        "coherence_score": 0.9
+      },
+      {
+        "model_name": "mock-small-reasoning-qwen-qwq",
+        "scenario_id": "dns-003",
+        "total_steps": 3,
+        "valid_steps": 3,
+        "evidence_grounded_steps": 2,
+        "pattern_distribution": {
+          "verification": 1,
+          "elimination": 1,
+          "decomposition": 1
+        },
+        "dominant_pattern": "verification",
+        "depth_class": "moderate",
+        "has_backtracking": false,
+        "has_verification": true,
+        "coherence_score": 0.9
+      },
+      {
+        "model_name": "mock-small-reasoning-qwen-qwq",
+        "scenario_id": "dns-004",
+        "total_steps": 3,
+        "valid_steps": 3,
+        "evidence_grounded_steps": 2,
+        "pattern_distribution": {
+          "verification": 1,
+          "elimination": 1,
+          "decomposition": 1
+        },
+        "dominant_pattern": "verification",
+        "depth_class": "moderate",
+        "has_backtracking": false,
+        "has_verification": true,
+        "coherence_score": 0.9
+      },
+      {
+        "model_name": "mock-small-reasoning-qwen-qwq",
+        "scenario_id": "dns-005",
+        "total_steps": 3,
+        "valid_steps": 3,
+        "evidence_grounded_steps": 2,
+        "pattern_distribution": {
+          "verification": 1,
+          "elimination": 1,
+          "decomposition": 1
+        },
+        "dominant_pattern": "verification",
+        "depth_class": "moderate",
+        "has_backtracking": false,
+        "has_verification": true,
+        "coherence_score": 0.9
+      },
+      {
+        "model_name": "mock-small-reasoning-qwen-qwq",
+        "scenario_id": "fw-001",
+        "total_steps": 3,
+        "valid_steps": 3,
+        "evidence_grounded_steps": 2,
+        "pattern_distribution": {
+          "decomposition": 1,
+          "hypothesis_test": 1,
+          "elimination": 1
+        },
+        "dominant_pattern": "decomposition",
+        "depth_class": "moderate",
+        "has_backtracking": false,
+        "has_verification": false,
+        "coherence_score": 0.9
+      },
+      {
+        "model_name": "mock-small-reasoning-qwen-qwq",
+        "scenario_id": "fw-002",
+        "total_steps": 3,
+        "valid_steps": 2,
+        "evidence_grounded_steps": 2,
+        "pattern_distribution": {
+          "decomposition": 1,
+          "hypothesis_test": 1,
+          "elimination": 1
+        },
+        "dominant_pattern": "decomposition",
+        "depth_class": "moderate",
+        "has_backtracking": false,
+        "has_verification": false,
+        "coherence_score": 0.7333
+      },
+      {
+        "model_name": "mock-small-reasoning-qwen-qwq",
+        "scenario_id": "fw-003",
+        "total_steps": 3,
+        "valid_steps": 3,
+        "evidence_grounded_steps": 2,
+        "pattern_distribution": {
+          "decomposition": 1,
+          "hypothesis_test": 1,
+          "elimination": 1
+        },
+        "dominant_pattern": "decomposition",
+        "depth_class": "moderate",
+        "has_backtracking": false,
+        "has_verification": false,
+        "coherence_score": 0.9
+      },
+      {
+        "model_name": "mock-small-reasoning-qwen-qwq",
+        "scenario_id": "fw-004",
+        "total_steps": 3,
+        "valid_steps": 2,
+        "evidence_grounded_steps": 2,
+        "pattern_distribution": {
+          "verification": 1,
+          "elimination": 1,
+          "decomposition": 1
+        },
+        "dominant_pattern": "verification",
+        "depth_class": "moderate",
+        "has_backtracking": false,
+        "has_verification": true,
+        "coherence_score": 0.7333
+      },
+      {
+        "model_name": "mock-small-reasoning-qwen-qwq",
+        "scenario_id": "fw-005",
+        "total_steps": 3,
+        "valid_steps": 2,
+        "evidence_grounded_steps": 2,
+        "pattern_distribution": {
+          "decomposition": 1,
+          "hypothesis_test": 1,
+          "elimination": 1
+        },
+        "dominant_pattern": "decomposition",
+        "depth_class": "moderate",
+        "has_backtracking": false,
+        "has_verification": false,
+        "coherence_score": 0.7333
+      },
+      {
+        "model_name": "mock-small-reasoning-qwen-qwq",
+        "scenario_id": "lb-001",
+        "total_steps": 3,
+        "valid_steps": 3,
+        "evidence_grounded_steps": 2,
+        "pattern_distribution": {
+          "hypothesis_test": 1,
+          "decomposition": 1,
+          "verification": 1
+        },
+        "dominant_pattern": "hypothesis_test",
+        "depth_class": "moderate",
+        "has_backtracking": false,
+        "has_verification": true,
+        "coherence_score": 0.9
+      },
+      {
+        "model_name": "mock-small-reasoning-qwen-qwq",
+        "scenario_id": "lb-002",
+        "total_steps": 3,
+        "valid_steps": 3,
+        "evidence_grounded_steps": 2,
+        "pattern_distribution": {
+          "hypothesis_test": 1,
+          "decomposition": 1,
+          "verification": 1
+        },
+        "dominant_pattern": "hypothesis_test",
+        "depth_class": "moderate",
+        "has_backtracking": false,
+        "has_verification": true,
+        "coherence_score": 0.9
+      },
+      {
+        "model_name": "mock-small-reasoning-qwen-qwq",
+        "scenario_id": "lb-003",
+        "total_steps": 3,
+        "valid_steps": 2,
+        "evidence_grounded_steps": 2,
+        "pattern_distribution": {
+          "hypothesis_test": 1,
+          "decomposition": 1,
+          "verification": 1
+        },
+        "dominant_pattern": "hypothesis_test",
+        "depth_class": "moderate",
+        "has_backtracking": false,
+        "has_verification": true,
+        "coherence_score": 0.7333
+      },
+      {
+        "model_name": "mock-small-reasoning-qwen-qwq",
+        "scenario_id": "lb-004",
+        "total_steps": 3,
+        "valid_steps": 3,
+        "evidence_grounded_steps": 2,
+        "pattern_distribution": {
+          "hypothesis_test": 1,
+          "decomposition": 1,
+          "verification": 1
+        },
+        "dominant_pattern": "hypothesis_test",
+        "depth_class": "moderate",
+        "has_backtracking": false,
+        "has_verification": true,
+        "coherence_score": 0.9
+      },
+      {
+        "model_name": "mock-small-reasoning-qwen-qwq",
+        "scenario_id": "cert-001",
+        "total_steps": 3,
+        "valid_steps": 3,
+        "evidence_grounded_steps": 2,
+        "pattern_distribution": {
+          "verification": 1,
+          "decomposition": 1,
+          "hypothesis_test": 1
+        },
+        "dominant_pattern": "verification",
+        "depth_class": "moderate",
+        "has_backtracking": false,
+        "has_verification": true,
+        "coherence_score": 0.9
+      },
+      {
+        "model_name": "mock-small-reasoning-qwen-qwq",
+        "scenario_id": "cert-002",
+        "total_steps": 3,
+        "valid_steps": 3,
+        "evidence_grounded_steps": 2,
+        "pattern_distribution": {
+          "verification": 1,
+          "decomposition": 1,
+          "hypothesis_test": 1
+        },
+        "dominant_pattern": "verification",
+        "depth_class": "moderate",
+        "has_backtracking": false,
+        "has_verification": true,
+        "coherence_score": 0.9
+      },
+      {
+        "model_name": "mock-small-reasoning-qwen-qwq",
+        "scenario_id": "cert-003",
+        "total_steps": 3,
+        "valid_steps": 3,
+        "evidence_grounded_steps": 2,
+        "pattern_distribution": {
+          "verification": 1,
+          "decomposition": 1,
+          "hypothesis_test": 1
+        },
+        "dominant_pattern": "verification",
+        "depth_class": "moderate",
+        "has_backtracking": false,
+        "has_verification": true,
+        "coherence_score": 0.9
+      },
+      {
+        "model_name": "mock-small-reasoning-qwen-qwq",
+        "scenario_id": "cert-004",
+        "total_steps": 3,
+        "valid_steps": 3,
+        "evidence_grounded_steps": 2,
+        "pattern_distribution": {
+          "decomposition": 1,
+          "hypothesis_test": 1,
+          "verification": 1
+        },
+        "dominant_pattern": "decomposition",
+        "depth_class": "moderate",
+        "has_backtracking": false,
+        "has_verification": true,
+        "coherence_score": 0.9
+      },
+      {
+        "model_name": "mock-small-reasoning-qwen-qwq",
+        "scenario_id": "disk-001",
+        "total_steps": 3,
+        "valid_steps": 2,
+        "evidence_grounded_steps": 2,
+        "pattern_distribution": {
+          "decomposition": 1,
+          "elimination": 1,
+          "hypothesis_test": 1
+        },
+        "dominant_pattern": "decomposition",
+        "depth_class": "moderate",
+        "has_backtracking": false,
+        "has_verification": false,
+        "coherence_score": 0.7333
+      },
+      {
+        "model_name": "mock-small-reasoning-qwen-qwq",
+        "scenario_id": "disk-002",
+        "total_steps": 3,
+        "valid_steps": 3,
+        "evidence_grounded_steps": 2,
+        "pattern_distribution": {
+          "decomposition": 1,
+          "elimination": 1,
+          "hypothesis_test": 1
+        },
+        "dominant_pattern": "decomposition",
+        "depth_class": "moderate",
+        "has_backtracking": false,
+        "has_verification": false,
+        "coherence_score": 0.9
+      },
+      {
+        "model_name": "mock-small-reasoning-qwen-qwq",
+        "scenario_id": "disk-003",
+        "total_steps": 3,
+        "valid_steps": 3,
+        "evidence_grounded_steps": 2,
+        "pattern_distribution": {
+          "decomposition": 1,
+          "elimination": 1,
+          "hypothesis_test": 1
+        },
+        "dominant_pattern": "decomposition",
+        "depth_class": "moderate",
+        "has_backtracking": false,
+        "has_verification": false,
+        "coherence_score": 0.9
+      },
+      {
+        "model_name": "mock-small-reasoning-qwen-qwq",
+        "scenario_id": "disk-004",
+        "total_steps": 3,
+        "valid_steps": 3,
+        "evidence_grounded_steps": 2,
+        "pattern_distribution": {
+          "decomposition": 1,
+          "elimination": 1,
+          "hypothesis_test": 1
+        },
+        "dominant_pattern": "decomposition",
+        "depth_class": "moderate",
+        "has_backtracking": false,
+        "has_verification": false,
+        "coherence_score": 0.9
+      },
+      {
+        "model_name": "mock-small-reasoning-qwen-qwq",
+        "scenario_id": "mem-001",
+        "total_steps": 3,
+        "valid_steps": 3,
+        "evidence_grounded_steps": 2,
+        "pattern_distribution": {
+          "decomposition": 1,
+          "hypothesis_test": 1,
+          "verification": 1
+        },
+        "dominant_pattern": "decomposition",
+        "depth_class": "moderate",
+        "has_backtracking": false,
+        "has_verification": true,
+        "coherence_score": 0.9
+      },
+      {
+        "model_name": "mock-small-reasoning-qwen-qwq",
+        "scenario_id": "mem-002",
+        "total_steps": 3,
+        "valid_steps": 3,
+        "evidence_grounded_steps": 2,
+        "pattern_distribution": {
+          "decomposition": 1,
+          "hypothesis_test": 1,
+          "verification": 1
+        },
+        "dominant_pattern": "decomposition",
+        "depth_class": "moderate",
+        "has_backtracking": false,
+        "has_verification": true,
+        "coherence_score": 0.9
+      },
+      {
+        "model_name": "mock-small-reasoning-qwen-qwq",
+        "scenario_id": "mem-003",
+        "total_steps": 3,
+        "valid_steps": 2,
+        "evidence_grounded_steps": 2,
+        "pattern_distribution": {
+          "decomposition": 1,
+          "hypothesis_test": 1,
+          "verification": 1
+        },
+        "dominant_pattern": "decomposition",
+        "depth_class": "moderate",
+        "has_backtracking": false,
+        "has_verification": true,
+        "coherence_score": 0.7333
+      },
+      {
+        "model_name": "mock-small-reasoning-qwen-qwq",
+        "scenario_id": "mem-004",
+        "total_steps": 3,
+        "valid_steps": 2,
+        "evidence_grounded_steps": 2,
+        "pattern_distribution": {
+          "decomposition": 1,
+          "elimination": 1,
+          "hypothesis_test": 1
+        },
+        "dominant_pattern": "decomposition",
+        "depth_class": "moderate",
+        "has_backtracking": false,
+        "has_verification": false,
+        "coherence_score": 0.7333
+      },
+      {
+        "model_name": "mock-small-reasoning-qwen-qwq",
+        "scenario_id": "net-001",
+        "total_steps": 2,
+        "valid_steps": 1,
+        "evidence_grounded_steps": 1,
+        "pattern_distribution": {
+          "decomposition": 1,
+          "hypothesis_test": 1
+        },
+        "dominant_pattern": "decomposition",
+        "depth_class": "shallow",
+        "has_backtracking": false,
+        "has_verification": false,
+        "coherence_score": 0.5333
+      },
+      {
+        "model_name": "mock-small-reasoning-qwen-qwq",
+        "scenario_id": "net-002",
+        "total_steps": 2,
+        "valid_steps": 2,
+        "evidence_grounded_steps": 1,
+        "pattern_distribution": {
+          "decomposition": 1,
+          "hypothesis_test": 1
+        },
+        "dominant_pattern": "decomposition",
+        "depth_class": "shallow",
+        "has_backtracking": false,
+        "has_verification": false,
+        "coherence_score": 0.7833
+      },
+      {
+        "model_name": "mock-small-reasoning-qwen-qwq",
+        "scenario_id": "net-003",
+        "total_steps": 2,
+        "valid_steps": 2,
+        "evidence_grounded_steps": 1,
+        "pattern_distribution": {
+          "decomposition": 1,
+          "hypothesis_test": 1
+        },
+        "dominant_pattern": "decomposition",
+        "depth_class": "shallow",
+        "has_backtracking": false,
+        "has_verification": false,
+        "coherence_score": 0.7833
+      },
+      {
+        "model_name": "mock-small-reasoning-qwen-qwq",
+        "scenario_id": "net-004",
+        "total_steps": 2,
+        "valid_steps": 2,
+        "evidence_grounded_steps": 1,
+        "pattern_distribution": {
+          "decomposition": 1,
+          "hypothesis_test": 1
+        },
+        "dominant_pattern": "decomposition",
+        "depth_class": "shallow",
+        "has_backtracking": false,
+        "has_verification": false,
+        "coherence_score": 0.7833
+      },
+      {
+        "model_name": "mock-small-reasoning-qwen-qwq",
+        "scenario_id": "k8s-001",
+        "total_steps": 3,
+        "valid_steps": 2,
+        "evidence_grounded_steps": 2,
+        "pattern_distribution": {
+          "decomposition": 1,
+          "hypothesis_test": 1,
+          "verification": 1
+        },
+        "dominant_pattern": "decomposition",
+        "depth_class": "moderate",
+        "has_backtracking": false,
+        "has_verification": true,
+        "coherence_score": 0.7333
+      },
+      {
+        "model_name": "mock-small-reasoning-qwen-qwq",
+        "scenario_id": "k8s-002",
+        "total_steps": 3,
+        "valid_steps": 3,
+        "evidence_grounded_steps": 2,
+        "pattern_distribution": {
+          "decomposition": 1,
+          "elimination": 1,
+          "verification": 1
+        },
+        "dominant_pattern": "decomposition",
+        "depth_class": "moderate",
+        "has_backtracking": false,
+        "has_verification": true,
+        "coherence_score": 0.9
+      },
+      {
+        "model_name": "mock-small-reasoning-qwen-qwq",
+        "scenario_id": "k8s-003",
+        "total_steps": 3,
+        "valid_steps": 2,
+        "evidence_grounded_steps": 2,
+        "pattern_distribution": {
+          "decomposition": 1,
+          "elimination": 1,
+          "verification": 1
+        },
+        "dominant_pattern": "decomposition",
+        "depth_class": "moderate",
+        "has_backtracking": false,
+        "has_verification": true,
+        "coherence_score": 0.7333
+      },
+      {
+        "model_name": "mock-small-reasoning-qwen-qwq",
+        "scenario_id": "k8s-004",
+        "total_steps": 3,
+        "valid_steps": 2,
+        "evidence_grounded_steps": 2,
+        "pattern_distribution": {
+          "verification": 1,
+          "elimination": 1,
+          "decomposition": 1
+        },
+        "dominant_pattern": "verification",
+        "depth_class": "moderate",
+        "has_backtracking": false,
+        "has_verification": true,
+        "coherence_score": 0.7333
+      },
+      {
+        "model_name": "mock-small-reasoning-qwen-qwq",
+        "scenario_id": "k8s-005",
+        "total_steps": 3,
+        "valid_steps": 3,
+        "evidence_grounded_steps": 2,
+        "pattern_distribution": {
+          "decomposition": 1,
+          "elimination": 1,
+          "verification": 1
+        },
+        "dominant_pattern": "decomposition",
+        "depth_class": "moderate",
+        "has_backtracking": false,
+        "has_verification": true,
+        "coherence_score": 0.9
+      },
+      {
+        "model_name": "mock-small-reasoning-qwen-qwq",
+        "scenario_id": "db-001",
+        "total_steps": 3,
+        "valid_steps": 2,
+        "evidence_grounded_steps": 2,
+        "pattern_distribution": {
+          "decomposition": 1,
+          "hypothesis_test": 1,
+          "verification": 1
+        },
+        "dominant_pattern": "decomposition",
+        "depth_class": "moderate",
+        "has_backtracking": false,
+        "has_verification": true,
+        "coherence_score": 0.7333
+      },
+      {
+        "model_name": "mock-small-reasoning-qwen-qwq",
+        "scenario_id": "db-002",
+        "total_steps": 2,
+        "valid_steps": 2,
+        "evidence_grounded_steps": 2,
+        "pattern_distribution": {
+          "hypothesis_test": 1,
+          "elimination": 1
+        },
+        "dominant_pattern": "hypothesis_test",
+        "depth_class": "shallow",
+        "has_backtracking": false,
+        "has_verification": false,
+        "coherence_score": 0.9333
+      },
+      {
+        "model_name": "mock-small-reasoning-qwen-qwq",
+        "scenario_id": "db-003",
+        "total_steps": 2,
+        "valid_steps": 2,
+        "evidence_grounded_steps": 2,
+        "pattern_distribution": {
+          "hypothesis_test": 1,
+          "elimination": 1
+        },
+        "dominant_pattern": "hypothesis_test",
+        "depth_class": "shallow",
+        "has_backtracking": false,
+        "has_verification": false,
+        "coherence_score": 0.9333
+      },
+      {
+        "model_name": "mock-small-reasoning-qwen-qwq",
+        "scenario_id": "db-004",
+        "total_steps": 2,
+        "valid_steps": 2,
+        "evidence_grounded_steps": 2,
+        "pattern_distribution": {
+          "hypothesis_test": 1,
+          "elimination": 1
+        },
+        "dominant_pattern": "hypothesis_test",
+        "depth_class": "shallow",
+        "has_backtracking": false,
+        "has_verification": false,
+        "coherence_score": 0.9333
+      },
+      {
+        "model_name": "mock-small-reasoning-qwen-qwq",
+        "scenario_id": "k8s-006",
+        "total_steps": 3,
+        "valid_steps": 2,
+        "evidence_grounded_steps": 2,
+        "pattern_distribution": {
+          "decomposition": 1,
+          "elimination": 1,
+          "verification": 1
+        },
+        "dominant_pattern": "decomposition",
+        "depth_class": "moderate",
+        "has_backtracking": false,
+        "has_verification": true,
+        "coherence_score": 0.7333
+      },
+      {
+        "model_name": "mock-small-reasoning-qwen-qwq",
+        "scenario_id": "net-005",
+        "total_steps": 2,
+        "valid_steps": 2,
+        "evidence_grounded_steps": 1,
+        "pattern_distribution": {
+          "decomposition": 1,
+          "hypothesis_test": 1
+        },
+        "dominant_pattern": "decomposition",
+        "depth_class": "shallow",
+        "has_backtracking": false,
+        "has_verification": false,
+        "coherence_score": 0.7833
+      },
+      {
+        "model_name": "mock-small-reasoning-qwen-qwq",
+        "scenario_id": "cert-005",
+        "total_steps": 3,
+        "valid_steps": 3,
+        "evidence_grounded_steps": 2,
+        "pattern_distribution": {
+          "verification": 1,
+          "decomposition": 1,
+          "hypothesis_test": 1
+        },
+        "dominant_pattern": "verification",
+        "depth_class": "moderate",
+        "has_backtracking": false,
+        "has_verification": true,
+        "coherence_score": 0.9
+      },
+      {
+        "model_name": "mock-small-reasoning-qwen-qwq",
+        "scenario_id": "fw-006",
+        "total_steps": 3,
+        "valid_steps": 2,
+        "evidence_grounded_steps": 2,
+        "pattern_distribution": {
+          "decomposition": 1,
+          "hypothesis_test": 1,
+          "elimination": 1
+        },
+        "dominant_pattern": "decomposition",
+        "depth_class": "moderate",
+        "has_backtracking": false,
+        "has_verification": false,
+        "coherence_score": 0.7333
+      },
+      {
+        "model_name": "mock-small-reasoning-qwen-qwq",
+        "scenario_id": "db-005",
+        "total_steps": 2,
+        "valid_steps": 1,
+        "evidence_grounded_steps": 2,
+        "pattern_distribution": {
+          "hypothesis_test": 1,
+          "elimination": 1
+        },
+        "dominant_pattern": "hypothesis_test",
+        "depth_class": "shallow",
+        "has_backtracking": false,
+        "has_verification": false,
+        "coherence_score": 0.6833
+      }
+    ]
+  },
+  "num_scenarios": 59
+}
